@@ -1,0 +1,4 @@
+[*] If you have SeDebugPrivilege, you can get handles from privileged processes.
+[*] This PoC tries to spawn cmd.exe as a winlogon.exe's child process.
+[>] Searching winlogon PID.
+[-] Failed to get process ID of winlogon.

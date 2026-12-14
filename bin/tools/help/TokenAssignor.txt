@@ -1,0 +1,12 @@
+
+TokenAssignor - Tool to execute token assigned process.
+
+Usage: TokenAssignor.exe [Options]
+
+	-h, --help    : Displays this help message.
+	-c, --command : Specifies a command to execute. Default is cmd.exe.
+	-m, --method  : Specifies a method ID (0 - 3).
+	-p, --pid     : Specifies a source PID for token stealing.
+
+[!] -m option is required.
+

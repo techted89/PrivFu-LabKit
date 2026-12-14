@@ -1,0 +1,13 @@
+[*] If you have SeSecurityPrivilege, you can read security events.
+[*] This PoC tries to read the latest security event.
+[>] Trying to open security event logs.
+
+Unhandled Exception:
+System.DllNotFoundException: advapi32.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) SeSecurityPrivilegePoC.SeSecurityPrivilegePoC.OpenEventLog(string,string)
+  at SeSecurityPrivilegePoC.SeSecurityPrivilegePoC.ReadSecurityEvents () [0x0000f] in <ef8887ab24424b16ab51bd40bfe4044e>:0 
+  at SeSecurityPrivilegePoC.SeSecurityPrivilegePoC.Main (System.String[] args) [0x00014] in <ef8887ab24424b16ab51bd40bfe4044e>:0 
+[ERROR] FATAL UNHANDLED EXCEPTION: System.DllNotFoundException: advapi32.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) SeSecurityPrivilegePoC.SeSecurityPrivilegePoC.OpenEventLog(string,string)
+  at SeSecurityPrivilegePoC.SeSecurityPrivilegePoC.ReadSecurityEvents () [0x0000f] in <ef8887ab24424b16ab51bd40bfe4044e>:0 
+  at SeSecurityPrivilegePoC.SeSecurityPrivilegePoC.Main (System.String[] args) [0x00014] in <ef8887ab24424b16ab51bd40bfe4044e>:0 

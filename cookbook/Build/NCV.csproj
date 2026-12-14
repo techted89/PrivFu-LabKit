@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>NCV</AssemblyName>
+    <RootNamespace>NCV</RootNamespace>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\..\..\Windows-Local-Privilege-Escalation-Cookbook\Lab-Setup-Source-Code\NCV.cs" Link="NCV.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,10 @@
+[*] If you have SeLockMemoryPrivilege, you can consume physical memory with Lage Pages or AWE.
+[*] This PoC tries to allocate 1 Large Page.
+
+Unhandled Exception:
+System.EntryPointNotFoundException: GetLargePageMinimum assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) SeLockMemoryPrivilegePoC.SeLockMemoryPrivilegePoC.GetLargePageMinimum()
+  at SeLockMemoryPrivilegePoC.SeLockMemoryPrivilegePoC.Main () [0x00025] in <93c9e0bc04e845528716461fc9c7e592>:0 
+[ERROR] FATAL UNHANDLED EXCEPTION: System.EntryPointNotFoundException: GetLargePageMinimum assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) SeLockMemoryPrivilegePoC.SeLockMemoryPrivilegePoC.GetLargePageMinimum()
+  at SeLockMemoryPrivilegePoC.SeLockMemoryPrivilegePoC.Main () [0x00025] in <93c9e0bc04e845528716461fc9c7e592>:0 

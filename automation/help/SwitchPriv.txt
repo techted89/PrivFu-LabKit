@@ -1,0 +1,17 @@
+
+SwitchPriv - Tool to control token privileges.
+
+Usage: SwitchPriv.exe [Options]
+
+	-h, --help      : Displays this help message.
+	-d, --disable   : Specifies token privilege to disable or "all".
+	-e, --enable    : Specifies token privilege to enable or "all".
+	-f, --filter    : Specifies token privilege you want to remain.
+	-i, --integrity : Specifies integrity level to set in decimal value.
+	-p, --pid       : Specifies the target PID. Default specifies PPID.
+	-r, --remove    : Specifies token privilege to remove or "all".
+	-s, --search    : Specifies token privilege to search.
+	-g, --get       : Flag to get available privileges for the target process.
+	-l, --list      : Flag to list values for --integrity options.
+	-S, --system    : Flag to run as "NT AUTHORITY\SYSTEM".
+

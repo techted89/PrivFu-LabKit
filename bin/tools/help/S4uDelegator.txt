@@ -1,0 +1,14 @@
+
+S4uDelegator - Tool for S4U Logon.
+
+Usage: S4uDelegator.exe [Options]
+
+	-h, --help    : Displays this help message.
+	-l, --lookup  : Flag to lookup account SID.
+	-x, --execute : Flag to execute command.
+	-c, --command : Specifies command to execute. Default is cmd.exe.
+	-d, --domain  : Specifies domain name to lookup or S4U logon.
+	-e, --extra   : Specifies group SIDs you want to add for S4U logon with comma separation.
+	-n, --name    : Specifies account name to lookup or S4U logon.
+	-s, --sid     : Specifies SID to lookup.
+

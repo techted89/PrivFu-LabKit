@@ -1,0 +1,16 @@
+{
+  "name": "selection-20261214-070126",
+  "created": "2026-12-14T07:01:26.8406693+00:00",
+  "root": "/root/privTokenCompile/PrivFu",
+  "variables": {},
+  "targets": [
+    {
+      "tool": "PrintSpoofer",
+      "args": [],
+      "includeCompileOnly": false,
+      "includeNative": false,
+      "timeoutSec": 30,
+      "note": ""
+    }
+  ]
+}

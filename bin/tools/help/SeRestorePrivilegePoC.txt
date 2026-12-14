@@ -1,0 +1,12 @@
+[*] If you have SeRestorePrivilege, you can write privileged files and registries in the system.
+[*] This PoC tries to create file to C:\Windows\System32\SeRestorePrivilegeTestFile.txt.
+
+Unhandled Exception:
+System.EntryPointNotFoundException: CreateFile assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) SeRestorePrivilegePoC.SeRestorePrivilegePoC.CreateFile(string,SeRestorePrivilegePoC.SeRestorePrivilegePoC/EFileAccess,SeRestorePrivilegePoC.SeRestorePrivilegePoC/EFileShare,intptr,SeRestorePrivilegePoC.SeRestorePrivilegePoC/ECreationDisposition,SeRestorePrivilegePoC.SeRestorePrivilegePoC/EFileAttributes,intptr)
+  at SeRestorePrivilegePoC.SeRestorePrivilegePoC.CreateTestFileWithRestorePrivilege (System.String filePath) [0x00012] in <e258d906e8274858836da64eebb9db9f>:0 
+  at SeRestorePrivilegePoC.SeRestorePrivilegePoC.Main () [0x0001b] in <e258d906e8274858836da64eebb9db9f>:0 
+[ERROR] FATAL UNHANDLED EXCEPTION: System.EntryPointNotFoundException: CreateFile assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) SeRestorePrivilegePoC.SeRestorePrivilegePoC.CreateFile(string,SeRestorePrivilegePoC.SeRestorePrivilegePoC/EFileAccess,SeRestorePrivilegePoC.SeRestorePrivilegePoC/EFileShare,intptr,SeRestorePrivilegePoC.SeRestorePrivilegePoC/ECreationDisposition,SeRestorePrivilegePoC.SeRestorePrivilegePoC/EFileAttributes,intptr)
+  at SeRestorePrivilegePoC.SeRestorePrivilegePoC.CreateTestFileWithRestorePrivilege (System.String filePath) [0x00012] in <e258d906e8274858836da64eebb9db9f>:0 
+  at SeRestorePrivilegePoC.SeRestorePrivilegePoC.Main () [0x0001b] in <e258d906e8274858836da64eebb9db9f>:0 

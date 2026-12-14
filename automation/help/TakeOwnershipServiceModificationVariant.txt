@@ -1,0 +1,14 @@
+--[ HEVD Kernel Write PoC : SeTakeOwnershipPrivilege - Service Modification
+
+[*] Current account is "ubuntu\root"
+[>] Trying to find token address for this process.
+
+Unhandled Exception:
+System.DllNotFoundException: advapi32.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) TakeOwnershipServiceModificationVariant.TakeOwnershipServiceModificationVariant.OpenProcessToken(intptr,TakeOwnershipServiceModificationVariant.TakeOwnershipServiceModificationVariant/TokenAccessFlags,intptr&)
+  at TakeOwnershipServiceModificationVariant.TakeOwnershipServiceModificationVariant.GetCurrentProcessTokenPointer () [0x00010] in <62a2c4e29d3d4f6b800a34a64b3af250>:0 
+  at TakeOwnershipServiceModificationVariant.TakeOwnershipServiceModificationVariant.Main (System.String[] args) [0x000d4] in <62a2c4e29d3d4f6b800a34a64b3af250>:0 
+[ERROR] FATAL UNHANDLED EXCEPTION: System.DllNotFoundException: advapi32.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) TakeOwnershipServiceModificationVariant.TakeOwnershipServiceModificationVariant.OpenProcessToken(intptr,TakeOwnershipServiceModificationVariant.TakeOwnershipServiceModificationVariant/TokenAccessFlags,intptr&)
+  at TakeOwnershipServiceModificationVariant.TakeOwnershipServiceModificationVariant.GetCurrentProcessTokenPointer () [0x00010] in <62a2c4e29d3d4f6b800a34a64b3af250>:0 
+  at TakeOwnershipServiceModificationVariant.TakeOwnershipServiceModificationVariant.Main (System.String[] args) [0x000d4] in <62a2c4e29d3d4f6b800a34a64b3af250>:0 

@@ -1,0 +1,12 @@
+[*] If you have SeAuditPrivilege, you can create new events.
+[*] This PoC tries to add 10 security event.
+
+Unhandled Exception:
+System.InvalidProgramException: Invalid IL code in SeAuditPrivilegePoC.SeAuditPrivilegePoC:AddTestSecurityEvent (int,int): IL_017e: call      0x0a00001b
+
+
+  at SeAuditPrivilegePoC.SeAuditPrivilegePoC.Main () [0x0001d] in <adc39a3412c24cde8484fce20f2dcc83>:0 
+[ERROR] FATAL UNHANDLED EXCEPTION: System.InvalidProgramException: Invalid IL code in SeAuditPrivilegePoC.SeAuditPrivilegePoC:AddTestSecurityEvent (int,int): IL_017e: call      0x0a00001b
+
+
+  at SeAuditPrivilegePoC.SeAuditPrivilegePoC.Main () [0x0001d] in <adc39a3412c24cde8484fce20f2dcc83>:0 

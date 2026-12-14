@@ -1,0 +1,12 @@
+
+SystemServiceExec - PoC to get SYSTEM privileges with service creation method.
+
+Usage: SystemServiceExec.exe [Options]
+
+	-h, --help     : Displays this help message.
+	-c, --command  : Specifies a command to execute. Default "cmd.exe".
+	-u, --username : Specifies a username of Administrators group member (Optional).
+	-d, --domain   : Specifies a domain name for Administrators group member (Optional).
+	-p, --password : Specifies a password for Administrators group member (Optional).
+	-w, --wait     : Specifies a wait time for service in milliseconds (Default: 100).
+

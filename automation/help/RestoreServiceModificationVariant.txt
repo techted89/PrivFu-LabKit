@@ -1,0 +1,14 @@
+--[ HEVD Kernel Write PoC : SeRestorePrivilege - Service Modification
+
+[*] Current account is "ubuntu\root"
+[>] Trying to find token address for this process.
+
+Unhandled Exception:
+System.DllNotFoundException: advapi32.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) RestoreServiceModificationVariant.RestoreServiceModificationVariant.OpenProcessToken(intptr,RestoreServiceModificationVariant.RestoreServiceModificationVariant/TokenAccessFlags,intptr&)
+  at RestoreServiceModificationVariant.RestoreServiceModificationVariant.GetCurrentProcessTokenPointer () [0x00010] in <abc9026c48124fa382a596c96d1e90bb>:0 
+  at RestoreServiceModificationVariant.RestoreServiceModificationVariant.Main (System.String[] args) [0x000c1] in <abc9026c48124fa382a596c96d1e90bb>:0 
+[ERROR] FATAL UNHANDLED EXCEPTION: System.DllNotFoundException: advapi32.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) RestoreServiceModificationVariant.RestoreServiceModificationVariant.OpenProcessToken(intptr,RestoreServiceModificationVariant.RestoreServiceModificationVariant/TokenAccessFlags,intptr&)
+  at RestoreServiceModificationVariant.RestoreServiceModificationVariant.GetCurrentProcessTokenPointer () [0x00010] in <abc9026c48124fa382a596c96d1e90bb>:0 
+  at RestoreServiceModificationVariant.RestoreServiceModificationVariant.Main (System.String[] args) [0x000c1] in <abc9026c48124fa382a596c96d1e90bb>:0 

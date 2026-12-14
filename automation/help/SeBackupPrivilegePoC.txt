@@ -1,0 +1,14 @@
+[*] If you have SeBackupPrivilege, you can read privileged files and registries in the system.
+[*] This PoC tries to read top 256 bytes from HKLM\SAM.
+[>] Trying to create temporary file.
+    |-> File Path : /root/.hermes/cache/scratch/tmp64c4c125.tmp
+
+Unhandled Exception:
+System.EntryPointNotFoundException: CreateFile assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) SeBackupPrivilegePoC.SeBackupPrivilegePoC.CreateFile(string,SeBackupPrivilegePoC.SeBackupPrivilegePoC/EFileAccess,SeBackupPrivilegePoC.SeBackupPrivilegePoC/EFileShare,intptr,SeBackupPrivilegePoC.SeBackupPrivilegePoC/ECreationDisposition,SeBackupPrivilegePoC.SeBackupPrivilegePoC/EFileAttributes,intptr)
+  at SeBackupPrivilegePoC.SeBackupPrivilegePoC.DumpSamHivePartial (System.Int32 nSize) [0x0002c] in <dcaaa6a32dc1459f914d313d6f654938>:0 
+  at SeBackupPrivilegePoC.SeBackupPrivilegePoC.Main () [0x00020] in <dcaaa6a32dc1459f914d313d6f654938>:0 
+[ERROR] FATAL UNHANDLED EXCEPTION: System.EntryPointNotFoundException: CreateFile assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) SeBackupPrivilegePoC.SeBackupPrivilegePoC.CreateFile(string,SeBackupPrivilegePoC.SeBackupPrivilegePoC/EFileAccess,SeBackupPrivilegePoC.SeBackupPrivilegePoC/EFileShare,intptr,SeBackupPrivilegePoC.SeBackupPrivilegePoC/ECreationDisposition,SeBackupPrivilegePoC.SeBackupPrivilegePoC/EFileAttributes,intptr)
+  at SeBackupPrivilegePoC.SeBackupPrivilegePoC.DumpSamHivePartial (System.Int32 nSize) [0x0002c] in <dcaaa6a32dc1459f914d313d6f654938>:0 
+  at SeBackupPrivilegePoC.SeBackupPrivilegePoC.Main () [0x00020] in <dcaaa6a32dc1459f914d313d6f654938>:0 

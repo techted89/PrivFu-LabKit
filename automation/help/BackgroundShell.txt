@@ -1,0 +1,12 @@
+
+Unhandled Exception:
+System.DllNotFoundException: ntdll.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) BackgroundShell.Interop.NativeMethods.NtOpenProcessToken(intptr,BackgroundShell.Interop.ACCESS_MASK,intptr&)
+  at BackgroundShell.Library.Helpers.EnableTokenPrivileges (System.Collections.Generic.List`1[BackgroundShell.Interop.SE_PRIVILEGE_ID]& requiredPrivs, System.Collections.Generic.Dictionary`2[BackgroundShell.Interop.SE_PRIVILEGE_ID,System.Boolean]& privStates) [0x00008] in <3f75c726256e450b958a59436f03dcf1>:0 
+  at BackgroundShell.Library.Modules.GetBackgroundShell () [0x0001c] in <3f75c726256e450b958a59436f03dcf1>:0 
+  at BackgroundShell.BackgroundShell.Main () [0x00000] in <3f75c726256e450b958a59436f03dcf1>:0 
+[ERROR] FATAL UNHANDLED EXCEPTION: System.DllNotFoundException: ntdll.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) BackgroundShell.Interop.NativeMethods.NtOpenProcessToken(intptr,BackgroundShell.Interop.ACCESS_MASK,intptr&)
+  at BackgroundShell.Library.Helpers.EnableTokenPrivileges (System.Collections.Generic.List`1[BackgroundShell.Interop.SE_PRIVILEGE_ID]& requiredPrivs, System.Collections.Generic.Dictionary`2[BackgroundShell.Interop.SE_PRIVILEGE_ID,System.Boolean]& privStates) [0x00008] in <3f75c726256e450b958a59436f03dcf1>:0 
+  at BackgroundShell.Library.Modules.GetBackgroundShell () [0x0001c] in <3f75c726256e450b958a59436f03dcf1>:0 
+  at BackgroundShell.BackgroundShell.Main () [0x00000] in <3f75c726256e450b958a59436f03dcf1>:0 

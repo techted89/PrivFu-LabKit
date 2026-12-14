@@ -1,0 +1,8 @@
+
+Unhandled Exception:
+System.DllNotFoundException: ntdll.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) SeSystemEnvironmentPrivilegePoC.SeSystemEnvironmentPrivilegePoC.RtlGetVersion(SeSystemEnvironmentPrivilegePoC.SeSystemEnvironmentPrivilegePoC/OSVERSIONINFOW&)
+  at SeSystemEnvironmentPrivilegePoC.SeSystemEnvironmentPrivilegePoC.Main () [0x00000] in <56cdfa818d1a4c2bbba98e376ba88a75>:0 
+[ERROR] FATAL UNHANDLED EXCEPTION: System.DllNotFoundException: ntdll.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) SeSystemEnvironmentPrivilegePoC.SeSystemEnvironmentPrivilegePoC.RtlGetVersion(SeSystemEnvironmentPrivilegePoC.SeSystemEnvironmentPrivilegePoC/OSVERSIONINFOW&)
+  at SeSystemEnvironmentPrivilegePoC.SeSystemEnvironmentPrivilegePoC.Main () [0x00000] in <56cdfa818d1a4c2bbba98e376ba88a75>:0 

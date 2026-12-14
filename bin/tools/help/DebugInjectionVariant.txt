@@ -1,0 +1,14 @@
+--[ HEVD Kernel Write PoC : SeDebugPrivilege - Code Injection
+
+[*] Current account is "ubuntu\root"
+[>] Trying to find token address for this process.
+
+Unhandled Exception:
+System.DllNotFoundException: advapi32.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) DebugInjectionVariant.DebugInjectionVariant.OpenProcessToken(intptr,DebugInjectionVariant.DebugInjectionVariant/TokenAccessFlags,intptr&)
+  at DebugInjectionVariant.DebugInjectionVariant.GetCurrentProcessTokenPointer () [0x00010] in <bdd64054f32640c3a2e798be8b15a07a>:0 
+  at DebugInjectionVariant.DebugInjectionVariant.Main () [0x0004d] in <bdd64054f32640c3a2e798be8b15a07a>:0 
+[ERROR] FATAL UNHANDLED EXCEPTION: System.DllNotFoundException: advapi32.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) DebugInjectionVariant.DebugInjectionVariant.OpenProcessToken(intptr,DebugInjectionVariant.DebugInjectionVariant/TokenAccessFlags,intptr&)
+  at DebugInjectionVariant.DebugInjectionVariant.GetCurrentProcessTokenPointer () [0x00010] in <bdd64054f32640c3a2e798be8b15a07a>:0 
+  at DebugInjectionVariant.DebugInjectionVariant.Main () [0x0004d] in <bdd64054f32640c3a2e798be8b15a07a>:0 

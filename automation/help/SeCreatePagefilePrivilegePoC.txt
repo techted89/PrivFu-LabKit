@@ -1,0 +1,12 @@
+[*] If you have SeCreatePagefilePrivilege, you can set configuration for pagefile.
+[*] This PoC tries to set pagefile option to specific values.
+
+Unhandled Exception:
+System.EntryPointNotFoundException: QueryDosDevice assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) SeCreatePagefilePrivilegePoC.SeCreatePagefilePrivilegePoC.QueryDosDevice(string,System.Text.StringBuilder,int)
+  at SeCreatePagefilePrivilegePoC.SeCreatePagefilePrivilegePoC.ConfigurePagefileOption () [0x00079] in <45713d7e27094641a8c27ad2244eba3f>:0 
+  at SeCreatePagefilePrivilegePoC.SeCreatePagefilePrivilegePoC.Main () [0x00014] in <45713d7e27094641a8c27ad2244eba3f>:0 
+[ERROR] FATAL UNHANDLED EXCEPTION: System.EntryPointNotFoundException: QueryDosDevice assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) SeCreatePagefilePrivilegePoC.SeCreatePagefilePrivilegePoC.QueryDosDevice(string,System.Text.StringBuilder,int)
+  at SeCreatePagefilePrivilegePoC.SeCreatePagefilePrivilegePoC.ConfigurePagefileOption () [0x00079] in <45713d7e27094641a8c27ad2244eba3f>:0 
+  at SeCreatePagefilePrivilegePoC.SeCreatePagefilePrivilegePoC.Main () [0x00014] in <45713d7e27094641a8c27ad2244eba3f>:0 

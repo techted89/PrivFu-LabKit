@@ -1,0 +1,14 @@
+[*] If you have SeTakeOwnershipPrivilege, you can change owner of any files and registries to caller.
+[*] This PoC tries to change owner of a privileged registry key to caller of this PoC.
+    |-> Target : "MACHINE\SYSTEM\CurrentControlSet\Services\dmwappushservice"
+[>] Trying to get caller account name and SID.
+
+Unhandled Exception:
+System.DllNotFoundException: advapi32.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) SeTakeOwnershipPrivilegePoC.SeTakeOwnershipPrivilegePoC.LookupAccountName(string,string,intptr,int&,System.Text.StringBuilder,int&,SeTakeOwnershipPrivilegePoC.SeTakeOwnershipPrivilegePoC/SID_NAME_USE&)
+  at SeTakeOwnershipPrivilegePoC.SeTakeOwnershipPrivilegePoC.ConvertAccountNameToSid (System.String& accountName, System.IntPtr& pSid, SeTakeOwnershipPrivilegePoC.SeTakeOwnershipPrivilegePoC+SID_NAME_USE& peUse) [0x00018] in <62f96dfbb03c4a108ab7291edbcac1bf>:0 
+  at SeTakeOwnershipPrivilegePoC.SeTakeOwnershipPrivilegePoC.Main () [0x00037] in <62f96dfbb03c4a108ab7291edbcac1bf>:0 
+[ERROR] FATAL UNHANDLED EXCEPTION: System.DllNotFoundException: advapi32.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) SeTakeOwnershipPrivilegePoC.SeTakeOwnershipPrivilegePoC.LookupAccountName(string,string,intptr,int&,System.Text.StringBuilder,int&,SeTakeOwnershipPrivilegePoC.SeTakeOwnershipPrivilegePoC/SID_NAME_USE&)
+  at SeTakeOwnershipPrivilegePoC.SeTakeOwnershipPrivilegePoC.ConvertAccountNameToSid (System.String& accountName, System.IntPtr& pSid, SeTakeOwnershipPrivilegePoC.SeTakeOwnershipPrivilegePoC+SID_NAME_USE& peUse) [0x00018] in <62f96dfbb03c4a108ab7291edbcac1bf>:0 
+  at SeTakeOwnershipPrivilegePoC.SeTakeOwnershipPrivilegePoC.Main () [0x00037] in <62f96dfbb03c4a108ab7291edbcac1bf>:0 

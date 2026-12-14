@@ -1,0 +1,13 @@
+[*] If you have SeTcbPrivilege, you can perform S4U Logon.
+[*] This PoC tries to perform S4U Logon and add "Builtin\Backup Operators" to current token group.
+[>] Trying to create S4U logon token.
+
+Unhandled Exception:
+System.DllNotFoundException: secur32.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) SeTcbPrivilegePoC.SeTcbPrivilegePoC.LsaConnectUntrusted(intptr&)
+  at SeTcbPrivilegePoC.SeTcbPrivilegePoC.GetMsvS4uLogonToken (System.String upn, System.String domain, System.Collections.Generic.List`1[T] localGroupSids) [0x00059] in <045c834b634e43939dbfbf6b94ac2789>:0 
+  at SeTcbPrivilegePoC.SeTcbPrivilegePoC.Main () [0x00044] in <045c834b634e43939dbfbf6b94ac2789>:0 
+[ERROR] FATAL UNHANDLED EXCEPTION: System.DllNotFoundException: secur32.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) SeTcbPrivilegePoC.SeTcbPrivilegePoC.LsaConnectUntrusted(intptr&)
+  at SeTcbPrivilegePoC.SeTcbPrivilegePoC.GetMsvS4uLogonToken (System.String upn, System.String domain, System.Collections.Generic.List`1[T] localGroupSids) [0x00059] in <045c834b634e43939dbfbf6b94ac2789>:0 
+  at SeTcbPrivilegePoC.SeTcbPrivilegePoC.Main () [0x00044] in <045c834b634e43939dbfbf6b94ac2789>:0 

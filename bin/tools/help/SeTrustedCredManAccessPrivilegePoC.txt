@@ -1,0 +1,14 @@
+[*] If you have SeTrustedCredmanAccessPrivilege, you can access any DPAPI data in the system.
+[*] This PoC tries to get a decrypted DPAPI blob for current user.
+[*] Current User : ubuntu\root
+[>] Trying to get an encrypted backup DPAPI blob.
+
+Unhandled Exception:
+System.DllNotFoundException: advapi32.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) SeTrustedCredManAccessPrivilegePoC.SeTrustedCredManAccessPrivilegePoC.CredBackupCredentials(intptr,string,intptr,int,int)
+  at SeTrustedCredManAccessPrivilegePoC.SeTrustedCredManAccessPrivilegePoC.DumpDPAPICredentials (System.IntPtr hToken, System.UInt32& nBlobSize, System.IntPtr& pBlobData) [0x00021] in <59ec0e0dee464aaebcc5b00c8c08e105>:0 
+  at SeTrustedCredManAccessPrivilegePoC.SeTrustedCredManAccessPrivilegePoC.Main () [0x00032] in <59ec0e0dee464aaebcc5b00c8c08e105>:0 
+[ERROR] FATAL UNHANDLED EXCEPTION: System.DllNotFoundException: advapi32.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) SeTrustedCredManAccessPrivilegePoC.SeTrustedCredManAccessPrivilegePoC.CredBackupCredentials(intptr,string,intptr,int,int)
+  at SeTrustedCredManAccessPrivilegePoC.SeTrustedCredManAccessPrivilegePoC.DumpDPAPICredentials (System.IntPtr hToken, System.UInt32& nBlobSize, System.IntPtr& pBlobData) [0x00021] in <59ec0e0dee464aaebcc5b00c8c08e105>:0 
+  at SeTrustedCredManAccessPrivilegePoC.SeTrustedCredManAccessPrivilegePoC.Main () [0x00032] in <59ec0e0dee464aaebcc5b00c8c08e105>:0 

@@ -1,0 +1,22 @@
+
+TrustExec - Tool to create TrustedInstaller process.
+
+Usage: TrustExec.exe [Options]
+
+	-h, --help        : Displays this help message.
+	-l, --lookup      : Flag to lookup account name or SID.
+	-n, --new-console : Flag to create new console. Use with -x flag.
+	-x, --exec        : Flag to execute command.
+	-a, --account     : Specifies account name to lookup.
+	-c, --command     : Specifies command to execute. Default is cmd.exe.
+	-e, --extra       : Specifies command to execute. Default is cmd.exe.
+	-m, --method      : Specifies method ID. Default is 0 (NtCreateToken method).
+	-s, --sid         : Specifies SID to lookup.
+
+Available Method IDs:
+	+ 0 - Leverages NtCreateToken syscall.
+	+ 1 - Leverages virtual logon.
+	+ 2 - Leverages service logon.
+	+ 3 - Leverages S4U logon.
+	+ 4 - Leverages TrustedInstaller service.
+

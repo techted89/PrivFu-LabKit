@@ -1,0 +1,11 @@
+
+SystemTaskExec - PoC to get SYSTEM privileges with scheduled task creation method.
+
+Usage: SystemTaskExec.exe [Options]
+
+	-h, --help     : Displays this help message.
+	-c, --command  : Specifies a command to execute (Default: "cmd.exe").
+	-u, --username : Specifies a username of Administrators group member (Optional).
+	-d, --domain   : Specifies a domain name for Administrators group member (Optional).
+	-p, --password : Specifies a password for Administrators group member (Optional).
+

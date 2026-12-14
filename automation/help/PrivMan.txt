@@ -1,0 +1,13 @@
+
+PrivMan - Tool to manipulate token privileges.
+
+Usage: PrivMan.exe [Options]
+
+	-h, --help    : Displays this help message.
+	-g, --get     : Flag to get token privileges status.
+	-p, --pid     : Specifies a PID to manipulate token privileges.
+	-d, --disable : Specifies a privilege name string to disable.
+	-e, --enable  : Specifies a privilege name string to enable.
+	-f, --filter  : Specifies a privilege name string to filter.
+	-r, --remove  : Specifies a privilege name string to remove.
+

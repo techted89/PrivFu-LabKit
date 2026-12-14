@@ -1,0 +1,14 @@
+--[ HEVD Kernel Write PoC : SeTcbPrivilege - S4U Logon
+
+[*] Current account is "ubuntu\root"
+[>] Trying to find token address for this process.
+
+Unhandled Exception:
+System.DllNotFoundException: ntdll.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) TcbS4uImpersonationVariant.TcbS4uImpersonationVariant.NtQuerySystemInformation(TcbS4uImpersonationVariant.TcbS4uImpersonationVariant/SYSTEM_INFORMATION_CLASS,intptr,uint,uint&)
+  at TcbS4uImpersonationVariant.TcbS4uImpersonationVariant.GetCurrentProcessTokenPointer () [0x0001f] in <12b013c02e49488abc0ee67eadd72791>:0 
+  at TcbS4uImpersonationVariant.TcbS4uImpersonationVariant.Main () [0x0004d] in <12b013c02e49488abc0ee67eadd72791>:0 
+[ERROR] FATAL UNHANDLED EXCEPTION: System.DllNotFoundException: ntdll.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) TcbS4uImpersonationVariant.TcbS4uImpersonationVariant.NtQuerySystemInformation(TcbS4uImpersonationVariant.TcbS4uImpersonationVariant/SYSTEM_INFORMATION_CLASS,intptr,uint,uint&)
+  at TcbS4uImpersonationVariant.TcbS4uImpersonationVariant.GetCurrentProcessTokenPointer () [0x0001f] in <12b013c02e49488abc0ee67eadd72791>:0 
+  at TcbS4uImpersonationVariant.TcbS4uImpersonationVariant.Main () [0x0004d] in <12b013c02e49488abc0ee67eadd72791>:0 

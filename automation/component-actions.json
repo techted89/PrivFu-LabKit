@@ -1,0 +1,1604 @@
+{
+  "schema": "privfutelabkit/component-actions/v1",
+  "components": [
+    {
+      "name": "EfsPotato",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/ArtsOfGetSystem/EfsPotato.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "ArtsOfGetSystem",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "NamedPipeClient",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/ArtsOfGetSystem/NamedPipeClient.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "ArtsOfGetSystem",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "PrintSpoofer",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/ArtsOfGetSystem/PrintSpoofer.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "ArtsOfGetSystem",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "SystemServiceExec",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/ArtsOfGetSystem/SystemServiceExec.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "ArtsOfGetSystem",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "TokenStealing",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/ArtsOfGetSystem/TokenStealing.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "ArtsOfGetSystem",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "WfpTokenDup",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/ArtsOfGetSystem/WfpTokenDup.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "ArtsOfGetSystem",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "CreateAssignTokenVariant",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/KernelWritePoCs/CreateAssignTokenVariant.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "KernelWritePoCs",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "CreateImpersonateTokenVariant",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/KernelWritePoCs/CreateImpersonateTokenVariant.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "KernelWritePoCs",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "CreateTokenVariant",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/KernelWritePoCs/CreateTokenVariant.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "KernelWritePoCs",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "DebugInjectionVariant",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/KernelWritePoCs/DebugInjectionVariant.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "KernelWritePoCs",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "DebugUpdateProcVariant",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/KernelWritePoCs/DebugUpdateProcVariant.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "KernelWritePoCs",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "RestoreServiceModificationVariant",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/KernelWritePoCs/RestoreServiceModificationVariant.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "KernelWritePoCs",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "SecondaryLogonVariant",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/KernelWritePoCs/SecondaryLogonVariant.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "KernelWritePoCs",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "TakeOwnershipServiceModificationVariant",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/KernelWritePoCs/TakeOwnershipServiceModificationVariant.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "KernelWritePoCs",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "TcbS4uAssignTokenVariant",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/KernelWritePoCs/TcbS4uAssignTokenVariant.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "KernelWritePoCs",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "TcbS4uImpersonationVariant",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/KernelWritePoCs/TcbS4uImpersonationVariant.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "KernelWritePoCs",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "BackgroundShell",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/PowerOfTcb/BackgroundShell.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "PowerOfTcb",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "DesktopShell",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/PowerOfTcb/DesktopShell.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "PowerOfTcb",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "S4ULogonShell",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/PowerOfTcb/S4ULogonShell.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "PowerOfTcb",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "ServiceShell",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/PowerOfTcb/ServiceShell.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "PowerOfTcb",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "VirtualShell",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/PowerOfTcb/VirtualShell.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "PowerOfTcb",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "PrivMan",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/PrivMan/PrivMan.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "PrivMan",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "SeAuditPrivilegePoC",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/PrivilegedOperations/SeAuditPrivilegePoC.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "PrivilegedOperations",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "SeBackupPrivilegePoC",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/PrivilegedOperations/SeBackupPrivilegePoC.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "PrivilegedOperations",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "SeCreatePagefilePrivilegePoC",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/PrivilegedOperations/SeCreatePagefilePrivilegePoC.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "PrivilegedOperations",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "SeCreateTokenPrivilegePoC",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/PrivilegedOperations/SeCreateTokenPrivilegePoC.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "PrivilegedOperations",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "SeDebugPrivilegePoC",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/PrivilegedOperations/SeDebugPrivilegePoC.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "PrivilegedOperations",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "SeLockMemoryPrivilegePoC",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/PrivilegedOperations/SeLockMemoryPrivilegePoC.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "PrivilegedOperations",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "SeRestorePrivilegePoC",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/PrivilegedOperations/SeRestorePrivilegePoC.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "PrivilegedOperations",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "SeSecurityPrivilegePoC",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/PrivilegedOperations/SeSecurityPrivilegePoC.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "PrivilegedOperations",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "SeShutdownPrivilegePoC",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/PrivilegedOperations/SeShutdownPrivilegePoC.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "PrivilegedOperations",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "SeSystemEnvironmentPrivilegePoC",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/PrivilegedOperations/SeSystemEnvironmentPrivilegePoC.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "PrivilegedOperations",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "SeTakeOwnershipPrivilegePoC",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/PrivilegedOperations/SeTakeOwnershipPrivilegePoC.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "PrivilegedOperations",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "SeTcbPrivilegePoC",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/PrivilegedOperations/SeTcbPrivilegePoC.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "PrivilegedOperations",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "SeTrustedCredManAccessPrivilegePoC",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/PrivilegedOperations/SeTrustedCredManAccessPrivilegePoC.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "PrivilegedOperations",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "S4uDelegator",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/S4uDelegator/S4uDelegator.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "S4uDelegator",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "SwitchPriv",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/SwitchPriv/SwitchPriv.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "SwitchPriv",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "TokenAssignor",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/TokenAssignor/TokenAssignor.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "TokenAssignor",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "GetNewCapabilityName",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/TokenDump/GetNewCapabilityName.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "TokenDump",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "TokenDump",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/TokenDump/TokenDump.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "TokenDump",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "TrustExec",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/TrustExec/TrustExec.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "TrustExec",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "UserRightsUtil",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/PoCs/UserRightsUtil/UserRightsUtil.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "UserRightsUtil",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework 4.5.2+"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "NamedPipeImpersonation",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/CompileOnly/NamedPipeImpersonation.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": true,
+      "section": "CompileOnly",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework",
+        "COM interop stub build"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "build",
+        "dry-run"
+      ]
+    },
+    {
+      "name": "SystemTaskExec",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/CompileOnly/SystemTaskExec.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": true,
+      "section": "CompileOnly",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework",
+        "COM interop stub build"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "build",
+        "dry-run"
+      ]
+    },
+    {
+      "name": "TaskSchedulerStub",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/CompileOnly/TaskSchedulerStub.dll",
+      "kind": "dll",
+      "runnable": false,
+      "compileOnly": true,
+      "section": "CompileOnly",
+      "prerequisites": [
+        "Windows x64",
+        ".NET Framework",
+        "COM interop stub build"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "plan",
+        "build",
+        "dry-run"
+      ]
+    },
+    {
+      "name": "DesktopShellLib.dll",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/Libraries/DesktopShellLib.dll",
+      "kind": "dll",
+      "runnable": false,
+      "compileOnly": false,
+      "section": "Libraries",
+      "prerequisites": [
+        "Windows x64",
+        "appropriate host/debugger"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "load"
+      ]
+    },
+    {
+      "name": "HijackShellLib.dll",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/Libraries/HijackShellLib.dll",
+      "kind": "dll",
+      "runnable": false,
+      "compileOnly": false,
+      "section": "Libraries",
+      "prerequisites": [
+        "Windows x64",
+        "appropriate host/debugger"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "load"
+      ]
+    },
+    {
+      "name": "PrivEditor.dll",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/Libraries/PrivEditor.dll",
+      "kind": "dll",
+      "runnable": false,
+      "compileOnly": false,
+      "section": "Libraries",
+      "prerequisites": [
+        "Windows x64",
+        "appropriate host/debugger"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "load"
+      ]
+    },
+    {
+      "name": "TaskSchedulerStub.dll",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/Libraries/TaskSchedulerStub.dll",
+      "kind": "dll",
+      "runnable": false,
+      "compileOnly": false,
+      "section": "Libraries",
+      "prerequisites": [
+        "Windows x64",
+        "appropriate host/debugger"
+      ],
+      "actions": [
+        "inventory",
+        "help",
+        "load"
+      ]
+    },
+    {
+      "name": "AlwaysInstallElevated",
+      "source": "Cookbook",
+      "path": "cookbook/Scripts/AlwaysInstallElevated.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Scripts",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "authorized lab"
+      ],
+      "actions": [
+        "inventory",
+        "verify",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "AnswerFiles",
+      "source": "Cookbook",
+      "path": "cookbook/Scripts/AnswerFiles.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Scripts",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "authorized lab"
+      ],
+      "actions": [
+        "inventory",
+        "verify",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "EnableLocalAdmin",
+      "source": "Cookbook",
+      "path": "cookbook/Scripts/EnableLocalAdmin.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Scripts",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "authorized lab"
+      ],
+      "actions": [
+        "inventory",
+        "verify",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "EnableUAC",
+      "source": "Cookbook",
+      "path": "cookbook/Scripts/EnableUAC.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Scripts",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "authorized lab"
+      ],
+      "actions": [
+        "inventory",
+        "verify",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "HardcodedCredentialsDotNetApp",
+      "source": "Cookbook",
+      "path": "cookbook/Scripts/HardcodedCredentialsDotNetApp.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Scripts",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "authorized lab"
+      ],
+      "actions": [
+        "inventory",
+        "verify",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "HardcodedCredentialsJavaApp",
+      "source": "Cookbook",
+      "path": "cookbook/Scripts/HardcodedCredentialsJavaApp.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Scripts",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "authorized lab"
+      ],
+      "actions": [
+        "inventory",
+        "verify",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "LogonAutostartExecutionRegistryRunKeys",
+      "source": "Cookbook",
+      "path": "cookbook/Scripts/LogonAutostartExecutionRegistryRunKeys.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Scripts",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "authorized lab"
+      ],
+      "actions": [
+        "inventory",
+        "verify",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "LogonAutostartExecutionStartupFolder",
+      "source": "Cookbook",
+      "path": "cookbook/Scripts/LogonAutostartExecutionStartupFolder.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Scripts",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "authorized lab"
+      ],
+      "actions": [
+        "inventory",
+        "verify",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "SeBackupPrivilege",
+      "source": "Cookbook",
+      "path": "cookbook/Scripts/SeBackupPrivilege.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Scripts",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "authorized lab"
+      ],
+      "actions": [
+        "inventory",
+        "verify",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "SeImpersonatePrivilege",
+      "source": "Cookbook",
+      "path": "cookbook/Scripts/SeImpersonatePrivilege.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Scripts",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "authorized lab"
+      ],
+      "actions": [
+        "inventory",
+        "verify",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "StoredCredentialsRunas",
+      "source": "Cookbook",
+      "path": "cookbook/Scripts/StoredCredentialsRunas.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Scripts",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "authorized lab"
+      ],
+      "actions": [
+        "inventory",
+        "verify",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "StoredCredentialsWinlogon",
+      "source": "Cookbook",
+      "path": "cookbook/Scripts/StoredCredentialsWinlogon.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Scripts",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "authorized lab"
+      ],
+      "actions": [
+        "inventory",
+        "verify",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "TurnOffAV",
+      "source": "Cookbook",
+      "path": "cookbook/Scripts/TurnOffAV.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Scripts",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "authorized lab"
+      ],
+      "actions": [
+        "inventory",
+        "verify",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "UnquotedServicePath",
+      "source": "Cookbook",
+      "path": "cookbook/Scripts/UnquotedServicePath.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Scripts",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "authorized lab"
+      ],
+      "actions": [
+        "inventory",
+        "verify",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "WeakRegistryPermissions",
+      "source": "Cookbook",
+      "path": "cookbook/Scripts/WeakRegistryPermissions.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Scripts",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "authorized lab"
+      ],
+      "actions": [
+        "inventory",
+        "verify",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "WeakServiceBinaryPermissions",
+      "source": "Cookbook",
+      "path": "cookbook/Scripts/WeakServiceBinaryPermissions.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Scripts",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "authorized lab"
+      ],
+      "actions": [
+        "inventory",
+        "verify",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "WeakServicePermissions",
+      "source": "Cookbook",
+      "path": "cookbook/Scripts/WeakServicePermissions.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Scripts",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "authorized lab"
+      ],
+      "actions": [
+        "inventory",
+        "verify",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "fixed/EnableLocalAdmin",
+      "source": "CookbookFixed",
+      "path": "bin/tools/fixed/EnableLocalAdmin.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Fixed",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "authorized lab"
+      ],
+      "actions": [
+        "inventory",
+        "verify",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "fixed/StoredCredentialsRunas",
+      "source": "CookbookFixed",
+      "path": "bin/tools/fixed/StoredCredentialsRunas.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Fixed",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "authorized lab"
+      ],
+      "actions": [
+        "inventory",
+        "verify",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "fixed/StoredCredentialsWinlogon",
+      "source": "CookbookFixed",
+      "path": "bin/tools/fixed/StoredCredentialsWinlogon.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Fixed",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "authorized lab"
+      ],
+      "actions": [
+        "inventory",
+        "verify",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "fixed/TurnOffAV",
+      "source": "CookbookFixed",
+      "path": "bin/tools/fixed/TurnOffAV.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Fixed",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "authorized lab"
+      ],
+      "actions": [
+        "inventory",
+        "verify",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "fixed/UnquotedServicePath",
+      "source": "CookbookFixed",
+      "path": "bin/tools/fixed/UnquotedServicePath.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Fixed",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "authorized lab"
+      ],
+      "actions": [
+        "inventory",
+        "verify",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "privfuctl.exe",
+      "source": "PrivFu",
+      "path": "bin/windows-x64/privfuctl.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Frontend",
+      "prerequisites": [
+        "matching OS/architecture"
+      ],
+      "actions": [
+        "inventory",
+        "list",
+        "plan",
+        "dry-run"
+      ]
+    },
+    {
+      "name": "privfuctl-arm64.exe",
+      "source": "PrivFu",
+      "path": "bin/windows-arm64/privfuctl-arm64.exe",
+      "kind": "exe",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Frontend",
+      "prerequisites": [
+        "matching OS/architecture"
+      ],
+      "actions": [
+        "inventory",
+        "list",
+        "plan",
+        "dry-run"
+      ]
+    },
+    {
+      "name": "privfuctl-linux",
+      "source": "PrivFu",
+      "path": "bin/linux/privfuctl-linux",
+      "kind": "bin",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Frontend",
+      "prerequisites": [
+        "matching OS/architecture"
+      ],
+      "actions": [
+        "inventory",
+        "list",
+        "plan",
+        "dry-run"
+      ]
+    },
+    {
+      "name": "LabKit-Scan",
+      "source": "LabKit",
+      "path": "System/LabKit-Scan.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "System",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "authorized lab"
+      ],
+      "actions": [
+        "inventory",
+        "scan",
+        "report"
+      ]
+    },
+    {
+      "name": "Verify-LabKit",
+      "source": "LabKit",
+      "path": "System/Verify-LabKit.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "System",
+      "prerequisites": [
+        "Windows PowerShell 5.1+"
+      ],
+      "actions": [
+        "inventory",
+        "verify",
+        "report"
+      ]
+    },
+    {
+      "name": "LabKit-TUI",
+      "source": "LabKit",
+      "path": "tui/LabKit-TUI.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "TUI",
+      "prerequisites": [
+        "Windows PowerShell 5.1+"
+      ],
+      "actions": [
+        "inventory",
+        "menu",
+        "scan",
+        "plan",
+        "execute"
+      ]
+    },
+    {
+      "name": "PrivescEnum",
+      "source": "LabKit",
+      "path": "bin/tools/extra/PrivescEnum.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Tools",
+      "prerequisites": [
+        "Windows PowerShell 5.1+"
+      ],
+      "actions": [
+        "inventory",
+        "enumerate",
+        "help"
+      ]
+    },
+    {
+      "name": "Build-Cookbook",
+      "source": "LabKit",
+      "path": "bin/tools/build/Build-Cookbook.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Build",
+      "prerequisites": [
+        ".NET SDK + net472 targeting pack"
+      ],
+      "actions": [
+        "inventory",
+        "build",
+        "verify"
+      ]
+    },
+    {
+      "name": "PrivFu-Automation",
+      "source": "LabKit",
+      "path": "bin/windows-x64/PrivFu-Automation.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Automation",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "PrivFu root"
+      ],
+      "actions": [
+        "inventory",
+        "select",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    },
+    {
+      "name": "Cookbook-Automation",
+      "source": "LabKit",
+      "path": "bin/windows-x64/Cookbook-Automation.ps1",
+      "kind": "ps1",
+      "runnable": true,
+      "compileOnly": false,
+      "section": "Automation",
+      "prerequisites": [
+        "Windows PowerShell 5.1+",
+        "Cookbook root"
+      ],
+      "actions": [
+        "inventory",
+        "import",
+        "list",
+        "verify",
+        "plan",
+        "dry-run",
+        "run"
+      ]
+    }
+  ]
+}

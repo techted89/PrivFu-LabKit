@@ -1,0 +1,13 @@
+
+PrintSpoofer - PoC to get SYSTEM privileges with print spooler method.
+
+Usage: PrintSpoofer.exe [Options]
+
+	-h, --help        : Displays this help message.
+	-i, --interactive : Flag to execute command with interactive mode.
+	-c, --command     : Specifies command to execute.
+	-s, --session     : Specifies session ID.
+	-t, --timeout     : Specifies timeout in milliseconds. Default is 3,000 ms.
+
+[!] -c option is required.
+

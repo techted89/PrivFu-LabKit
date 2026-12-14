@@ -1,0 +1,10 @@
+
+S4ULogonShell - PoC to create S4U Logon process.
+
+Usage: S4ULogonShell.exe [Options]
+
+	-h, --help        : Displays this help message.
+	-c, --command     : Specifies command to execute. Default is cmd.exe.
+	-i, --interactive : Flag to execute process with same console.
+	-n, --new-console : Flag to execute process with new console.
+

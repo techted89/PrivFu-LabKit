@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <UseWindowsForms>false</UseWindowsForms>
+    <AssemblyName>Service1</AssemblyName>
+    <RootNamespace>Service_1</RootNamespace>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Configuration.Install" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Service_1.Designer.cs" />
+    <Compile Include="Service1.Program.cs" />
+    <Compile Include="Service1.ProjectInstaller.cs" />
+    <Compile Include="..\..\..\..\Windows-Local-Privilege-Escalation-Cookbook\Lab-Setup-Source-Code\Service 1.cs" Link="Service 1.cs" />
+    <Compile Include="..\..\..\..\Windows-Local-Privilege-Escalation-Cookbook\Lab-Setup-Source-Code\ProjectInstaller.Service1.Designer.cs" Link="ProjectInstaller.Service1.Designer.cs" />
+  </ItemGroup>
+</Project>

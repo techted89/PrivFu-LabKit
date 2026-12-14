@@ -1,0 +1,14 @@
+--[ HEVD Kernel Write PoC : SeCreateTokenPrivilege And SeAssignPrimaryTokenPrivilege
+
+[*] Current account is "ubuntu\root"
+[>] Trying to find token address for this process.
+
+Unhandled Exception:
+System.DllNotFoundException: advapi32.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) CreateAssignTokenVariant.CreateAssignTokenVariant.OpenProcessToken(intptr,CreateAssignTokenVariant.CreateAssignTokenVariant/TokenAccessFlags,intptr&)
+  at CreateAssignTokenVariant.CreateAssignTokenVariant.GetCurrentProcessTokenPointer () [0x00010] in <d51977c19e14478e9ef7cf501b312066>:0 
+  at CreateAssignTokenVariant.CreateAssignTokenVariant.Main () [0x0004d] in <d51977c19e14478e9ef7cf501b312066>:0 
+[ERROR] FATAL UNHANDLED EXCEPTION: System.DllNotFoundException: advapi32.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) CreateAssignTokenVariant.CreateAssignTokenVariant.OpenProcessToken(intptr,CreateAssignTokenVariant.CreateAssignTokenVariant/TokenAccessFlags,intptr&)
+  at CreateAssignTokenVariant.CreateAssignTokenVariant.GetCurrentProcessTokenPointer () [0x00010] in <d51977c19e14478e9ef7cf501b312066>:0 
+  at CreateAssignTokenVariant.CreateAssignTokenVariant.Main () [0x0004d] in <d51977c19e14478e9ef7cf501b312066>:0 

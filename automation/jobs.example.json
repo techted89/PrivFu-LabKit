@@ -1,0 +1,10 @@
+{
+  "name": "PrivFu safe discovery jobs",
+  "stopOnError": false,
+  "jobs": [
+    { "tool": "PrintSpoofer", "args": ["-h"] },
+    { "tool": "TokenDump", "args": ["-h"] },
+    { "tool": "SwitchPriv", "argsString": "-h" },
+    { "tool": "NamedPipeImpersonation", "args": ["-h"], "includeCompileOnly": true }
+  ]
+}

@@ -1,0 +1,14 @@
+--[ HEVD Kernel Write PoC : Secondary Logon
+
+[*] Current account is "ubuntu\root"
+[>] Trying to find token address for this process.
+
+Unhandled Exception:
+System.DllNotFoundException: advapi32.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) SecondaryLogonVariant.SecondaryLogonVariant.OpenProcessToken(intptr,SecondaryLogonVariant.SecondaryLogonVariant/TokenAccessFlags,intptr&)
+  at SecondaryLogonVariant.SecondaryLogonVariant.GetCurrentProcessTokenPointer () [0x00010] in <2f153b1dfd69407195b1334be3c1855f>:0 
+  at SecondaryLogonVariant.SecondaryLogonVariant.Main () [0x0004d] in <2f153b1dfd69407195b1334be3c1855f>:0 
+[ERROR] FATAL UNHANDLED EXCEPTION: System.DllNotFoundException: advapi32.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) SecondaryLogonVariant.SecondaryLogonVariant.OpenProcessToken(intptr,SecondaryLogonVariant.SecondaryLogonVariant/TokenAccessFlags,intptr&)
+  at SecondaryLogonVariant.SecondaryLogonVariant.GetCurrentProcessTokenPointer () [0x00010] in <2f153b1dfd69407195b1334be3c1855f>:0 
+  at SecondaryLogonVariant.SecondaryLogonVariant.Main () [0x0004d] in <2f153b1dfd69407195b1334be3c1855f>:0 

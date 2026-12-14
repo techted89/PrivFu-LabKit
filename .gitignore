@@ -1,0 +1,29 @@
+# Generated runtime outputs, scan artifacts, and logs
+automation/logs/*
+automation/scans/*
+automation/runbooks/*
+!automation/logs/.gitkeep
+!automation/scans/.gitkeep
+!automation/runbooks/.gitkeep
+
+# Local build outputs and temporary clutter
+**/obj/
+**/bin/Debug/
+**/bin/Release/
+*.nupkg
+*.tmp
+*.bak
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vs/
+*.user
+*.suo
+
+# Never commit credentials, session tokens, or raw environment dumps
+**/*.credentials
+**/secrets.*
+**/.env
+**/.env.*
+!/.env.example

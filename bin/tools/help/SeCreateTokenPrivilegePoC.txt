@@ -1,0 +1,13 @@
+[*] If you have SeCreateTokenPrivilege, you can create elevated tokens.
+
+Unhandled Exception:
+System.DllNotFoundException: advapi32.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) SeCreateTokenPrivilegePoC.SeCreateTokenPrivilegePoC.AllocateLocallyUniqueId(SeCreateTokenPrivilegePoC.SeCreateTokenPrivilegePoC/LUID&)
+  at SeCreateTokenPrivilegePoC.SeCreateTokenPrivilegePoC+TOKEN_SOURCE..ctor (System.String name) [0x0002b] in <4804c7b010cb4e4caba6ed02ad6bda19>:0 
+  at SeCreateTokenPrivilegePoC.SeCreateTokenPrivilegePoC.CreateElevatedToken (SeCreateTokenPrivilegePoC.SeCreateTokenPrivilegePoC+TOKEN_TYPE tokenType) [0x00006] in <4804c7b010cb4e4caba6ed02ad6bda19>:0 
+  at SeCreateTokenPrivilegePoC.SeCreateTokenPrivilegePoC.Main () [0x0000a] in <4804c7b010cb4e4caba6ed02ad6bda19>:0 
+[ERROR] FATAL UNHANDLED EXCEPTION: System.DllNotFoundException: advapi32.dll assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) SeCreateTokenPrivilegePoC.SeCreateTokenPrivilegePoC.AllocateLocallyUniqueId(SeCreateTokenPrivilegePoC.SeCreateTokenPrivilegePoC/LUID&)
+  at SeCreateTokenPrivilegePoC.SeCreateTokenPrivilegePoC+TOKEN_SOURCE..ctor (System.String name) [0x0002b] in <4804c7b010cb4e4caba6ed02ad6bda19>:0 
+  at SeCreateTokenPrivilegePoC.SeCreateTokenPrivilegePoC.CreateElevatedToken (SeCreateTokenPrivilegePoC.SeCreateTokenPrivilegePoC+TOKEN_TYPE tokenType) [0x00006] in <4804c7b010cb4e4caba6ed02ad6bda19>:0 
+  at SeCreateTokenPrivilegePoC.SeCreateTokenPrivilegePoC.Main () [0x0000a] in <4804c7b010cb4e4caba6ed02ad6bda19>:0 

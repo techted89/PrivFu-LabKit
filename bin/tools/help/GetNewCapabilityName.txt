@@ -1,0 +1,17 @@
+[>] Searching AppxManifest.xml from "".
+
+Unhandled Exception:
+System.ArgumentNullException: Value cannot be null.
+Parameter name: path
+  at System.IO.Directory.InternalEnumeratePaths (System.String path, System.String searchPattern, System.IO.SearchTarget searchTarget, System.IO.EnumerationOptions options) [0x00006] in <66b0cee635f64164bb363768544b955a>:0 
+  at System.IO.Directory.GetDirectories (System.String path) [0x0000b] in <66b0cee635f64164bb363768544b955a>:0 
+  at GetNewCapabilityName.Library.Helpers.EnumerateFilesRecursive (System.String directoryPath, System.String pattern) [0x00006] in <583b804714a142df999e3eda1dc71363>:0 
+  at GetNewCapabilityName.Library.Modules.GetCapabilityNames () [0x0009d] in <583b804714a142df999e3eda1dc71363>:0 
+  at GetNewCapabilityName.GetNewCapabilityName.Main () [0x00000] in <583b804714a142df999e3eda1dc71363>:0 
+[ERROR] FATAL UNHANDLED EXCEPTION: System.ArgumentNullException: Value cannot be null.
+Parameter name: path
+  at System.IO.Directory.InternalEnumeratePaths (System.String path, System.String searchPattern, System.IO.SearchTarget searchTarget, System.IO.EnumerationOptions options) [0x00006] in <66b0cee635f64164bb363768544b955a>:0 
+  at System.IO.Directory.GetDirectories (System.String path) [0x0000b] in <66b0cee635f64164bb363768544b955a>:0 
+  at GetNewCapabilityName.Library.Helpers.EnumerateFilesRecursive (System.String directoryPath, System.String pattern) [0x00006] in <583b804714a142df999e3eda1dc71363>:0 
+  at GetNewCapabilityName.Library.Modules.GetCapabilityNames () [0x0009d] in <583b804714a142df999e3eda1dc71363>:0 
+  at GetNewCapabilityName.GetNewCapabilityName.Main () [0x00000] in <583b804714a142df999e3eda1dc71363>:0 

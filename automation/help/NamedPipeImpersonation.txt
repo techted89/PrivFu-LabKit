@@ -1,0 +1,12 @@
+
+NamedPipeImpersonation - PoC to get SYSTEM privileges with named pipe method.
+
+Usage: NamedPipeImpersonation.exe [Options]
+
+	-h, --help    : Displays this help message.
+	-c, --command : Specifies a command to execute (Default: 'cmd.exe').
+	-m, --method  : Specifies method. '0' for cmd.exe service, '1' for dropper service, '2' for scheduled tasks.
+	-t, --timeout : Specifies timeout in milliseconds. Default is 3,000 ms.
+
+[!] -m option is required.
+

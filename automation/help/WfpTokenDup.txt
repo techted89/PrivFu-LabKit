@@ -1,0 +1,11 @@
+
+WfpTokenDup - PoC for token stealing with Windows Filtering Platform.
+
+Usage: WfpTokenDup.exe [Options]
+
+	-h, --help    : Displays this help message.
+	-S, --system  : Flag to get SYSTEM shell.
+	-p, --pid     : Specifies PID to duplicate token handle in decimal format.
+	-s, --session : Specifies interactive session ID.
+	-v, --value   : Specifies handle value to duplicate token handle in hex format.
+

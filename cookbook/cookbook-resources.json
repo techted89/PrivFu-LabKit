@@ -1,0 +1,2891 @@
+{
+  "source": "https://github.com/nickvourd/Windows-Local-Privilege-Escalation-Cookbook",
+  "root": "/root/privTokenCompile/Windows-Local-Privilege-Escalation-Cookbook",
+  "imported": "2026-12-14T06:46:30.7653016+00:00",
+  "counts": {
+    "files": 223,
+    "notes": 15,
+    "setupScripts": 17,
+    "sourceFiles": 17,
+    "binaries": 8,
+    "images": 164,
+    "issues": 11
+  },
+  "checksums": [
+    {
+      "file": "21A208E615C77D2CA3B2C16C86851A0F",
+      "md5": "ncv_amd64.exe"
+    },
+    {
+      "file": "1.exe       \tAD78384BB3D30A47E32B7080D24B332C",
+      "md5": "service"
+    },
+    {
+      "file": "936D5F332168C263C1B43DCF24350438",
+      "md5": "service2.exe"
+    },
+    {
+      "file": "9883769C732076059739DC1F11B91155",
+      "md5": "service3.exe"
+    },
+    {
+      "file": "867A96D7C60FD18109B717E20A416531",
+      "md5": "service4.exe"
+    },
+    {
+      "file": "9E7CF367A5550FDCA2665D91064D6111",
+      "md5": "customdotnetapp.exe"
+    },
+    {
+      "file": "63282D825FE2D8C451D7474704797144",
+      "md5": "customjavaapp.jar"
+    }
+  ],
+  "files": [
+    {
+      "path": "LICENSE",
+      "kind": "other",
+      "bytes": 1070,
+      "md5": "b3da5ed50f44e85e2dfb890f52846915",
+      "sha256": "4af0ec4a6683062eeafb439d80933c5ff9e067142dc6a532faae5eb8d9451df9",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "README.md",
+      "kind": "docs",
+      "bytes": 7916,
+      "md5": "e3ffe09fc3b564d6e0fa091d2bd984f0",
+      "sha256": "13f018ba21d838c9952743532a0681bd1f32ea989b03c0ee57eea3b0bb2da385",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Add-Exetension-Visula-Studio.png",
+      "kind": "image",
+      "bytes": 76122,
+      "md5": "6d5dcf6942a808d124684fcc64352aac",
+      "sha256": "2f199d0ecbf34eee8012e9e2068f95ca1054483ddd283f821b2ed08ef7636845",
+      "linkedBy": [
+        "Notes/AlwaysInstallElevated.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AllwaysInstall-Priv-Esc.png",
+      "kind": "image",
+      "bytes": 203164,
+      "md5": "cdfdb67b0d297809b3e0160076b9060a",
+      "sha256": "eda07803937abf701bb22ceddf638ef9bc3c6717d2d659e4c8a724d8cb663763",
+      "linkedBy": [
+        "Notes/AlwaysInstallElevated.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AllwaysInstallElevated-Computer-1.png",
+      "kind": "image",
+      "bytes": 78881,
+      "md5": "4000c3c2c591a7b2237d81836843c29a",
+      "sha256": "4029688f6341dda528cda73b28ee88332418ceaa1f4bb0edcf201686280e6da0",
+      "linkedBy": [
+        "Notes/AlwaysInstallElevated.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AllwaysInstallElevated-Computer-2.png",
+      "kind": "image",
+      "bytes": 173688,
+      "md5": "134aca3f456ef9ec9af034409107cbb0",
+      "sha256": "96e3289ce955383e3750eb705f6b16de21d4ea30647af80ae1e9ada380776152",
+      "linkedBy": [
+        "Notes/AlwaysInstallElevated.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AllwaysInstallElevated-Computer-3.png",
+      "kind": "image",
+      "bytes": 135706,
+      "md5": "e2af76f7938f83fd6d2e30cbe1df5d49",
+      "sha256": "4bf451fefcf66eb9286db11bac480080931799f05708035f587d40b3d2adc107",
+      "linkedBy": [
+        "Notes/AlwaysInstallElevated.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AllwaysInstallElevated-Lab-Setup-Script.png",
+      "kind": "image",
+      "bytes": 45584,
+      "md5": "2735210bc9576219960253094d025b57",
+      "sha256": "b712145bfb52c3397ac738bb2ee9929ab9e61606ecb7517573ca6e08f539ce69",
+      "linkedBy": [
+        "Notes/AlwaysInstallElevated.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AllwaysInstallElevated-User-4.png",
+      "kind": "image",
+      "bytes": 70249,
+      "md5": "aa98199ea63bcbdbdf9cf4999333e4e1",
+      "sha256": "ea6e3cc37981d34422ece9375518d3137d82206e87766fff24d0f057adb17395",
+      "linkedBy": [
+        "Notes/AlwaysInstallElevated.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AllwaysInstallElevated-User-5.png",
+      "kind": "image",
+      "bytes": 148982,
+      "md5": "206072d3f34ca11d975cc93b160a12bc",
+      "sha256": "be13abda178013ba333c7073ff4ec6aceeb91ec1bf0a5c227a87159c8891072d",
+      "linkedBy": [
+        "Notes/AlwaysInstallElevated.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AllwaysInstallElevated-User-6.png",
+      "kind": "image",
+      "bytes": 68673,
+      "md5": "946667672902c69df82bc56c8ae0ca5a",
+      "sha256": "badf275c201e1bab2dd61a684ea7381281a962eb43487a2d879ca89719e30c86",
+      "linkedBy": [
+        "Notes/AlwaysInstallElevated.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AlwaysInstallElevated-Elevated-Privileges.png",
+      "kind": "image",
+      "bytes": 61827,
+      "md5": "1239d8c5bfa0aa3ab630876463745e67",
+      "sha256": "c8b96a302f5136d209fde790f1a4e76169abf6b13236d2790f892c3128d92f50",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AlwaysInstallElevated-Manual-Enumeration.png",
+      "kind": "image",
+      "bytes": 27178,
+      "md5": "cacad1c723376738e9dffe3ec137ee52",
+      "sha256": "9a2cb37bbbfeb9507d160112e7c6e74a225d2184b1d95a33d2965d92fa670909",
+      "linkedBy": [
+        "Notes/AlwaysInstallElevated.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AlwaysInstallElevated-New-Session.png",
+      "kind": "image",
+      "bytes": 71843,
+      "md5": "4bd1b8c40a68ebb60ab95bfea49c36d6",
+      "sha256": "8637805aaf7cd41a7406a5b51b058e0037393ff7eddf00fcb6aa19d33cbfb758",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AlwaysInstallElevated-SharpUp.png",
+      "kind": "image",
+      "bytes": 19274,
+      "md5": "0a479bcdb84571d92a47e4d50e454d2e",
+      "sha256": "c42de13a6ab784953a102d7e5d544c9c7dc9f383b1d1d5d74f4dce0f25926b23",
+      "linkedBy": [
+        "Notes/AlwaysInstallElevated.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Answer-Files-Exploitation-2.png",
+      "kind": "image",
+      "bytes": 33255,
+      "md5": "22544fe34f0565d6f6d0f8bfde589141",
+      "sha256": "d87822cde68be99c8536024fd1534870c75935dbe81984f4c416185fe912cd24",
+      "linkedBy": [
+        "Notes/AnswerFiles.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Answer-Files-Exploitation.png",
+      "kind": "image",
+      "bytes": 51193,
+      "md5": "8c4c2b070294202c91960dea85f15f36",
+      "sha256": "4ce12c7a5233c45d40a579d2816a548e1f160369f5308412a49f49afe6f56335",
+      "linkedBy": [
+        "Notes/AnswerFiles.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Answer-Files-Manual-Enumeration.png",
+      "kind": "image",
+      "bytes": 70261,
+      "md5": "ba5cfef5e0eac9c0a1af970eb08d24cb",
+      "sha256": "16f22192571ed766e94208c3f6459f7b1310275197c9a94b6c041f485a3601cb",
+      "linkedBy": [
+        "Notes/AnswerFiles.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Answer-Files-Manual-Lab-Set-Up.png",
+      "kind": "image",
+      "bytes": 64528,
+      "md5": "acf460fe4dfdb179312c50e6424e63a7",
+      "sha256": "60cc07bfb59492995b4e655a92ddd74a6a323c3849f9553989a7504de3e75e9a",
+      "linkedBy": [
+        "Notes/AnswerFiles.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Answer-Files-Script-Lab-Set-Up.png",
+      "kind": "image",
+      "bytes": 68573,
+      "md5": "ffcdf05496530e9b0ab19c0d5d5c5b14",
+      "sha256": "31c4a2a3b612c3b6b786c0ed0a5bc8b33d2234567d33d1fcfa082cf454427ec7",
+      "linkedBy": [
+        "Notes/AnswerFiles.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Answer-Files-Tool-Enumeration.png",
+      "kind": "image",
+      "bytes": 66496,
+      "md5": "dd8f177540b56963b0aaeb49e5e72ed7",
+      "sha256": "0831e2d40a9b6c893f21383f5b749460bed21aad746bb2f16d3d4173ca9bd78b",
+      "linkedBy": [
+        "Notes/AnswerFiles.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AutostartRegistryKeys-LabSetup-Part1.png",
+      "kind": "image",
+      "bytes": 39218,
+      "md5": "5015262cd4fb36e03f10f7c66457a193",
+      "sha256": "499d0f05b7768ca0a6bc8619b47ec150713960b32db7b5f9dbc41cf86b99fd61",
+      "linkedBy": [
+        "Notes/LogonAutostartExecutionRegistryRunKeys.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AutostartRegistryKeys-LabSetup-Part2.png",
+      "kind": "image",
+      "bytes": 80699,
+      "md5": "018830199b2652eb937782caed2afd9b",
+      "sha256": "236dfa90729ff9fbca018c983c289a40ebb83eae9ef2ad337b3614eecbf64186",
+      "linkedBy": [
+        "Notes/LogonAutostartExecutionRegistryRunKeys.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AutostartRegistryKeys-LabSetup-Part3.png",
+      "kind": "image",
+      "bytes": 50850,
+      "md5": "c237a1ffababad28bbc242d316c40abb",
+      "sha256": "3ac32d89d105806d335ee3db994ebb91a4b729cc62388fe9e4466ce7a7820c20",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AutostartRegistryKeys-LabSetup-Part4.png",
+      "kind": "image",
+      "bytes": 316824,
+      "md5": "cbee1f8798f1f8f4996454b5766926ed",
+      "sha256": "f79a22bc6a0979724d589e4c481044dc09032405c6b7ee862c22d2ff6b67594c",
+      "linkedBy": [
+        "Notes/LogonAutostartExecutionRegistryRunKeys.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AutostartRegistryKeys-LabSetup-Part5.png",
+      "kind": "image",
+      "bytes": 72820,
+      "md5": "dab3948e08be60099ab226e770a04c5b",
+      "sha256": "d457bfda8fac2a91ffc6c66aaa9b8e1eec272c6848458dd88402b0b0184482b3",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AutostartRegistryKeys-LabSetup-Part6.png",
+      "kind": "image",
+      "bytes": 114842,
+      "md5": "dd363a9e94156f3ea449590db200c551",
+      "sha256": "25d435056f6587cbac0906f677095b66219973c94f008367e15d202cc7147d75",
+      "linkedBy": [
+        "Notes/LogonAutostartExecutionRegistryRunKeys.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AutostartRegistryKeys-LabSetup-Part7.png",
+      "kind": "image",
+      "bytes": 162953,
+      "md5": "08743e2bfc0cdc7abfb2cb9250e9b43b",
+      "sha256": "cd19db1e48399b8da1b7c5a77faa9b794d4b841899d008b602b19126d1ce85b2",
+      "linkedBy": [
+        "Notes/LogonAutostartExecutionRegistryRunKeys.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AutostartStartupFolder-Exploitation.png",
+      "kind": "image",
+      "bytes": 72836,
+      "md5": "19d7f201b8c80e8e993080baf3d3b9a8",
+      "sha256": "4ce5363ac0542f886de05884f5d97d23806244afe7d30f35c1ccf87258b2ba65",
+      "linkedBy": [
+        "Notes/LogonAutostartExecutionStartupFolder.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AutostartStartupFolder-LabSetup-Part1.png",
+      "kind": "image",
+      "bytes": 78781,
+      "md5": "2395c64f68a6449049aee3c05beb8012",
+      "sha256": "ef055c4aa2bfcbf49ef93e68648d360416f89ff134391b31309d7bb175f58052",
+      "linkedBy": [
+        "Notes/LogonAutostartExecutionStartupFolder.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AutostartStartupFolder-LabSetup-Part2.png",
+      "kind": "image",
+      "bytes": 127912,
+      "md5": "8fda801ea046f5e5805749f91202876a",
+      "sha256": "639ded07ea85368252c634feab4ff7d3e6ef4a0197955bd581b6e3da6a8cab26",
+      "linkedBy": [
+        "Notes/LogonAutostartExecutionStartupFolder.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AutostartStartupFolder-LabSetup-Part3.png",
+      "kind": "image",
+      "bytes": 46439,
+      "md5": "78436895e2e75b2b7d90f8ae3ecb3f6f",
+      "sha256": "f5866fc57b5941c6fa063b6582a42acec1850e3b7290f5e9fd0569ca6b8466ce",
+      "linkedBy": [
+        "Notes/LogonAutostartExecutionStartupFolder.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AutostartStartupFolder-LabSetup-Part4.png",
+      "kind": "image",
+      "bytes": 97026,
+      "md5": "4be8c9499a1e51c9ff2daa473301d87f",
+      "sha256": "ec30873784ade5e693fa0f89c13427f705678c65230f9be2cf36e76365c18656",
+      "linkedBy": [
+        "Notes/LogonAutostartExecutionStartupFolder.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AutostartStartupFolder-LabSetup-Script.png",
+      "kind": "image",
+      "bytes": 73754,
+      "md5": "5bd334bc0f2166c4d720f927df2c42e9",
+      "sha256": "952b01a97068fbb719ab3cc6c6eaea7bcb589c902d74f2240a1e5950ce1dd45c",
+      "linkedBy": [
+        "Notes/LogonAutostartExecutionStartupFolder.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AutostartStartupFolder-Manual-Enumeration.png",
+      "kind": "image",
+      "bytes": 49687,
+      "md5": "882eb60c0a95a397e7c7732761bb8135",
+      "sha256": "067e1570a72f149c9b6d5bf92e6a9d23d95fc38ff13ecb9db892e108f3b1d720",
+      "linkedBy": [
+        "Notes/LogonAutostartExecutionStartupFolder.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/AutostartStartupFolder-Tool-Enumeration.png",
+      "kind": "image",
+      "bytes": 47136,
+      "md5": "103d2327a68b909fc2d9090fd90b5040",
+      "sha256": "6e332fabb7a7a342c6e616d65250415b1f7ca1a015732c0a89fa73bac2b9525c",
+      "linkedBy": [
+        "Notes/LogonAutostartExecutionStartupFolder.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Dll-Hijacking-Manual-Setup-2.png",
+      "kind": "image",
+      "bytes": 56037,
+      "md5": "c04199b948e0c159d4e7d287e0326ebd",
+      "sha256": "8df03e7b386515424b4f80e49b7fb29f8e43b346973b11d92a22d833bdd756ec",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Dll-Hijacking-Manual-Setup.png",
+      "kind": "image",
+      "bytes": 58122,
+      "md5": "e384cc2e4e47aedfc0cfec30b948ecc6",
+      "sha256": "677de23505bc738822d048dce0f8528c1dadfd9b8f84b12b8dd027c39a112056",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Elevated-Privileges-Confirmation.png",
+      "kind": "image",
+      "bytes": 92742,
+      "md5": "1d194c9e4f301b5351833948e12bea49",
+      "sha256": "3c8fdc4dd676a6f49d8bf5f1088debba30fc1d8ef786fa76a3a37f06a4d455cd",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Enable-UAC.png",
+      "kind": "image",
+      "bytes": 46732,
+      "md5": "a09d2be9c3f83a2c33c3fba5b088d551",
+      "sha256": "73e0e4a1d267e6921d6c1120344d65f45abc74600c6bb0868b121f62e2ea15c0",
+      "linkedBy": [
+        "Notes/UACBypass.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Github-Enumeration-2.png",
+      "kind": "image",
+      "bytes": 108714,
+      "md5": "17f18c3dd539f4819705d364c42d50fd",
+      "sha256": "82b537bb01906825e8706daec9915e29393eed80f7c8903ff4cd4ba86b29b49d",
+      "linkedBy": [
+        "Notes/LeakedCredentialsGitHubRepository.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Github-Enumeration-3.png",
+      "kind": "image",
+      "bytes": 63463,
+      "md5": "f2ed7542e3306aae301a4255c4cc3a8c",
+      "sha256": "98c1322007f840c63d8a4544650308075f43019db1bac64291ab261e80dcdd8f",
+      "linkedBy": [
+        "Notes/LeakedCredentialsGitHubRepository.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Github-Enumeration.png",
+      "kind": "image",
+      "bytes": 65425,
+      "md5": "fc6f68edf4d6ee4466300474bdad29a3",
+      "sha256": "cd422bf046e4c10e067b125d011633ce4a434bd637d9ccb9f3364cacddd7b628",
+      "linkedBy": [
+        "Notes/LeakedCredentialsGitHubRepository.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Hardcoded-Credentials-Exploitation.png",
+      "kind": "image",
+      "bytes": 136234,
+      "md5": "01222fd1ab796aaa8c3469e79707eb27",
+      "sha256": "e11b0c7409f1846f1ad19134969fa3dc90626b88cbbb70ed091ea17be811f677",
+      "linkedBy": [
+        "Notes/AnswerFiles.md",
+        "Notes/LeakedCredentialsGitHubRepository.md",
+        "Notes/LeakedCredentialsHardcodedCredentials.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Hardcoded-Creds-Enumeration-Up-DotNetApp.png",
+      "kind": "image",
+      "bytes": 175820,
+      "md5": "d45581a91907db480caca48e765f1c83",
+      "sha256": "d546b867541359615af3591980d01b42315e6607728c2e2e0c3243b392db27a8",
+      "linkedBy": [
+        "Notes/LeakedCredentialsHardcodedCredentials.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Hardcoded-Creds-Enumeration-Up-JavaApp.png",
+      "kind": "image",
+      "bytes": 139769,
+      "md5": "29985dc4ecdda2625e70ef3d93069b3c",
+      "sha256": "3087ea1da88481adc5a8a1ca66c6655f62fbe656113a853fd99fa38f521f59fd",
+      "linkedBy": [
+        "Notes/LeakedCredentialsHardcodedCredentials.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Hardcoded-Creds-Manual-Lab-Set-Up-DotNetApp-2.png",
+      "kind": "image",
+      "bytes": 133908,
+      "md5": "ce0adcc873ca997dc916a9ba6ca8f5f5",
+      "sha256": "3e57565cfb549e533e4c016e206adafa3d901bf1808c67aa50b29f201129ddfd",
+      "linkedBy": [
+        "Notes/LeakedCredentialsHardcodedCredentials.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Hardcoded-Creds-Manual-Lab-Set-Up-DotNetApp.png",
+      "kind": "image",
+      "bytes": 120221,
+      "md5": "547996505394c3df3bb5db72df22c951",
+      "sha256": "ba1a778e9b8514adbcbde8d5b0274be61adebf847aad64ccab1b8dd63c6e8b4c",
+      "linkedBy": [
+        "Notes/LeakedCredentialsHardcodedCredentials.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Hardcoded-Creds-Manual-Lab-Set-Up-JavaApp-2.png",
+      "kind": "image",
+      "bytes": 155297,
+      "md5": "f16c24be8a228fe99b78186123483d87",
+      "sha256": "3d6dee9c7bb60941ae9cdf13d74e07a99d5aab1b749390af28c6bff25ef2d1de",
+      "linkedBy": [
+        "Notes/LeakedCredentialsHardcodedCredentials.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Hardcoded-Creds-Manual-Lab-Set-Up-JavaApp.png",
+      "kind": "image",
+      "bytes": 117381,
+      "md5": "886ef5350c5cbfe0fe5b459c8cbcc2ae",
+      "sha256": "59c660831b7c6eb788dd5408ed6938588bdde464b97e66bea76f669d199f4375",
+      "linkedBy": [
+        "Notes/LeakedCredentialsHardcodedCredentials.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Hardcoded-Creds-Script-Lab-Set-Up-DotNetApp.png",
+      "kind": "image",
+      "bytes": 88822,
+      "md5": "87a9e1f5a03a8d43b554210f5b65786e",
+      "sha256": "1dd5d9205377edc74dba21cf4318130a7b562047909239aad45b72f12b4ef977",
+      "linkedBy": [
+        "Notes/LeakedCredentialsHardcodedCredentials.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Hardcoded-Creds-Script-Lab-Set-Up-JavaApp.png",
+      "kind": "image",
+      "bytes": 87820,
+      "md5": "e84bb77119f0210cc24c5bb59f5633d8",
+      "sha256": "a6da3c3ba819bcca77cdf7f2934da9e202a6ade48a08e69788d6eb757a9798fb",
+      "linkedBy": [
+        "Notes/LeakedCredentialsHardcodedCredentials.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Leaked-Credentials-PS-Enumeration1.png",
+      "kind": "image",
+      "bytes": 18351,
+      "md5": "9f8de1d4b72c6abcd49594a6bf0edc74",
+      "sha256": "f76092b64a95473e91566daee354bb0e39b969d86e24c1f380cc818df5e2b2de",
+      "linkedBy": [
+        "Notes/LeakedCredentialsPowerShellHistory.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Leaked-Credentials-PS-Exploitation1.png",
+      "kind": "image",
+      "bytes": 271682,
+      "md5": "f3ab87f3e7ab5031255993f8abc763e2",
+      "sha256": "e7e962d57d3831092355df856d4970e1f5354badc92c69432688c45f27014559",
+      "linkedBy": [
+        "Notes/LeakedCredentialsPowerShellHistory.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Leaked-Credentials-PS-Manual-Lab-setup.png",
+      "kind": "image",
+      "bytes": 17518,
+      "md5": "ae927a8661ca4a54927417b635e31ba3",
+      "sha256": "96158689981e2152079013bfdd297120cf2fd6954ea17d0d7e52947d799add0b",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Leaked-Credentials-PS-Script-Lab-setup.png",
+      "kind": "image",
+      "bytes": 31467,
+      "md5": "f5e0400fd323f573d29c7e7bf3dedec7",
+      "sha256": "23807a7d611da82973720f108aa96dc497b92c81b90dce810a15d8c9a359c0b8",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Metasploit-Configuration.png",
+      "kind": "image",
+      "bytes": 62308,
+      "md5": "f0c8b875df34092c60753f0737da62c8",
+      "sha256": "3a427986c34181b706c923a71b7f5f7913e309885906f5b7833699cc8a349d49",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Mitigation-UAC.png",
+      "kind": "image",
+      "bytes": 280784,
+      "md5": "1ee3aa2eab8e7419996f1824fb61b556",
+      "sha256": "3a7065abe08df185c7d576ef2517ab40de7eec6193fa5ace259206ef285d926b",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Msfvenom-Create-MSI.png",
+      "kind": "image",
+      "bytes": 61162,
+      "md5": "be81640d6f324a7da454b6f0e8a1ba26",
+      "sha256": "6ad50d8f1720624a9b332b66e1823daf0d18d4038ea96e0a9d736d3f8eb5f771",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/MSI-Execution.png",
+      "kind": "image",
+      "bytes": 12519,
+      "md5": "692479b12a94493ff59c4fe561b12cab",
+      "sha256": "63f5f607fd709b62b377117651b9bbdd1ec2da8cc5110908f2cab7b98465e294",
+      "linkedBy": [
+        "Notes/AlwaysInstallElevated.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Reboot-victim-machine.png",
+      "kind": "image",
+      "bytes": 4261394,
+      "md5": "20ed7e0663bd3c0e589905aa8537404d",
+      "sha256": "0ea9ad7531e1f0bc1567d3259b6f839fbe77f9e91ee790031a2b1ca18d719545",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Reboot-Victim-Machine2.png",
+      "kind": "image",
+      "bytes": 4210863,
+      "md5": "059d65bf1602c23ee9f09190b83921f2",
+      "sha256": "dbc0f9300df8f556a6bf9b2e0924c30dcaf67b4376329c8c058f7e331f4a2182",
+      "linkedBy": [
+        "Notes/LogonAutostartExecutionRegistryRunKeys.md",
+        "Notes/LogonAutostartExecutionStartupFolder.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/RegistryAutoruns-AboveActions.png",
+      "kind": "image",
+      "bytes": 68814,
+      "md5": "f9d89a3f9a32b17b16218fb2de37fd0b",
+      "sha256": "7fef4c7ba6eb0103a65061c1a052bf70ad8958d6f5fbd40435e143b4528ba615",
+      "linkedBy": [
+        "Notes/LogonAutostartExecutionRegistryRunKeys.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/RegistryAutoruns-Manual.png",
+      "kind": "image",
+      "bytes": 43323,
+      "md5": "3800ceb3781d35df266dc6829b245d25",
+      "sha256": "6ebb0bad3bec5f0487dfdc28f5535f69a298171183d343f7c9474112fc0e0335",
+      "linkedBy": [
+        "Notes/LogonAutostartExecutionRegistryRunKeys.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/RegistryAutoruns-SharpUp.png",
+      "kind": "image",
+      "bytes": 73934,
+      "md5": "5cdbba32a2ea67f5021bd4ff405519c1",
+      "sha256": "45cadc166067ead0e3a1054febdb3450afcead77b56aa9d542f1e93ce393ca9f",
+      "linkedBy": [
+        "Notes/LogonAutostartExecutionRegistryRunKeys.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Reverse-Shell-As-Admin-RegistryAutoRuns.png",
+      "kind": "image",
+      "bytes": 115346,
+      "md5": "b7aebf34301c1f9c403c761c0f06350e",
+      "sha256": "38712a6e21b74e683e8ba1351b9e4ddf5ea89bb3b78b2aab482e2936586ec016",
+      "linkedBy": [
+        "Notes/LogonAutostartExecutionRegistryRunKeys.md",
+        "Notes/LogonAutostartExecutionStartupFolder.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/SeBackUp-Add-Carbon.png",
+      "kind": "image",
+      "bytes": 30040,
+      "md5": "9fbc8b3231173c58fee45a6299a4d577",
+      "sha256": "93163b3b20bd1a1f14188f906adda2cf5083dba4cd5f46c0fc6a5b45e96657a0",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/SeBackUp-Add-User.png",
+      "kind": "image",
+      "bytes": 6635,
+      "md5": "e5b59c1a2c333b3c454b3bb28bab7931",
+      "sha256": "9c8bd94cda532b801f1f7fb24a52be39c51ab6eb2edd055ce427b2857428b912",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/SeBackUp-Enable-WinRM.png",
+      "kind": "image",
+      "bytes": 6779,
+      "md5": "a8e3b43053ebbac4dda965779c0fda21",
+      "sha256": "32d7fabd5020c634d10e2ec11bab2282572f97907984568b1e18322863b0f836",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/SeBackUp-Exploitation-11.png",
+      "kind": "image",
+      "bytes": 278950,
+      "md5": "adb01657a786625c0431fa842a75688b",
+      "sha256": "e77fe2c50fcdf7532a7137ea2b7471c234b6901dbe85d15ab41cd044f45f00e2",
+      "linkedBy": [
+        "Notes/SeBackupPrivilege.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/SeBackUp-Exploitation-22.png",
+      "kind": "image",
+      "bytes": 212106,
+      "md5": "f7a20cafe1f53b9338ebd47526f162d6",
+      "sha256": "ec1910756f2c4d9ed12c1e7f874886dab68425772493b34c191e131ab5293c76",
+      "linkedBy": [
+        "Notes/SeBackupPrivilege.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/SeBackUp-Exploitation-33.png",
+      "kind": "image",
+      "bytes": 181934,
+      "md5": "50d6ba769fdc989fa65fc2fdc083e9cc",
+      "sha256": "97ef3499448d71950e0887b06a965720faccc79ef727c3e5d77c6ede109d37f5",
+      "linkedBy": [
+        "Notes/SeBackupPrivilege.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/SeBackUp-Give-Priv.png",
+      "kind": "image",
+      "bytes": 8843,
+      "md5": "5f2ad5de4412d7efdf48bb71e25e2003",
+      "sha256": "ac60f20e6150b2ced523d83f5ec93822e4775489ff9678aaa47520e6bbf9db94",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/SeBackUp-Manual-Enum1.png",
+      "kind": "image",
+      "bytes": 287472,
+      "md5": "90e9a7b09857e34ae31188bdb62135bb",
+      "sha256": "4e516ec840479425108bcfd9c7f115417398fe05b3e8e7980f5d4a63ec7e8131",
+      "linkedBy": [
+        "Notes/SeBackupPrivilege.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/SeBackUp-Manual-Setup2.png",
+      "kind": "image",
+      "bytes": 107356,
+      "md5": "3820e54d4f22ff0df10b97fe1c374899",
+      "sha256": "d9ff136cf0b4d17f3043ce0c8a176c578f4ea7ce62b7f21785ce1b0a30c5d39d",
+      "linkedBy": [
+        "Notes/SeBackupPrivilege.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/SeBackUp-Script1.png",
+      "kind": "image",
+      "bytes": 136935,
+      "md5": "11d9c8a347bb58fa461e28e3cb3ace3a",
+      "sha256": "9ee3388070dc87e2cb6c6f862142cdb3ce1c269400c2acf6f3a87d0d0e0b5002",
+      "linkedBy": [
+        "Notes/SeBackupPrivilege.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/SeBackUp-Tool-Enum.png",
+      "kind": "image",
+      "bytes": 101537,
+      "md5": "63a07471c1a468e25531913ec0880978",
+      "sha256": "fdceeae92334103f8b50f56182820de1e66d20a59e84f42bbfdfbbf167b2c397",
+      "linkedBy": [
+        "Notes/SeBackupPrivilege.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/SeImpersonatePrivilege-Exploitation.png",
+      "kind": "image",
+      "bytes": 93695,
+      "md5": "0a48272b1fb117d3ce1e4b600fe7c009",
+      "sha256": "9f6a170a8cd6f5aadb041791843e2489ac94199381c672583bb672204d349f93",
+      "linkedBy": [
+        "Notes/SeImpersonatePrivilege.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/SeImpersonatePrivilege-Labsetup-Manual-1.png",
+      "kind": "image",
+      "bytes": 302452,
+      "md5": "95e52bed7403d0589841f6ff26e28dca",
+      "sha256": "9789b8ef1bebfed6ce886949adcbbb962c3d02c19fc11411552e9d4b8173812a",
+      "linkedBy": [
+        "Notes/SeImpersonatePrivilege.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/SeImpersonatePrivilege-Labsetup-Manual-2.png",
+      "kind": "image",
+      "bytes": 268508,
+      "md5": "40a5138eb160f878441651a46999ce76",
+      "sha256": "18e3b604e966b3cb20c48209bed11d9bf30b21df82fcaaf71513618262bcb0cf",
+      "linkedBy": [
+        "Notes/SeImpersonatePrivilege.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/SeImpersonatePrivilege-Labsetup-Manual-3.png",
+      "kind": "image",
+      "bytes": 177849,
+      "md5": "81bedda3cff002c1a4ade6d88447ef95",
+      "sha256": "23b42f2e42d062b0f151a4883635d9f2aa76089d480e36551d35eb0a4f8f36b7",
+      "linkedBy": [
+        "Notes/SeImpersonatePrivilege.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/SeImpersonatePrivilege-Labsetup-Manual-4.png",
+      "kind": "image",
+      "bytes": 257637,
+      "md5": "b6b41f78b8a7ea993e4da3d85ae4e364",
+      "sha256": "56f1762e2af0ae5de9d1ddb6568b72d801394f86167821f5b79e897677e9fc0c",
+      "linkedBy": [
+        "Notes/SeImpersonatePrivilege.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/SeImpersonatePrivilege-Labsetup-Manual-5.png",
+      "kind": "image",
+      "bytes": 218369,
+      "md5": "7e9b97a68571f2d8c637cad1bac6526c",
+      "sha256": "579ee9bbb658390b1645b4620286f94acb2ce45bad8ab110c0933df660de1301",
+      "linkedBy": [
+        "Notes/SeImpersonatePrivilege.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/SeImpersonatePrivilege-Labsetup-Manual-6.png",
+      "kind": "image",
+      "bytes": 217699,
+      "md5": "e706e0e80d237ef72fb27d0cb4b73c5a",
+      "sha256": "510434a013ed8fff4edd67e9f5f88e417cc5508501fca080e49bf234707346d2",
+      "linkedBy": [
+        "Notes/SeImpersonatePrivilege.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/SeImpersonatePrivilege-Labsetup-Manual-7.png",
+      "kind": "image",
+      "bytes": 308315,
+      "md5": "e276583773045b1c4381e6c8f9f90d8c",
+      "sha256": "568e4dde31fa5fe54989abd92582c81038d2998a472ec1285efafdd12fdc6ce4",
+      "linkedBy": [
+        "Notes/SeImpersonatePrivilege.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/SeImpersonatePrivilege-Labsetup-Manual-8.png",
+      "kind": "image",
+      "bytes": 133168,
+      "md5": "5a71457049238efc5e79722b3eec5f3a",
+      "sha256": "94836d7ed4c7af504d1f064e0c819e4190ef23bfe229b232f280822791d790ea",
+      "linkedBy": [
+        "Notes/SeImpersonatePrivilege.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/SeImpersonatePrivilege-Labsetup-Script.png",
+      "kind": "image",
+      "bytes": 96227,
+      "md5": "de66955ab7d1c0dd58d8d86d66f8eb9d",
+      "sha256": "f35d322c6eb8e3d2bb261f384a4f79d1ebc19d3672721ad7f157d6c62aed0734",
+      "linkedBy": [
+        "Notes/SeImpersonatePrivilege.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/SeImpersonatePrivilege-Manual-Enum.png",
+      "kind": "image",
+      "bytes": 244323,
+      "md5": "e87499eb53fd8863e51d697901d1864a",
+      "sha256": "940576df8b85eb36d436b5ab698fee58933a838545c85c998f46fbf1737f5428",
+      "linkedBy": [
+        "Notes/SeImpersonatePrivilege.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/SeImpersonatePrivilege-Tool-Enum1.png",
+      "kind": "image",
+      "bytes": 199356,
+      "md5": "79c628a4c59e65969fae1a2c00075d08",
+      "sha256": "6826dc86c19655c4c41730d3a38512eb4e934c1660b4118f30205967717c4584",
+      "linkedBy": [
+        "Notes/SeImpersonatePrivilege.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Stored-Creds-Control-Panel-11.png",
+      "kind": "image",
+      "bytes": 187294,
+      "md5": "a501cdf53baef0b847cae98293a93779",
+      "sha256": "53c4fe220c337071a0ce735c40e7d18aaa6139f1874c664233e3348391ce4a8b",
+      "linkedBy": [
+        "Notes/StoredCredentialsRunas.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Stored-Creds-Control-Panel-2.png",
+      "kind": "image",
+      "bytes": 37891,
+      "md5": "7f12397c6b0926343b5179671fb798aa",
+      "sha256": "63a22367c947e943ceeb7bad4a993e43c20054aab5a286173a598d5d2c0172ba",
+      "linkedBy": [
+        "Notes/StoredCredentialsRunas.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Stored-Creds-Control-Panel-3.png",
+      "kind": "image",
+      "bytes": 14920,
+      "md5": "c93c5fda48830be30f9c7eee1f152e8f",
+      "sha256": "91fb628e041031ad1983c30a160cc2129dce7e20ee9e2c6d880b5b27a33ff373",
+      "linkedBy": [
+        "Notes/StoredCredentialsRunas.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Stored-Creds-Control-Panel-4.png",
+      "kind": "image",
+      "bytes": 38683,
+      "md5": "daaaca19e18b824a5ad4f8c485f2cc61",
+      "sha256": "c57653bdd9438124c0b89712e0ff6fa1c64c1d223bb0ba35973e2c19c002e910",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Stored-Creds-Control-Panel-5.png",
+      "kind": "image",
+      "bytes": 29805,
+      "md5": "43e69c27e28c67ba5232a5decf65fae3",
+      "sha256": "183792bc44dd148ee2a26edafb5f7b2fbc29c213680e8128fccb0745a49fe5ae",
+      "linkedBy": [
+        "Notes/StoredCredentialsRunas.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Stored-Creds-Control-Panel.png",
+      "kind": "image",
+      "bytes": 21041,
+      "md5": "3eaf2b1e79ccab74c2c2b440d7f13bf6",
+      "sha256": "7ec9e5818ec9bcb6d673facba5ee39bda6090127b067bddd882c0197eb3f5d1e",
+      "linkedBy": [
+        "Notes/StoredCredentialsRunas.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Stored-Creds-Enum1.png",
+      "kind": "image",
+      "bytes": 146728,
+      "md5": "d35cd57df0d62a2080fdf34a3148a792",
+      "sha256": "c27efae0ef711632f21e1503ebbbf8e454e5da6bf8f86ed926fbe11723cae76d",
+      "linkedBy": [
+        "Notes/StoredCredentialsRunas.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Stored-Creds-Exploitation-3.png",
+      "kind": "image",
+      "bytes": 125440,
+      "md5": "e3c66c586077f223f545ceed9584a369",
+      "sha256": "7edeb5aeb09402ba01c7660ccbd87f572a6df273182585957def134bfc099ed8",
+      "linkedBy": [
+        "Notes/StoredCredentialsRunas.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Stored-Creds-Manual-Lab-Set-Up1.png",
+      "kind": "image",
+      "bytes": 62673,
+      "md5": "bc760570e17dba45c0175e734c214012",
+      "sha256": "19e8145ff831ab020de016e423ea344e65850408b3ec33faadeabdb46e63ac04",
+      "linkedBy": [
+        "Notes/StoredCredentialsRunas.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Stored-Creds-Script-Lab-Set-Up.png",
+      "kind": "image",
+      "bytes": 140450,
+      "md5": "d94b134153de880f57ac632808647e76",
+      "sha256": "93c500bd329e1fc22733c352c23298692ee2bb2ed60bdf25058266018430edae",
+      "linkedBy": [
+        "Notes/StoredCredentialsRunas.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Taskscheduler-0.png",
+      "kind": "image",
+      "bytes": 27882,
+      "md5": "9132753aaceb2a6045129ff74e101c20",
+      "sha256": "d51d5f65ad96b2e6c5748203855752f01777c4b9c300fffe2be2028b08ffa4f8",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Taskscheduler-1.png",
+      "kind": "image",
+      "bytes": 8246,
+      "md5": "29f305b735e845f6518465f106ae345a",
+      "sha256": "07ca00d3fa703af88cda9a4e2616c58fdfd3a0d5404c80061ed7b0f4187b43a6",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Taskscheduler-10.png",
+      "kind": "image",
+      "bytes": 76359,
+      "md5": "4020341a33f2be2f5507c66c90f673e2",
+      "sha256": "925c75d35097fc7deb0f4db2c23d448316518f8e1ede19b0217ad9bccee3d59c",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Taskscheduler-11.png",
+      "kind": "image",
+      "bytes": 76031,
+      "md5": "079780dbb10595b839bcf8b1c6ae6ffa",
+      "sha256": "7d9692fe660484f85174cc3bedff8fcc67142770a35575f4a17d9bf53dd4dc26",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Taskscheduler-12.png",
+      "kind": "image",
+      "bytes": 36516,
+      "md5": "5612891ce422ff547b3bdc80185d37bb",
+      "sha256": "ac3af198802cac76ef8a47fc5d11a550977e413c0b499dae3d405cd5499e8ef8",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Taskscheduler-13.png",
+      "kind": "image",
+      "bytes": 35815,
+      "md5": "a87acd79968c130916e3f4bc28867bd6",
+      "sha256": "5cb369a30e20a3f4116d351c3589067adfc751f47f3ccc6ed4dd0595038dda70",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Taskscheduler-14.png",
+      "kind": "image",
+      "bytes": 70998,
+      "md5": "5c84f0851a5d0e12056939954cd049c2",
+      "sha256": "eeaae7dc7e3f02c2666dc0361acde9c0337d2f5ecfec891c1108253961797e27",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Taskscheduler-2.png",
+      "kind": "image",
+      "bytes": 35385,
+      "md5": "afb8d144890f0aeb0d4dede4b1803ca5",
+      "sha256": "7671aac6bfcd2c7b0a9f7854b69dd86a0ec7378652b97cce8787958b1bc9f2ee",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Taskscheduler-3.png",
+      "kind": "image",
+      "bytes": 37958,
+      "md5": "59fcb2d77c2f61967688952608fe790e",
+      "sha256": "ffb238337eda046a56403420e928abc2c2d6ec28bc26e2161181675596e3a241",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Taskscheduler-4.png",
+      "kind": "image",
+      "bytes": 9202,
+      "md5": "1a598f0b56df6261587f4e6179449759",
+      "sha256": "277a600da450171420c9b1a0cce35ffa375ea202e26084fc902cf54caff7c1db",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Taskscheduler-5.png",
+      "kind": "image",
+      "bytes": 41722,
+      "md5": "9a4e97a96f6fa17b590b4c63e46f7063",
+      "sha256": "5a853467f37b537ad6d24c74aedd3eab76960ab01a646c79d0ee2bf524b2792f",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Taskscheduler-6.png",
+      "kind": "image",
+      "bytes": 9315,
+      "md5": "fac6c7ba1f9c6b37f74ac0806965e21a",
+      "sha256": "75c0906d52bc965bd034c12b52057853d3812e76b4aa13c188f0c7961005245e",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Taskscheduler-69.png",
+      "kind": "image",
+      "bytes": 146492,
+      "md5": "f0cd05bfb04c4049522f48f8fe2b4a8b",
+      "sha256": "522669639cfc186d936f77a1f097d90633fc8ba19598621dbd7d852bc2f76b78",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Taskscheduler-7.png",
+      "kind": "image",
+      "bytes": 45649,
+      "md5": "05ff66ef0672f00a5da2c5e3eda0a9d5",
+      "sha256": "2d94763352e40257755e148af793a22abe43a2836b1e5dff7e1aa443e7f9a78e",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Taskscheduler-8.png",
+      "kind": "image",
+      "bytes": 178212,
+      "md5": "44a6da51732ddc7caf3773784352db33",
+      "sha256": "fff0624a3d5af0cc4fb8945633ca2148154990ac181923301c2596dcbe8df2f0",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Taskscheduler-9.png",
+      "kind": "image",
+      "bytes": 94064,
+      "md5": "8c5c574c83c94a0e5449db9953b471af",
+      "sha256": "147bfef1232f69c4089796de47c92099ffbb68d3b5822eaed882aef9545becf8",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Taskscheduler-Enumeration.png",
+      "kind": "image",
+      "bytes": 79263,
+      "md5": "cec9e0fb32654b52927e33adc0d30e51",
+      "sha256": "43c0845939d080195309bdd4c9f80e35c6474c6703c52b02e7f85c55d4a8e117",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/UAC-Enable-Script.png",
+      "kind": "image",
+      "bytes": 65503,
+      "md5": "4639baeb47948f8ce103fd0f6cee7a4e",
+      "sha256": "4b138579a8241509979e393009d2fe82cb8f087c66b44e9d2797d97b86f093e0",
+      "linkedBy": [
+        "Notes/UACBypass.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/UAC-Exploitation-1.png",
+      "kind": "image",
+      "bytes": 137003,
+      "md5": "381cf4e925f0e752cba2ee58377e650b",
+      "sha256": "0ec01acd9f320e66b87a861609e152e6f5cfbdee5c93fcd98f6429d220d5b44e",
+      "linkedBy": [
+        "Notes/UACBypass.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/UAC-Exploitation-2.png",
+      "kind": "image",
+      "bytes": 248196,
+      "md5": "de4cf0600a4fed3f1f94dafe18b38242",
+      "sha256": "9a07c2b997cd5e0311293f2a833368aa6d98455be3538f8590dad4b6f85a8d34",
+      "linkedBy": [
+        "Notes/UACBypass.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/UAC-Manual-Enumeration.png",
+      "kind": "image",
+      "bytes": 51780,
+      "md5": "9bd9e6cea967eeff5b1de818de4468c9",
+      "sha256": "6620fea0bc87187fc3fe73a4149efc38b6baaa91909dc5254d63258c1e9b4ad8",
+      "linkedBy": [
+        "Notes/UACBypass.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/UAC-Mitigation.png",
+      "kind": "image",
+      "bytes": 279981,
+      "md5": "7f68e9ea4000d303d19bcd11df43a6bd",
+      "sha256": "ad238b4da551ca8d4df3872f26b9c4bcccd20961376db5218428120d46d77626",
+      "linkedBy": [
+        "Notes/UACBypass.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/UAC-Tool-Enumeration.png",
+      "kind": "image",
+      "bytes": 70953,
+      "md5": "12c04f67ee7f36c7d962e6bc5539a4c2",
+      "sha256": "d3b9708fff624ffbeb34cad8afb6b8c2eeb594e13d646f18110bbdf53343285b",
+      "linkedBy": [
+        "Notes/UACBypass.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/UAC-Verify.png",
+      "kind": "image",
+      "bytes": 408449,
+      "md5": "6721bc7b54e7486e1bb196e9ad196187",
+      "sha256": "7952c4553e1efaacde1626369bed1e76e5d02eb8da89edba2d87621c6f202993",
+      "linkedBy": [
+        "Notes/UACBypass.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Unquoted-Service-Exploitation.png",
+      "kind": "image",
+      "bytes": 127428,
+      "md5": "37613995238709b7f5abe8efbc214e9f",
+      "sha256": "6cb4de04d90af88823d3a9e59243d6ce9372584a82e76582c9f073ca6ac48920",
+      "linkedBy": [
+        "Notes/UnquotedServicePath.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Unquoted-Service-Manual-Enumeration.png",
+      "kind": "image",
+      "bytes": 200954,
+      "md5": "a6ec6d0cd71147274c9a1dbb95c495cc",
+      "sha256": "9967270c79d356c64fcaa2c2ab87db0762bf2554fd5de27938e36d820e861270",
+      "linkedBy": [
+        "Notes/UnquotedServicePath.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Unquoted-Service-Path-Manual-Lab-Setup-Verify.png",
+      "kind": "image",
+      "bytes": 134151,
+      "md5": "c938e1ab6c343c9c7e941f2a3c57665f",
+      "sha256": "5ea94ea4f14e7a5aa46ef29f9052e06731b1a2f6b5f6b91fc4045e28feb80d1b",
+      "linkedBy": [
+        "Notes/UnquotedServicePath.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Unquoted-Service-Path-Manual-Lab-Setup.png",
+      "kind": "image",
+      "bytes": 173975,
+      "md5": "1544ec7daf2f44855dd20d5f8fc717f2",
+      "sha256": "f8a08a9633ac67a5873c1ce7afb257d387a19bbd78483d34a069dcc1704b625e",
+      "linkedBy": [
+        "Notes/UnquotedServicePath.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Unquoted-Service-Path-Reverse-Shell.png",
+      "kind": "image",
+      "bytes": 152466,
+      "md5": "9ebd647a6a9100e7cf78751baef2a913",
+      "sha256": "27fb261a848578447100d5ea4b900df902cfeed3852c649253958eca0187c7d5",
+      "linkedBy": [
+        "Notes/UnquotedServicePath.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Unquoted-Service-Path-Script-Lab-Setup.png",
+      "kind": "image",
+      "bytes": 128500,
+      "md5": "45c99f6505d6630136b019daf7450f69",
+      "sha256": "d5fc8afe154a5c802df38d307661cc2885c28bfb32d044ad0761236f2b514ce6",
+      "linkedBy": [
+        "Notes/UnquotedServicePath.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Unquoted-Service-Tool-Enumeration.png",
+      "kind": "image",
+      "bytes": 79333,
+      "md5": "382fd3012d5b8c177ef9c4b3e8d9643b",
+      "sha256": "1b54141aa1c364292a46440a388717b419e20c5083c46b83170aa6a11deae95a",
+      "linkedBy": [
+        "Notes/UnquotedServicePath.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Update-Computer-Policy.png",
+      "kind": "image",
+      "bytes": 16607,
+      "md5": "b254e4f0556cce1cd2f39fda32fa0b2e",
+      "sha256": "97a4b9826b1de90ec6a5b8bf4eec84beed7931fb7153ba06f862a62d77e8fb58",
+      "linkedBy": [
+        "Notes/AlwaysInstallElevated.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Visual-Studio-MSI-1.png",
+      "kind": "image",
+      "bytes": 62087,
+      "md5": "205341bee234b401754995822db48027",
+      "sha256": "8ea36b71684d419073f3edfc11e32363567e7171a1f51b6405625024a6000225",
+      "linkedBy": [
+        "Notes/AlwaysInstallElevated.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Visual-Studio-MSI-2.png",
+      "kind": "image",
+      "bytes": 19698,
+      "md5": "6d09c5c5fcccc14416c960a476c72fc6",
+      "sha256": "7af73cb61492cb66ca031e86f7a505a783eaa5c81cb00e7d417cb4385a8ac77f",
+      "linkedBy": [
+        "Notes/AlwaysInstallElevated.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Visual-Studio-MSI-3.png",
+      "kind": "image",
+      "bytes": 33833,
+      "md5": "2d6e590dd5ad9a5d85aa1f9a6b16bab3",
+      "sha256": "719e74376eb3083216f0a81717a78dd649e7118955e4323960a36dd4dd372afd",
+      "linkedBy": [
+        "Notes/AlwaysInstallElevated.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Visual-Studio-MSI-4.png",
+      "kind": "image",
+      "bytes": 73209,
+      "md5": "c0f886519512a74e85f58f71bd592f80",
+      "sha256": "53fc072f923ef919eec393abd9f2f299c1ca0840c0e0701146d999e20580cb36",
+      "linkedBy": [
+        "Notes/AlwaysInstallElevated.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Visual-Studio-MSI-5.png",
+      "kind": "image",
+      "bytes": 24753,
+      "md5": "4f10ed39e1af8a22c49930335f2a871e",
+      "sha256": "6833c4705b07bc5f11a3bc31f7549e74df3d596ad6293e7dbaa56eb618a53d35",
+      "linkedBy": [
+        "Notes/AlwaysInstallElevated.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Visual-Studio-MSI-6.png",
+      "kind": "image",
+      "bytes": 21280,
+      "md5": "4272553a192f612f8cc543a4121c0bf0",
+      "sha256": "abd01f7a7fdc09e151aaf321d2bd19f07a6cc2accf302c72a9cf01d8b87ad98f",
+      "linkedBy": [
+        "Notes/AlwaysInstallElevated.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Visual-Studio-MSI-7.png",
+      "kind": "image",
+      "bytes": 72775,
+      "md5": "5f89408c4f45f759ac4b0def6835d0c9",
+      "sha256": "170903e9ff7c37274e72de4784f3f7b661444fade433521b6d4ab485dde92a56",
+      "linkedBy": [
+        "Notes/AlwaysInstallElevated.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Visual-Studio-MSI-8.png",
+      "kind": "image",
+      "bytes": 50627,
+      "md5": "aafc7aba42c934498eb0ebf4876c6cd6",
+      "sha256": "7dc27dcf6058aad8b34847920d51bd4560db3efeaccf6fa96f31eee53a8382bf",
+      "linkedBy": [
+        "Notes/AlwaysInstallElevated.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Registry-Permissions-Exploitation-2.png",
+      "kind": "image",
+      "bytes": 63506,
+      "md5": "4217f534d3a23935b4f3808fb97dcd77",
+      "sha256": "47329af7339b45013ab35688943703205f3d4d11b866437cecb499638c721b43",
+      "linkedBy": [
+        "Notes/WeakRegistryPermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Registry-Permissions-Manual-Enumeration.png",
+      "kind": "image",
+      "bytes": 205803,
+      "md5": "3246877a3a65a25367e9ee5630cb1445",
+      "sha256": "476b3c53cd5fb148c957cf8782ed23660677a38226559370cc79a628c00116f4",
+      "linkedBy": [
+        "Notes/WeakRegistryPermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Registry-Permissions-Manual-Lab-Setup-2.png",
+      "kind": "image",
+      "bytes": 152130,
+      "md5": "c15913515f8d10ca30f52e6387678f71",
+      "sha256": "a33046cc2357c7f3bdf4b6d3f5e117a5cac0d6e069ff0a370e6d84bff61ea0a4",
+      "linkedBy": [
+        "Notes/WeakRegistryPermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Registry-Permissions-Manual-Lab-Setup-3.png",
+      "kind": "image",
+      "bytes": 297081,
+      "md5": "a80f82880b3478a34b845d774bfd906d",
+      "sha256": "d4449fe143c25c898a241a8addeae8595f1f311633c2f0c926abb57c4ae997ce",
+      "linkedBy": [
+        "Notes/WeakRegistryPermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Registry-Permissions-Manual-Lab-Setup-4.png",
+      "kind": "image",
+      "bytes": 175984,
+      "md5": "0e899082dcedcb82233bab3cd5f00f07",
+      "sha256": "4030b7664d2afd87b1e9fb415478daae039d4b8587d72a8a4bbd8fb042fbb99e",
+      "linkedBy": [
+        "Notes/WeakRegistryPermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Registry-Permissions-Manual-Lab-Setup.png",
+      "kind": "image",
+      "bytes": 136463,
+      "md5": "e44d249220024ed1760cff51e598c9b2",
+      "sha256": "eb0684edbccf3da82c29a6d73c3ac58a8e632e1e659ffad01d09c26a14de7a13",
+      "linkedBy": [
+        "Notes/WeakRegistryPermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Registry-Permissions-Reverse-Shell.png",
+      "kind": "image",
+      "bytes": 135233,
+      "md5": "829272d823f7692dccb310dc14ea15c3",
+      "sha256": "281fbe7f0c2c45f4c0395243f18fea9105c471140b49b9113dc5a36f41f8c64a",
+      "linkedBy": [
+        "Notes/WeakRegistryPermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Registry-Permissions-Script-Lab-Setup-4.png",
+      "kind": "image",
+      "bytes": 96541,
+      "md5": "50079acb4682239f3d628f8a26414530",
+      "sha256": "63f4caf6995d6776e96bb7f2ade935fbe3007a0c2fdad5974ba17e9e0ca44a2c",
+      "linkedBy": [
+        "Notes/WeakRegistryPermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Registry-Permissions-Tool-Enumeration.png",
+      "kind": "image",
+      "bytes": 72896,
+      "md5": "d2276f663ce09eb6c88915f14aa87335",
+      "sha256": "7380213035109b53de24db2dce51fff48514d3d65ae7f88dac09f1d0d175b867",
+      "linkedBy": [
+        "Notes/WeakRegistryPermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Service-Binary-Exploitaion-Part-1.png",
+      "kind": "image",
+      "bytes": 53166,
+      "md5": "c75563d483034b89bb8afa16abcdfa30",
+      "sha256": "6a66925fdbafee707c2515a3b65c5dadfb00462bd03f6dcf94e5006420a06fec",
+      "linkedBy": [
+        "Notes/WeakServiceBinaryPermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Service-Binary-Manual-Enumeration-Part-2.png",
+      "kind": "image",
+      "bytes": 61937,
+      "md5": "85006881ee24e4750d8787bed26a63c8",
+      "sha256": "d0aaa68f62d20e0e19c13d88af3226250f65435aaa9f8f7a8f1c053d2a631e0e",
+      "linkedBy": [
+        "Notes/WeakServiceBinaryPermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Service-Binary-Manual-Enumeration-Part-3.png",
+      "kind": "image",
+      "bytes": 49776,
+      "md5": "7dfdbe15d4804e49e3414382170e9cd5",
+      "sha256": "6b1a61cb54b5a41c60151469dac3c46ae42245cfda4e592f4bafdbc3422f3a78",
+      "linkedBy": [
+        "Notes/WeakServiceBinaryPermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Service-Binary-Manual-Enumeration.png",
+      "kind": "image",
+      "bytes": 66571,
+      "md5": "b42357483afcf7a4a19f41d736927f5d",
+      "sha256": "eb57c5dd1a0f768e445de33cdcca49ee9ee155bb7bc721ff763182d3b9a4dd4d",
+      "linkedBy": [
+        "Notes/WeakServiceBinaryPermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Service-Binary-Manual-Lab-Setup-Verify.png",
+      "kind": "image",
+      "bytes": 157521,
+      "md5": "3808595f3c4f321ee9808800d5bfe0c5",
+      "sha256": "e9ab147d2764c61a22df8a053b42c4d1663625a6e9337d9fd20400d0b391d519",
+      "linkedBy": [
+        "Notes/WeakServiceBinaryPermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Service-Binary-Manual-Lab-Setup.png",
+      "kind": "image",
+      "bytes": 176016,
+      "md5": "1067218b462dc83394e51e49bcffcb44",
+      "sha256": "b90738f403d99a3c9f43f6d93a914a8362cded993bf4bf8ebaf74deffd63d589",
+      "linkedBy": [
+        "Notes/WeakServiceBinaryPermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Service-Binary-Permissions-Reverse-Shell.png",
+      "kind": "image",
+      "bytes": 115853,
+      "md5": "72071b8e566a299960de838a3b851437",
+      "sha256": "9206603caa91482ffacaf2d6d9ba01e113c06450af5c776aa10e0339e0fdae3d",
+      "linkedBy": [
+        "Notes/WeakServiceBinaryPermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Service-Binary-Script-Lab-Setup.png",
+      "kind": "image",
+      "bytes": 106438,
+      "md5": "b3adf88b07317be4c4e06b3199dda216",
+      "sha256": "2f04ea1d9a46c244d850cebf0aa339bb8422a5947a205a655f98cc2f107998ac",
+      "linkedBy": [
+        "Notes/WeakServiceBinaryPermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Service-Binary-Tool-Enumeration.png",
+      "kind": "image",
+      "bytes": 67678,
+      "md5": "f1e6d79709a18e00374b880b9f47d8d0",
+      "sha256": "99f74f4350d435b3ce4c2d87dae2d60d1c44ced7e0a90ba60f800e138f2993dc",
+      "linkedBy": [
+        "Notes/WeakServiceBinaryPermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Service-Permissions-Exploitation-1.png",
+      "kind": "image",
+      "bytes": 120214,
+      "md5": "30e544ae776ef6152383ebbf6f4e0794",
+      "sha256": "7b666b1d182398ee412da0791733c58c4642fb34dbca79e91537a485ca949ff4",
+      "linkedBy": [
+        "Notes/WeakServicePermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Service-Permissions-Exploitation-2.png",
+      "kind": "image",
+      "bytes": 60039,
+      "md5": "fa09bc136982f9188cdc308e82132566",
+      "sha256": "18f05dccb0aedd157176a256da4c0cc650044650960aecc69ff58efcb7d5b364",
+      "linkedBy": [
+        "Notes/WeakServicePermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Service-Permissions-Manual-Lab-Setup.png",
+      "kind": "image",
+      "bytes": 147567,
+      "md5": "fd8aedeedb4cab2f513425e181b1344e",
+      "sha256": "84476383fbd3e95d235ff4a0ac2047bc5a0bb155523e8bf41ae61a711dfa06a4",
+      "linkedBy": [
+        "Notes/WeakServicePermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Service-Permissions-Reverse-Shell.png",
+      "kind": "image",
+      "bytes": 139849,
+      "md5": "90fdc6c1eab5e271ac6867cd0e9bc8b9",
+      "sha256": "a6be093faf618530ceb17f2a8c0e47d60699bfa29f4544707e016306fc543278",
+      "linkedBy": [
+        "Notes/WeakServicePermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Service-Permissions-Script-Lab-Setup.png",
+      "kind": "image",
+      "bytes": 92017,
+      "md5": "06c31cc805bd161a36bfcf054bd1fe27",
+      "sha256": "8d376e21f408ecbb4f0bd5c5ca3d592da2ee3460916873a7313166371c852478",
+      "linkedBy": [
+        "Notes/WeakServicePermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Service-Permissions-Tool-Enumeration.png",
+      "kind": "image",
+      "bytes": 90689,
+      "md5": "206deb6ea1a76240d7d1e894e4bcd778",
+      "sha256": "db91e5ec2d621ca251a8951a05d31f266643b78c64bb90022ee935f25731a24b",
+      "linkedBy": [
+        "Notes/WeakServicePermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Weak-Service-Permissions-Verify-Service.png",
+      "kind": "image",
+      "bytes": 161619,
+      "md5": "2aaccbcc32f558a9121143520465e699",
+      "sha256": "492c22c28699446f820203701cd76fb3779dd7beb9c2c60c8192d87a82fe3d33",
+      "linkedBy": [
+        "Notes/WeakServicePermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Windows-Funny.jpg",
+      "kind": "image",
+      "bytes": 322638,
+      "md5": "cb16582aa8210e97c85b751184225710",
+      "sha256": "f391381a47b97c933df8e23b64e1889bf7a91c30f23ca5ba229accdbe1d94076",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Pictures/Windows-OS-Funny-2.jpg.png",
+      "kind": "image",
+      "bytes": 2492669,
+      "md5": "f7e6b3054f0ebbe50af0490241ada26f",
+      "sha256": "57ca2b49eac22215d8ec2e8b2d6148a0bb8380eb32d6a0075cdab3c58a14d1a7",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Notes/AlwaysInstallElevated.md",
+      "kind": "note",
+      "bytes": 9098,
+      "md5": "bdce2302a3c5aa5aea87333a006f3d66",
+      "sha256": "b6f29c3ec70ad31621f26f4b58f6852389b44471790b12198100cf1f6810b25a",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Notes/AnswerFiles.md",
+      "kind": "note",
+      "bytes": 5976,
+      "md5": "c4d9a6c9c73f9b9b131452cf737368e9",
+      "sha256": "f36b31d2f5b92dfaa738a99cc8b23a388b01255deff4338c6f93519469248cab",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Notes/LeakedCredentialsGitHubRepository.md",
+      "kind": "note",
+      "bytes": 4399,
+      "md5": "3ab7f968e907fc987c8f1cff647196e8",
+      "sha256": "4f4ce54dd24cdbba67bd13a58fac0e3ef1cec9c75290160d345f8ffc72ad95f1",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Notes/LeakedCredentialsHardcodedCredentials.md",
+      "kind": "note",
+      "bytes": 9786,
+      "md5": "c9981d5027afac9b365f710ea11943ca",
+      "sha256": "d99d4b51c33722a0cc5b8e4d2d2929bd82f9bced4f2c0f24a4a28235a2ed0c29",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Notes/LeakedCredentialsPowerShellHistory.md",
+      "kind": "note",
+      "bytes": 2540,
+      "md5": "6d2f6ce23444b5815c43f234928463ad",
+      "sha256": "605454fad33a585649c0a47d8c991c394ec2268befc3ed72fd2addebb2ec16bb",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Notes/LogonAutostartExecutionRegistryRunKeys.md",
+      "kind": "note",
+      "bytes": 6268,
+      "md5": "da31d032f07136fa032c403223536f20",
+      "sha256": "ab1f061150d543d1dec691f23637e96de03dc9c3eca3ad88b9704792ce479b67",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Notes/LogonAutostartExecutionStartupFolder.md",
+      "kind": "note",
+      "bytes": 6109,
+      "md5": "41321ebe47ea75e279b117d0cdde1fd9",
+      "sha256": "06369a6fbf63768930dd8c0f064ad5fb0e32bd61c1ee72be33c3c79bd3fa14c0",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Notes/SeBackupPrivilege.md",
+      "kind": "note",
+      "bytes": 5611,
+      "md5": "7604de69ce71ab479101fc4a3b55766c",
+      "sha256": "23130708957f182864ef3a0da6ff2a9d737ab186a9f582b913e71327c956c817",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Notes/SeImpersonatePrivilege.md",
+      "kind": "note",
+      "bytes": 5616,
+      "md5": "1c5d82b782925dcfeaa7bb475b32327d",
+      "sha256": "f7db23eff9ae2b131d91459972a8548176940645a0bcced1d89f386dbb1f1d58",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Notes/StoredCredentialsRunas.md",
+      "kind": "note",
+      "bytes": 4847,
+      "md5": "184d5b48857d73847a2e33cbdbeb8371",
+      "sha256": "661afc6fad9a86e91602aad53a6c68df7aab0edd9c446c5717bd20d3323e3c83",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Notes/UACBypass.md",
+      "kind": "note",
+      "bytes": 8316,
+      "md5": "5f5dd81656c95d65d88e088c4fb3ca5b",
+      "sha256": "0328db169dda6af0888ee315f8db44b836cf47e0a09fd4d0a5266907387d5b70",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Notes/UnquotedServicePath.md",
+      "kind": "note",
+      "bytes": 7092,
+      "md5": "bb30f6cf10905919064a4fabc0aedf68",
+      "sha256": "6fb260c9c912a0ff4ee95ec636e8d1d95b5f9141ff6a874edae33a790386ebd8",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Notes/WeakRegistryPermissions.md",
+      "kind": "note",
+      "bytes": 6800,
+      "md5": "51fa4f68355f543503dab866aa78616a",
+      "sha256": "779e4cea49a90ded025440069b305ac137dc76f1a24fa79c761968861bd7376d",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Notes/WeakServiceBinaryPermissions.md",
+      "kind": "note",
+      "bytes": 6585,
+      "md5": "a6a93401ec0c638e10b54b3fecbcdb12",
+      "sha256": "4bac535fd502b514245ce7c2a7733619eef43390d5ef003bc939a96fde62795a",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Notes/WeakServicePermissions.md",
+      "kind": "note",
+      "bytes": 5251,
+      "md5": "e611065a9c0179f88e4e8bc87248e2f2",
+      "sha256": "d990164c14667d00604aec8ee086626cb9d78c48c5dd9fd920dadad765542236",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Scripts/AlwaysInstallElevated.ps1",
+      "kind": "setup-script",
+      "bytes": 1628,
+      "md5": "9f78e4bddcb684a2b9275728d0de971f",
+      "sha256": "0655254916dee066b6a3b404df4f4d9373a734db815c32c5190d421147bf996a",
+      "linkedBy": [
+        "Notes/AlwaysInstallElevated.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Scripts/AnswerFiles.ps1",
+      "kind": "setup-script",
+      "bytes": 1458,
+      "md5": "19210a0a75fdefeb3581480b03928c7f",
+      "sha256": "9f5cbe707c2b3401e09d09141595038f0f3a6eef103ca742f64c1216ef651436",
+      "linkedBy": [
+        "Notes/AnswerFiles.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Scripts/EnableLocalAdmin.ps1",
+      "kind": "setup-script",
+      "bytes": 1375,
+      "md5": "4f9a319aab41733d464cf23c3099cb38",
+      "sha256": "1427679def8fa3f7e5418403baa87e6787d8488e358d746ee77cfe2bb3669dbb",
+      "linkedBy": [
+        "Notes/AnswerFiles.md",
+        "Notes/LogonAutostartExecutionRegistryRunKeys.md",
+        "Notes/LogonAutostartExecutionStartupFolder.md",
+        "Notes/LeakedCredentialsGitHubRepository.md",
+        "Notes/LeakedCredentialsHardcodedCredentials.md",
+        "Notes/LeakedCredentialsPowerShellHistory.md",
+        "Notes/SeBackupPrivilege.md",
+        "Notes/StoredCredentialsRunas.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Scripts/EnableUAC.ps1",
+      "kind": "setup-script",
+      "bytes": 1205,
+      "md5": "7adb36e37b70329d682d03d0eab22a25",
+      "sha256": "568c0fb5be11f751504c6992a2663780ede9e3e300425cb18bc587cded499a01",
+      "linkedBy": [
+        "Notes/UACBypass.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Scripts/HardcodedCredentialsDotNetApp.ps1",
+      "kind": "setup-script",
+      "bytes": 1784,
+      "md5": "8eaee2179fd50067cbdb8371f809f128",
+      "sha256": "0c9017ae9fab1b8031bbcf5cf2a6280ce3dbf2731361b87164d2dee079e693a3",
+      "linkedBy": [
+        "Notes/LeakedCredentialsHardcodedCredentials.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Scripts/HardcodedCredentialsJavaApp.ps1",
+      "kind": "setup-script",
+      "bytes": 1769,
+      "md5": "6c9b45ce5f332b30ab31812e8bfd8401",
+      "sha256": "0d43b618de5542f6682d480ef68810b111cb7ce107d59d989f119574cb113d64",
+      "linkedBy": [
+        "Notes/LeakedCredentialsHardcodedCredentials.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Scripts/LogonAutostartExecutionRegistryRunKeys.ps1",
+      "kind": "setup-script",
+      "bytes": 2496,
+      "md5": "6243b0f72f16eabd9e34b2e5e6abbfbc",
+      "sha256": "caad3719d0a52da836c7e26354834b5197fa9a031b116548ad471fcac0708a01",
+      "linkedBy": [
+        "Notes/LogonAutostartExecutionRegistryRunKeys.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Scripts/LogonAutostartExecutionStartupFolder.ps1",
+      "kind": "setup-script",
+      "bytes": 1295,
+      "md5": "c6eab8093c1174932ed897a514807b0b",
+      "sha256": "0a80ec075325f2ba7e148b69618b463bb88829b3e94ca574b7075ca288bff556",
+      "linkedBy": [
+        "Notes/LogonAutostartExecutionStartupFolder.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Scripts/SeBackupPrivilege.ps1",
+      "kind": "setup-script",
+      "bytes": 1805,
+      "md5": "fe08a0bf7d3f59ea9ff76edd6e18cbfd",
+      "sha256": "011eb789d25d67b64532156cfedef131882f7836114db936ca8021429753fc65",
+      "linkedBy": [
+        "Notes/SeBackupPrivilege.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Scripts/SeImpersonatePrivilege.ps1",
+      "kind": "setup-script",
+      "bytes": 2160,
+      "md5": "5d8763bfdda0f97132392b6501c28b00",
+      "sha256": "f84823a08be9fc405ad7a25652b0306128c9c8e087ce5d9acffa43ab976c2d80",
+      "linkedBy": [
+        "Notes/SeImpersonatePrivilege.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Scripts/StoredCredentialsRunas.ps1",
+      "kind": "setup-script",
+      "bytes": 1198,
+      "md5": "bb3dea480d4506e8d10cb986f354153e",
+      "sha256": "4ce0e7fdc93c3f3b26cbe23ddccf877a7895b3620b1e68b3dc61fb953f1c2bb4",
+      "linkedBy": [
+        "Notes/StoredCredentialsRunas.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Scripts/StoredCredentialsWinlogon.ps1",
+      "kind": "setup-script",
+      "bytes": 2073,
+      "md5": "1dd91d5c3b92daea7febb9c2050690ea",
+      "sha256": "7a2fb20d17f703b085457defd9b5831b8934ba51f136981fa6dbc0cd27f7e074",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Scripts/TurnOffAV.ps1",
+      "kind": "setup-script",
+      "bytes": 1931,
+      "md5": "7d2de7c6e4856fef0fa4577cae9ab3e4",
+      "sha256": "5947df71930662b16c70fe7cc54eb656bf6119cecffbd73bb677e4f4151c37d1",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Scripts/UnquotedServicePath.ps1",
+      "kind": "setup-script",
+      "bytes": 2216,
+      "md5": "9a43e57e506863fd4ae5e6c10a4de2d2",
+      "sha256": "60ad09ae3b31fd33bf0e6e03575e3705bd101324f7600df5b30490c4864c9282",
+      "linkedBy": [
+        "Notes/UnquotedServicePath.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Scripts/WeakRegistryPermissions.ps1",
+      "kind": "setup-script",
+      "bytes": 2711,
+      "md5": "b1022f28b46038c0b45e17a2dc5ed6f8",
+      "sha256": "ca5570db8914ad17fa948f3d91dbdccf49afb284ff17a2c79d36db6f115292bb",
+      "linkedBy": [
+        "Notes/WeakRegistryPermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Scripts/WeakServiceBinaryPermissions.ps1",
+      "kind": "setup-script",
+      "bytes": 2214,
+      "md5": "6d8022bac12cdf3b4879c3511bccf525",
+      "sha256": "d49057e6625ba64e0e9848b761774c3a3283d61d092ca017259b345517a76f66",
+      "linkedBy": [
+        "Notes/WeakServiceBinaryPermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Scripts/WeakServicePermissions.ps1",
+      "kind": "setup-script",
+      "bytes": 2000,
+      "md5": "2146b1c5061d983feebee84a53bd239f",
+      "sha256": "43caa482111ca3781e9580cfe60a69675ff017ea3060332badecd54205df5f6e",
+      "linkedBy": [
+        "Notes/WeakServicePermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Binary/Checksum-Binaries.txt",
+      "kind": "binary",
+      "bytes": 380,
+      "md5": "79ce6a8e2487a5f95f52a609c046db8b",
+      "sha256": "0c20158865a02d0193836949b90a9307d20d2fb5c78732cca49c83bca30b12ed",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Binary/CustomDotNetApp.exe",
+      "kind": "binary",
+      "bytes": 6656,
+      "md5": "9e7cf367a5550fdca2665d91064d6111",
+      "sha256": "828f3ab539235e5720fbdf728b3ad863093397c113b0abb2a30f0ff63e3cb0c8",
+      "linkedBy": [
+        "Notes/LeakedCredentialsHardcodedCredentials.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Binary/CustomJavaApp.jar",
+      "kind": "binary",
+      "bytes": 2032,
+      "md5": "63282d825fe2d8c451d7474704797144",
+      "sha256": "2f11070bcde44485cadcda47d3ed05f7ae65b95575d35a773cb2b50738cf4f1a",
+      "linkedBy": [
+        "Notes/LeakedCredentialsHardcodedCredentials.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Binary/NCV_ADM64.exe",
+      "kind": "binary",
+      "bytes": 4608,
+      "md5": "21a208e615c77d2ca3b2c16c86851a0f",
+      "sha256": "bb7ad1a6551fdddcccc841e525a2d8c004f35bba52961f8fab4dd97673a6256f",
+      "linkedBy": [
+        "Notes/LogonAutostartExecutionRegistryRunKeys.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Binary/Service 1.exe",
+      "kind": "binary",
+      "bytes": 6656,
+      "md5": "ad78384bb3d30a47e32b7080d24b332c",
+      "sha256": "6fea1290c5a4afe038c7b2b8e574ea2b38991cff5be48cf6d1c32ef4a9533424",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Binary/Service2.exe",
+      "kind": "binary",
+      "bytes": 7168,
+      "md5": "936d5f332168c263c1b43dcf24350438",
+      "sha256": "371e8f02da94a9e1322a7790d42183492a9d3b41e1d16e9ed6706d9812f9b5b4",
+      "linkedBy": [
+        "Notes/WeakServiceBinaryPermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Binary/Service3.exe",
+      "kind": "binary",
+      "bytes": 7168,
+      "md5": "9883769c732076059739dc1f11b91155",
+      "sha256": "abc5ed1958f584d82f0ea709195a501770cf938de44bd4eb4fb4a47195d1bc18",
+      "linkedBy": [
+        "Notes/WeakServicePermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Binary/Service4.exe",
+      "kind": "binary",
+      "bytes": 7168,
+      "md5": "867a96d7c60fd18109b717e20a416531",
+      "sha256": "d314c8804360f0cf4d264665cf4729452349ca53aba64f67b7a8a79b7ea254e3",
+      "linkedBy": [
+        "Notes/WeakRegistryPermissions.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Source-Code/cmdasp.aspx",
+      "kind": "source",
+      "bytes": 1400,
+      "md5": "5e83b6ed422399de04408b80f3e5470e",
+      "sha256": "5f959f480a66a33d37d9a0ef6c8f7d0059625ca2a8ae9236b49b194733622655",
+      "linkedBy": [
+        "Notes/SeImpersonatePrivilege.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Source-Code/CustomDotNetApp.cs",
+      "kind": "source",
+      "bytes": 2040,
+      "md5": "86e0eb435caae11aa39cefd9834d8236",
+      "sha256": "07baa7659cfc9615eb81b6a865c6995fe53434705c5a4677b035fea4f6022e05",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Source-Code/CustomJavaApp.class",
+      "kind": "source",
+      "bytes": 3102,
+      "md5": "4c7122b9044a8ae34a01667a6f45182c",
+      "sha256": "17e5c77c4ee65a1030bd8682db671911f24176f0b1d01be0cc7b52d073971de5",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Source-Code/CustomJavaApp.java",
+      "kind": "source",
+      "bytes": 1484,
+      "md5": "6444794094b305c4a7a894da5b0109f9",
+      "sha256": "178fd53e8861570973a13d3b94f4d7896690c3bf4c64ecb387cea169e50c8264",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Source-Code/index.html",
+      "kind": "source",
+      "bytes": 542,
+      "md5": "5386f067224687a774c406a6cb680402",
+      "sha256": "a03ded17ee90387edfb521a6142d1b37cb1a7a45b3c3db8f4da41e8d18ebadbe",
+      "linkedBy": [
+        "Notes/SeImpersonatePrivilege.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Source-Code/MANIFEST.MF",
+      "kind": "source",
+      "bytes": 27,
+      "md5": "651781e630257abec248c18693d4a6d4",
+      "sha256": "adebc3da6a167929a634f6680744c2e30afc50d53ce52e13afd22f26fa1233ae",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Source-Code/NCV.cs",
+      "kind": "source",
+      "bytes": 1696,
+      "md5": "0a95237abe0c64b22f48c0b46f400f5c",
+      "sha256": "0dacbcabf47a2ac756a8dc19a2d430061571bdba7877e5cdff5b50c598343a1a",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Source-Code/ProjectInstaller.CustomDotNetApp.Designer.cs",
+      "kind": "source",
+      "bytes": 2202,
+      "md5": "5ae17808acfe8b8cbe884415cfbdf717",
+      "sha256": "551f44c6ff554126698af0388afa7f99a277ea0c6752784419bf0e1faa87b097",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Source-Code/ProjectInstaller.Service1.Designer.cs",
+      "kind": "source",
+      "bytes": 2190,
+      "md5": "53ac70e7d5a4ffe839536bd0a8fa16cd",
+      "sha256": "0740b6862e7e6e1c8da47aa4826a6c4c3da0687544f95f1f694c8bbee2a0c23d",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Source-Code/ProjectInstaller.Service2.Designer.cs",
+      "kind": "source",
+      "bytes": 2190,
+      "md5": "86cc932b1daf7635e497132bcfe04079",
+      "sha256": "49b0a53fdce0d68df279a8ac8d286e2f0e935fdec640d13b8b68033e85e974e1",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Source-Code/ProjectInstaller.Service3.Designer.cs",
+      "kind": "source",
+      "bytes": 2190,
+      "md5": "4eefe729d84860d081e091cbc2ca02e3",
+      "sha256": "5c30777036b676bc50a9825f0c6fd051868c58a9ee5870d40b89d0d74f8e1977",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Source-Code/ProjectInstaller.Service4.Designer.cs",
+      "kind": "source",
+      "bytes": 2189,
+      "md5": "2cacf2da013dba3b97e7f39ed100e56f",
+      "sha256": "effdb33ba607099bb9b170401dcf5021381c80f4374dc540ad2891eaee09c110",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Source-Code/Service 1.cs",
+      "kind": "source",
+      "bytes": 1889,
+      "md5": "d74242e5404ebfbb0fcaae21d5fde337",
+      "sha256": "ec892b6ddce5af19b076ae4c050aafc66bfc46df58395d7bfe33a3189cc02344",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Source-Code/Service2.cs",
+      "kind": "source",
+      "bytes": 2135,
+      "md5": "19c12334ceddcc10c8b4cdc42329656f",
+      "sha256": "837148c75840e71fbcc47d20002643449b2d964a1488397eee6fbd0fd30491fc",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Source-Code/Service3.cs",
+      "kind": "source",
+      "bytes": 1612,
+      "md5": "ba327284d576b2737bb2d9f4ecaea85d",
+      "sha256": "db6dc308b68f403b3b1cc74d378a39a6020e6f4be39c7c5cb18382abfc4c829d",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Source-Code/Service4.cs",
+      "kind": "source",
+      "bytes": 1624,
+      "md5": "b383cac259b9371c44e930b0d4c44817",
+      "sha256": "1bc6be56ce9b1ab99c94265d8e7278617fb266d7ce7f74fa762ced2bf4a6cf44",
+      "linkedBy": [],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    },
+    {
+      "path": "Lab-Setup-Source-Code/unattend.xml",
+      "kind": "source",
+      "bytes": 184,
+      "md5": "01cf980e351aa74b811ecde6f5802216",
+      "sha256": "65108e8a315dbfd536db33d5c484edbbd0221e1aae8eb7f619b3b1b4cd55a32e",
+      "linkedBy": [
+        "Notes/AnswerFiles.md"
+      ],
+      "checksumExpected": "",
+      "checksumMatches": null,
+      "issue": ""
+    }
+  ],
+  "issues": [
+    {
+      "id": "storedcredentialsrunas-hardcoded",
+      "severity": "Medium",
+      "file": "Lab-Setup-Scripts/StoredCredentialsRunas.ps1",
+      "detail": "The script hardcodes the stored-credential password instead of prompting for it.",
+      "fix": "Use fixed/StoredCredentialsRunas.ps1, which accepts/prompts for a SecureString."
+    },
+    {
+      "id": "unquoted-service-path-mkdir",
+      "severity": "High",
+      "file": "Lab-Setup-Scripts/UnquotedServicePath.ps1",
+      "detail": "The first-run mkdir command is unquoted and can create unintended paths.",
+      "fix": "Use fixed/UnquotedServicePath.ps1, which uses New-Item -Path $folderPath -ItemType Directory -Force."
+    },
+    {
+      "id": "hardcoded-Lab-Setup-Scripts-EnableLocalAdmin-ps1",
+      "severity": "Medium",
+      "file": "Lab-Setup-Scripts/EnableLocalAdmin.ps1",
+      "detail": "Hardcoded Administrator password",
+      "fix": "Use a lab-only override or fixed/EnableLocalAdmin.ps1 / fixed/StoredCredentialsWinlogon.ps1; never reuse outside the lab."
+    },
+    {
+      "id": "hardcoded-Lab-Setup-Scripts-StoredCredentialsWinlogon-ps1",
+      "severity": "Medium",
+      "file": "Lab-Setup-Scripts/StoredCredentialsWinlogon.ps1",
+      "detail": "Hardcoded Administrator/auto-logon password",
+      "fix": "Use a lab-only override or fixed/EnableLocalAdmin.ps1 / fixed/StoredCredentialsWinlogon.ps1; never reuse outside the lab."
+    },
+    {
+      "id": "hardcoded-Lab-Setup-Source-Code-CustomDotNetApp-cs",
+      "severity": "Medium",
+      "file": "Lab-Setup-Source-Code/CustomDotNetApp.cs",
+      "detail": "Hardcoded application credential",
+      "fix": "Use a lab-only override or fixed/EnableLocalAdmin.ps1 / fixed/StoredCredentialsWinlogon.ps1; never reuse outside the lab."
+    },
+    {
+      "id": "hardcoded-Lab-Setup-Source-Code-CustomJavaApp-java",
+      "severity": "Medium",
+      "file": "Lab-Setup-Source-Code/CustomJavaApp.java",
+      "detail": "Hardcoded application credential",
+      "fix": "Use a lab-only override or fixed/EnableLocalAdmin.ps1 / fixed/StoredCredentialsWinlogon.ps1; never reuse outside the lab."
+    },
+    {
+      "id": "customdotnetapp-typo",
+      "severity": "Low",
+      "file": "Lab-Setup-Source-Code/CustomDotNetApp.cs",
+      "detail": "The hardcoded username is misspelled \"Adminstrator\"; the compiled binary expects the same typo.",
+      "fix": "Correct both the variable and comparison if rebuilding; otherwise document the lab credential exactly."
+    },
+    {
+      "id": "customdotnetapp-installer-mismatch",
+      "severity": "Medium",
+      "file": "Lab-Setup-Source-Code/ProjectInstaller.CustomDotNetApp.Designer.cs",
+      "detail": "The installer metadata uses Service5/.NET Custom Service, while the setup script installs Custom Dot Net Service / Custom .NET Service.",
+      "fix": "Use one identity consistently (New-Service or the installer) and document it."
+    },
+    {
+      "id": "missing-build-resources",
+      "severity": "Medium",
+      "file": "Lab-Setup-Source-Code/",
+      "detail": "The source tree has no .csproj/.sln, ProjectInstaller.cs, or service designer files, so the provided source cannot be rebuilt as-is.",
+      "fix": "Use Cookbook/Build (generated csproj/Program.cs/designer files) or rebuild in Visual Studio with the missing project items added."
+    },
+    {
+      "id": "unlinked-images",
+      "severity": "Low",
+      "file": "Pictures/*",
+      "detail": "37 image file(s) are not referenced by any note.",
+      "fix": "Link them to the relevant note or document them as assets; Dll-Hijacking images are a known example."
+    },
+    {
+      "id": "dll-hijacking-note-missing",
+      "severity": "Medium",
+      "file": "Notes/DllHijacking.md",
+      "detail": "Dll-Hijacking screenshots exist but there is no note or lab setup script.",
+      "fix": "Create a note with commands, prerequisites, and verification, or remove the orphan images."
+    }
+  ]
+}

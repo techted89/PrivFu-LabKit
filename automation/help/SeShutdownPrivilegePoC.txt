@@ -1,0 +1,10 @@
+[*] If you have SeShutdownPrivilege, you can raise hard error.
+[*] This PoC tries to cause BSOD with hard error.
+
+Unhandled Exception:
+System.EntryPointNotFoundException: MessageBox assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) SeShutdownPrivilegePoC.SeShutdownPrivilegePoC.MessageBox(intptr,string,string,SeShutdownPrivilegePoC.SeShutdownPrivilegePoC/MESSAGEBOX_TYPE)
+  at SeShutdownPrivilegePoC.SeShutdownPrivilegePoC.Main () [0x00014] in <3f0482fc257842c383d4be242ceef994>:0 
+[ERROR] FATAL UNHANDLED EXCEPTION: System.EntryPointNotFoundException: MessageBox assembly:<unknown assembly> type:<unknown type> member:(null)
+  at (wrapper managed-to-native) SeShutdownPrivilegePoC.SeShutdownPrivilegePoC.MessageBox(intptr,string,string,SeShutdownPrivilegePoC.SeShutdownPrivilegePoC/MESSAGEBOX_TYPE)
+  at SeShutdownPrivilegePoC.SeShutdownPrivilegePoC.Main () [0x00014] in <3f0482fc257842c383d4be242ceef994>:0 
