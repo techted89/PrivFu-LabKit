@@ -132,6 +132,18 @@ function Resolve-OutDir {
     return (Resolve-Path -LiteralPath $PSScriptRoot).Path
 }
 
+function Get-PropValue {
+    param($Object, [string]$Name, $Default)
+    if ($null -ne $Object -and $Object.PSObject.Properties.Name -contains $Name) { return $Object.$Name }
+    return $Default
+}
+
+function Get-PropValue {
+    param($Object, [string]$Name, $Default)
+    if ($null -ne $Object -and $Object.PSObject.Properties.Name -contains $Name) { return $Object.$Name }
+    return $Default
+}
+
 function Get-SectionText {
     param([string]$Text, [string]$Heading)
     $pattern = "(?s)## $Heading\s*(.*?)(?=\n## )"
@@ -682,9 +694,9 @@ function Get-Techniques {
         }
 
         $setupScript = ''
-        if ($m.setupScript) { $setupScript = $m.setupScript }
+        if ($m.PSObject.Properties['setupScript']) { $setupScript = $m.setupScript }
         $fixedScript = ''
-        if ($m.fixedScript) { $fixedScript = $m.fixedScript }
+        if ($m.PSObject.Properties['fixedScript']) { $fixedScript = $m.fixedScript }
 
         $technique = [pscustomobject]@{
             id = $m.id
@@ -961,7 +973,7 @@ function Get-Issues {
     $linked = New-Object System.Collections.ArrayList
     foreach ($t in $Techniques) {
         if ($t.setupScript) { [void]$linked.Add($t.setupScript) }
-        if (Get-PropValue $t 'fixedScript' '') { [void]$linked.Add((Get-PropValue $t 'fixedScript' '')) }
+        if ($t.PSObject.Properties['fixedScript']) { [void]$linked.Add($t.fixedScript) }
     }
     # Helper scripts referenced by notes/README but not represented as a technique's setupScript.
     foreach ($helper in @(
@@ -1191,7 +1203,7 @@ foreach ($t in @($data.techniques)) {
     }
 
     if ($t.setupScript) {
-        Invoke-SetupScript -ScriptPath $t.setupScript -FixedPath $t.fixedScript
+        Invoke-SetupScript -ScriptPath $t.setupScript -FixedPath (Get-PropValue $t 'fixedScript' '')
     }
     Invoke-Commands -Commands $t.setup -Label 'Setup steps'
     Invoke-Commands -Commands $t.enumeration -Label 'Enumeration'
