@@ -1,0 +1,941 @@
+{
+  "manifestVersion": "1.1.0",
+  "kind": "lab-prerequisites",
+  "generatedUtc": "2026-12-14T00:00:00Z",
+  "repo": "PrivFu-LabKit",
+  "description": "Production prerequisite/dependency manifest for the PrivFu-LabKit Windows build and runtime. Read-only data consumed by Install-LabPrerequisites.ps1 and Test-LabPrerequisites.ps1.",
+  "supportedPlatforms": [
+    "Windows 10 1809 (build 17763) or newer, x64",
+    "Windows 11, x64 or ARM64"
+  ],
+  "defaultArchitecture": "x64",
+  "exitCodes": {
+    "0": "All required components satisfied (or installation completed successfully)",
+    "1": "One or more required components missing, outdated, or unmet",
+    "2": "Unsupported platform or environment (for example non-Windows for a Windows-only install)",
+    "3": "Installation attempted but failed, or elevation is required and not present"
+  },
+  "runtimeDocumentation": [
+    {
+      "path": "docs/OPERATIONS.md",
+      "anchor": "#requirements",
+      "note": "Authoritative runtime requirements. Owned by the documentation owner; not modified by prerequisite tooling."
+    },
+    {
+      "path": "docs/OPERATIONS.md",
+      "anchor": "#troubleshooting",
+      "note": "Contains the 'Build fails with missing reference assemblies' row (install the .NET SDK targeting pack / Windows SDK, or the Linux reference-assemblies package)."
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "anchor": "#layers",
+      "note": "Build/runtime layout: cookbook/Build outputs, bin/windows-x64 PoCs and libraries."
+    }
+  ],
+  "buildToolchain": {
+    "projectRoot": "cookbook/Build",
+    "solution": "cookbook/Build/Cookbook.sln",
+    "targetFramework": "net472",
+    "requiredSdkMajor": 8,
+    "sdkVersionRange": ">= 8.0.100 < 9.0.0",
+    "targetingFrameworkVersion": "v4.7.2",
+    "stagingDirectory": "cookbook/Build/out/<Configuration>",
+    "stagingExtensions": [
+      ".exe",
+      ".dll",
+      ".config",
+      ".json"
+    ],
+    "symbolsExtension": ".pdb",
+    "linuxCrossCompile": {
+      "supported": true,
+      "mechanism": "Microsoft.NETFramework.ReferenceAssemblies NuGet package (1.0.3), auto-selected by the .NET SDK for net472 on non-Windows",
+      "note": "A Linux build produces net472 IL; it is not a Windows build and is not a Windows runtime test. Build-Cookbook.ps1 prints this notice whenever it builds on non-Windows.",
+      "packVersion": "1.0.3"
+    },
+    "environmentQuirk": {
+      "detectedVariable": "version",
+      "detectedValue": "N/A",
+      "effect": "NuGet restore fails with \"'N/A' is not a valid version string\" because the environment variable is imported as the MSBuild $(Version) property.",
+      "handling": "Build-Cookbook.ps1 restores the environment variable to a valid value for the dotnet process only when it equals N/A, then restores the original value."
+    }
+  },
+  "components": [
+    {
+      "id": "dotnet-framework-4.7.2-runtime",
+      "name": ".NET Framework 4.7.2 runtime",
+      "category": "runtime",
+      "required": true,
+      "recommended": false,
+      "requiredFor": "running net472 cookbook builds and managed PoCs",
+      "architectures": [
+        "x64",
+        "x86",
+        "arm64"
+      ],
+      "versions": {
+        "minimum": "4.7.2",
+        "releaseMin": 461808,
+        "releaseCommon": 461814,
+        "recommended": "4.8 or 4.8.1 if already present (in-place update; 4.7.2 API surface satisfied)",
+        "note": "461808 is 4.7.2 on Windows 10 1803/Server 1803; 461814 elsewhere. Any Release >= 461808 satisfies the minimum, including 4.8/4.8.1."
+      },
+      "detection": {
+        "type": "registry",
+        "view": "Registry64 and Registry32",
+        "key": "HKLM\\SOFTWARE\\Microsoft\\NET Framework Setup\\NDP\\v4\\Full",
+        "value": "Release",
+        "kind": "DWORD",
+        "evidence": "Release >= 461808 means 4.7.2 or later is installed."
+      },
+      "installation": {
+        "method": "windows-update-or-offline-installer",
+        "offlineFile": "ndp472-offline-enu.exe",
+        "downloadPage": "https://dotnet.microsoft.com/en-us/download/dotnet-framework/net472",
+        "installArguments": "/quiet /norestart",
+        "requiresAdmin": true,
+        "reboot": "possible",
+        "automated": false,
+        "notes": "Windows 10 1809/1903+ and Server 2019/2022 include 4.7.2 or later. On older supported OSes use the offline installer or Windows Update. This tool does not guess a direct download URL; supply the official offline installer via -OfflinePath or pass -AllowDownload with an explicit installer URL."
+      },
+      "prereqCommands": {
+        "check": "Get-ItemProperty -LiteralPath 'HKLM:\\SOFTWARE\\Microsoft\\NET Framework Setup\\NDP\\v4\\Full' -Name Release -ErrorAction SilentlyContinue",
+        "install": "ndp472-offline-enu.exe /quiet /norestart   (elevated, from -OfflinePath)",
+        "verify": "Get-ItemProperty -LiteralPath 'HKLM:\\SOFTWARE\\Microsoft\\NET Framework Setup\\NDP\\v4\\Full' -Name Release | Select-Object -ExpandProperty Release"
+      },
+      "safety": {
+        "elevated": true,
+        "changesSystem": true,
+        "downloads": "no by default; offline installer or explicit URL only",
+        "reboot": "possible",
+        "reversible": "not a prerequisite uninstall; .NET Framework is an in-place servicing stack",
+        "notes": "Requires administrator rights. Do not uninstall a newer 4.x runtime to install 4.7.2."
+      },
+      "documentation": {
+        "path": "docs/OPERATIONS.md",
+        "anchor": "#requirements",
+        "note": "Runtime requirements list; this lab pins net472/.NET Framework 4.7.2."
+      },
+      "notes": "Runtime component; the installer treats a newer 4.x as satisfying 4.7.2."
+    },
+    {
+      "id": "dotnet-framework-4.7.2-targeting-pack",
+      "name": ".NET Framework 4.7.2 targeting pack / developer pack",
+      "category": "build",
+      "required": true,
+      "recommended": false,
+      "requiredFor": "compiling net472 projects (reference assemblies for v4.7.2)",
+      "architectures": [
+        "x64",
+        "x86"
+      ],
+      "versions": {
+        "minimum": "4.7.2 targeting pack",
+        "recommended": "4.7.2 developer pack (includes targeting pack + language resources) or a 4.8 developer pack if retargeting"
+      },
+      "detection": {
+        "type": "filesystem",
+        "paths": [
+          "C:\\Program Files (x86)\\Reference Assemblies\\Microsoft\\Framework\\.NETFramework\\v4.7.2",
+          "C:\\Program Files\\Reference Assemblies\\Microsoft\\FrameworkNETFramework\\v4.7.2"
+        ],
+        "evidence": "Directory exists and contains mscorlib.dll and System.dll; the 64-bit path is used for AnyCPU/x64 builds.",
+        "fallback": "A successful net472 build probe also satisfies this requirement when the SDK supplies reference assemblies (Microsoft.NETFramework.ReferenceAssemblies)."
+      },
+      "installation": {
+        "method": "developer-pack-or-vs-workload",
+        "offlineFile": "ndp472-devpack-enu.exe",
+        "downloadPage": "https://dotnet.microsoft.com/en-us/download/dotnet-framework/net472",
+        "installArguments": "/quiet /norestart",
+        "requiresAdmin": true,
+        "reboot": "possible",
+        "automated": false,
+        "notes": "Install the .NET Framework 4.7.2 Developer Pack, or add the '.NET Framework 4.7.2 targets' component through the Visual Studio Installer. On Windows with only the .NET SDK, the SDK may supply reference assemblies via NuGet; the build probe verifies this instead of assuming it."
+      },
+      "prereqCommands": {
+        "check": "Test-Path 'C:\\Program Files (x86)\\Reference Assemblies\\Microsoft\\Framework\\.NETFramework\\v4.7.2\\mscorlib.dll'",
+        "install": "ndp472-devpack-enu.exe /quiet /norestart   (elevated, from -OfflinePath)",
+        "verify": "dotnet build <a-net472-project> -c Release   # must succeed with 0 errors"
+      },
+      "safety": {
+        "elevated": true,
+        "changesSystem": true,
+        "downloads": "no by default; offline developer pack or explicit URL only",
+        "reboot": "possible",
+        "reversible": "not a prerequisite uninstall",
+        "notes": "A targeting pack is not the runtime; the runtime is a separate component. MSB3644 means the reference assemblies are missing."
+      },
+      "documentation": {
+        "path": "docs/OPERATIONS.md",
+        "anchor": "#troubleshooting",
+        "note": "Missing reference assemblies / PrivEditor load rows."
+      },
+      "notes": "Build-only component; the runtime component above remains required for execution."
+    },
+    {
+      "id": "dotnet-sdk-8.0",
+      "name": ".NET SDK 8.0.x",
+      "category": "build",
+      "required": true,
+      "recommended": false,
+      "requiredFor": "building cookbook/Build projects with dotnet build",
+      "architectures": [
+        "x64",
+        "arm64"
+      ],
+      "versions": {
+        "minimum": "8.0.100",
+        "recommended": "8.0.4xx or later 8.0.x",
+        "note": "SDK 9+ can also build net472, but the lab pins the SDK 8.0 line used by the verified workflow."
+      },
+      "detection": {
+        "type": "command",
+        "command": "dotnet --list-sdks",
+        "evidence": "At least one 8.0.x SDK is listed.",
+        "fallback": "dotnet --version reports the applied SDK."
+      },
+      "installation": {
+        "method": "installer-or-dotnet-install",
+        "offlineFile": "dotnet-sdk-8.0.x-win-x64.exe",
+        "downloadPage": "https://dotnet.microsoft.com/en-us/download/dotnet/8.0",
+        "installArguments": "/install /quiet /norestart",
+        "requiresAdmin": true,
+        "reboot": "rare",
+        "automated": true,
+        "notes": "With -AllowDownload, dotnet-install.ps1 -Channel 8.0 can install to the default location. With -OfflinePath, an installed SDK/setup bundle is used. The dotnet.exe on PATH must be the 8.0 SDK."
+      },
+      "prereqCommands": {
+        "check": "dotnet --list-sdks",
+        "install": "dotnet-install.ps1 -Channel 8.0 -InstallDir 'C:\\Program Files\\dotnet'   (elevated; or use the official installer)",
+        "verify": "dotnet --list-sdks | Select-String '^8\\.'"
+      },
+      "safety": {
+        "elevated": true,
+        "changesSystem": true,
+        "downloads": "no by default; offline installer or dotnet-install only with -AllowDownload",
+        "reboot": "rare",
+        "reversible": "install can be removed, but do not remove the SDK while builds are in progress",
+        "notes": "The SDK is a build tool only; the PoCs run on .NET Framework, not .NET 8."
+      },
+      "documentation": {
+        "path": "docs/OPERATIONS.md",
+        "anchor": "#requirements",
+        "note": "Runtime requirements list; this lab pins net472/.NET Framework 4.7.2."
+      },
+      "notes": "Build-only component."
+    },
+    {
+      "id": "powershell-5.1",
+      "name": "Windows PowerShell 5.1 (or PowerShell 7+)",
+      "category": "shell",
+      "required": true,
+      "recommended": false,
+      "requiredFor": "running all LabKit PowerShell scripts and the orchestrator",
+      "architectures": [
+        "x64",
+        "x86",
+        "arm64"
+      ],
+      "versions": {
+        "minimum": "5.1",
+        "recommended": "Windows PowerShell 5.1 (in-box) or PowerShell 7.4+ (pwsh)",
+        "note": "Windows PowerShell 5.1 runs on .NET Framework; PowerShell 7 runs on .NET 8/10. Both are supported by the scripts."
+      },
+      "detection": {
+        "type": "powerShell",
+        "evidence": "$PSVersionTable.PSVersion is >= 5.1. Windows PowerShell 5.1 is in-box on supported Windows; PowerShell 7 is detected as pwsh.",
+        "fallback": "Get-Command pwsh for PowerShell 7."
+      },
+      "installation": {
+        "method": "os-component-or-winget",
+        "offlineFile": "Microsoft.PowerShell_7.x.x-win-x64.msi",
+        "downloadPage": "https://aka.ms/powershell/release",
+        "installArguments": "/quiet /norestart",
+        "requiresAdmin": false,
+        "reboot": "no",
+        "automated": true,
+        "notes": "Windows PowerShell 5.1 cannot be uninstalled/installed as a normal app on supported Windows; it is an OS component. PowerShell 7 is side-by-side and optional for the lab."
+      },
+      "prereqCommands": {
+        "check": "$PSVersionTable.PSVersion",
+        "install": "winget install --id Microsoft.PowerShell --source winget   (PowerShell 7, optional)",
+        "verify": "pwsh -NoProfile -Command '$PSVersionTable.PSVersion'"
+      },
+      "safety": {
+        "elevated": false,
+        "changesSystem": false,
+        "downloads": "no by default",
+        "reboot": "no",
+        "reversible": "PowerShell 7 can be side-by-side/uninstalled; Windows PowerShell 5.1 is part of the OS",
+        "notes": "Do not remove Windows PowerShell 5.1: several lab scripts and OS tools rely on it."
+      },
+      "documentation": {
+        "path": "docs/OPERATIONS.md",
+        "anchor": "#requirements",
+        "note": "Runtime requirements list; this lab pins net472/.NET Framework 4.7.2."
+      },
+      "notes": "Shell component; PowerShell 7 is covered by the optional powershell-7 component."
+    },
+    {
+      "id": "windows-admin-and-service-control-manager",
+      "name": "Administrator rights and working Service Control Manager",
+      "category": "platform",
+      "required": true,
+      "recommended": false,
+      "requiredFor": "installing prerequisites and running service/scheduled-task PoCs",
+      "architectures": [
+        "x64",
+        "x86",
+        "arm64"
+      ],
+      "versions": {
+        "minimum": "Windows 10 1809 / Windows 11 (see platform component)",
+        "note": "Admin is a session/role requirement, not a versioned component."
+      },
+      "detection": {
+        "type": "windows-security",
+        "evidence": "WindowsPrincipal.IsInRole(Administrator) is true and the Service Control Manager is reachable (Get-CimInstance Win32_Service or sc.exe query).",
+        "fallback": "whoami /groups shows BUILTIN\\Administrators; sc query state= all works."
+      },
+      "installation": {
+        "method": "elevation",
+        "offlineFile": "",
+        "downloadPage": "",
+        "installArguments": "",
+        "requiresAdmin": true,
+        "reboot": "no",
+        "automated": false,
+        "notes": "Re-run the elevated shell. This tool never elevates another process and never changes UAC policy. Missing admin blocks installation with exit 3; read-only checks work unelevated."
+      },
+      "prereqCommands": {
+        "check": "net session >$null 2>&1; if ($?) { 'elevated' } else { 'not elevated' }",
+        "install": "Right-click PowerShell > Run as administrator",
+        "verify": "Get-CimInstance Win32_Service -Filter \\\"Name='Schedule'\\\" | Select-Object State, StartMode"
+      },
+      "safety": {
+        "elevated": true,
+        "changesSystem": false,
+        "downloads": "no",
+        "reboot": "no",
+        "reversible": "elevation is session-scoped",
+        "notes": "The installer requires elevation for any -Install action. It does not start, stop, or reconfigure services."
+      },
+      "documentation": {
+        "path": "docs/OPERATIONS.md",
+        "anchor": "#requirements",
+        "note": "Runtime requirements list; this lab pins net472/.NET Framework 4.7.2."
+      },
+      "notes": "Platform capability; read-only checks do not require elevation."
+    },
+    {
+      "id": "windows-os-1809-plus",
+      "name": "Supported Windows operating system (10 1809 / Windows 11 or newer)",
+      "category": "platform",
+      "required": true,
+      "recommended": false,
+      "requiredFor": "in-box .NET Framework 4.7.2+, modern PoC behavior, and lab validation",
+      "architectures": [
+        "x64",
+        "arm64"
+      ],
+      "versions": {
+        "minimumBuild": 17763,
+        "minimum": "Windows 10 1809 / Windows Server 2019",
+        "recommended": "Windows 11 or Windows 10 22H2",
+        "note": "Windows 7 SP1/8.1 can install 4.7.2 but are out of support and not lab-validated. Windows 10 1709/1703 can install 4.7.2 but are not the supported baseline."
+      },
+      "detection": {
+        "type": "windows-registry",
+        "key": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+        "values": [
+          "CurrentBuildNumber",
+          "ProductName",
+          "DisplayVersion"
+        ],
+        "evidence": "CurrentBuildNumber >= 17763 (or Windows 11 build >= 22000)."
+      },
+      "installation": {
+        "method": "os-update",
+        "offlineFile": "",
+        "downloadPage": "https://www.microsoft.com/windows",
+        "installArguments": "",
+        "requiresAdmin": true,
+        "reboot": "often",
+        "automated": false,
+        "notes": "Install the latest Windows cumulative update. Do not downgrade the OS to satisfy a build requirement."
+      },
+      "prereqCommands": {
+        "check": "Get-ItemProperty -LiteralPath 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion' | Select-Object ProductName, DisplayVersion, CurrentBuildNumber",
+        "install": "Windows Update / official OS upgrade",
+        "verify": "[Environment]::OSVersion.Version"
+      },
+      "safety": {
+        "elevated": true,
+        "changesSystem": true,
+        "downloads": "no (OS update mechanism)",
+        "reboot": "often",
+        "reversible": "no OS downgrade is assumed",
+        "notes": "Informational for read-only checks; the installer reports the OS level and does not force an upgrade."
+      },
+      "documentation": {
+        "path": "docs/OPERATIONS.md",
+        "anchor": "#requirements",
+        "note": "Runtime requirements list; this lab pins net472/.NET Framework 4.7.2."
+      },
+      "notes": "Platform floor; the tool does not force an OS upgrade."
+    },
+    {
+      "id": "visual-cpp-2015-2022-runtime-x64",
+      "name": "Visual C++ 2015-2022 Redistributable (x64)",
+      "category": "native-runtime",
+      "required": false,
+      "recommended": true,
+      "requiredFor": "native MSVC components and rebuilds; not loaded by the current managed PoCs",
+      "architectures": [
+        "x64"
+      ],
+      "versions": {
+        "minimum": "14.0 (2015-2022 unified runtime)",
+        "recommended": "latest 14.x (14.3x or newer)",
+        "note": "Current bin/windows-x64 managed PoCs load via mscoree.dll; HijackShellLib.dll/DesktopShellLib.dll import msvcrt.dll (UCRT). PrivEditor.dll imports MinGW libgcc/libstdc++ instead. VC++ is required only for native MSVC code or rebuilds."
+      },
+      "detection": {
+        "type": "registry",
+        "key": "HKLM\\SOFTWARE\\Microsoft\\VisualStudio\\14.0\\VC\\Runtimes\\x64",
+        "values": [
+          "Installed",
+          "Version",
+          "Major",
+          "Minor",
+          "Bld",
+          "Rbld"
+        ],
+        "evidence": "Installed = 1 and Version 14.x; also verify C:\\Windows\\System32\\vcruntime140_1.dll and msvcp140.dll exist.",
+        "fallback": "FileVersion of C:\\Windows\\System32\\vcruntime140_1.dll."
+      },
+      "installation": {
+        "method": "official-redistributable",
+        "offlineFile": "VC_redist.x64.exe",
+        "downloadPage": "https://aka.ms/vs/17/release/vc_redist.x64.exe",
+        "installArguments": "/install /quiet /norestart",
+        "requiresAdmin": true,
+        "reboot": "possible",
+        "automated": true,
+        "notes": "The installer skips the package if a newer 14.x is already registered. Use the architecture matching the target process (x64 for x64 PoCs)."
+      },
+      "prereqCommands": {
+        "check": "Get-ItemProperty -LiteralPath 'HKLM:\\SOFTWARE\\Microsoft\\VisualStudio\\14.0\\VC\\Runtimes\\x64' -Name Version -ErrorAction SilentlyContinue",
+        "install": "VC_redist.x64.exe /install /quiet /norestart   (elevated)",
+        "verify": "Get-ItemProperty -LiteralPath 'HKLM:\\SOFTWARE\\Microsoft\\VisualStudio\\14.0\\VC\\\\Runtimes\\\\x64' -Name Version"
+      },
+      "safety": {
+        "elevated": true,
+        "changesSystem": true,
+        "downloads": "no by default; offline redist or aka.ms only with -AllowDownload",
+        "reboot": "possible",
+        "reversible": "can be uninstalled via Apps & Features, but that may break other apps",
+        "notes": "Do not blind-overinstall; the package handles superseding. x86 is separate."
+      },
+      "documentation": {
+        "path": "docs/OPERATIONS.md",
+        "anchor": "#requirements",
+        "note": "Runtime requirements list; this lab pins net472/.NET Framework 4.7.2."
+      },
+      "notes": "Recommended, not hard-required for the current managed binaries."
+    },
+    {
+      "id": "mingw-w64-runtime",
+      "name": "MinGW-w64 runtime (libgcc_s_seh-1.dll / libstdc++-6.dll)",
+      "category": "native-runtime",
+      "required": false,
+      "recommended": true,
+      "requiredFor": "loading bin/windows-x64/Libraries/PrivEditor.dll",
+      "architectures": [
+        "x64"
+      ],
+      "versions": {
+        "minimum": "MinGW-w64 x86_64 runtime matching the build (GCC 13.x observed in the toolchain)",
+        "recommended": "same toolchain revision used to build PrivEditor.dll",
+        "note": "These DLLs are not present under bin/windows-x64/Libraries in this repository. PrivEditor.dll will fail to load unless the DLLs sit next to it or are on PATH. Rebuild PrivEditor.dll with MSVC/static runtime or ship the matching MinGW runtime."
+      },
+      "detection": {
+        "type": "filesystem",
+        "paths": [
+          "bin/windows-x64/Libraries/libgcc_s_seh-1.dll",
+          "bin/windows-x64/Libraries/libstdc++-6.dll",
+          "<PrivEditor.dll directory>\\libgcc_s_seh-1.dll",
+          "<PrivEditor.dll directory>\\libstdc++-6.dll"
+        ],
+        "evidence": "Both DLLs exist beside PrivEditor.dll or are resolvable from PATH.",
+        "fallback": "objdump -p PrivEditor.dll | grep 'DLL Name' shows the import."
+      },
+      "installation": {
+        "method": "toolchain-or-rebuild",
+        "offlineFile": "",
+        "downloadPage": "https://www.mingw-w64.org/",
+        "installArguments": "",
+        "requiresAdmin": false,
+        "reboot": "no",
+        "automated": false,
+        "notes": "There is no Microsoft installer for this runtime. Either copy the matching MinGW-w64 x86_64 DLLs next to PrivEditor.dll or rebuild PrivEditor.dll with a static/MSVC runtime. Do not copy random DLLs from another host."
+      },
+      "prereqCommands": {
+        "check": "Test-Path 'bin/windows-x64/Libraries/libgcc_s_seh-1.dll'; Test-Path 'bin/windows-x64/Libraries/libstdc++-6.dll'",
+        "install": "Rebuild PrivEditor.dll with MSVC/static runtime, or deploy matching MinGW-w64 x86_64 DLLs.",
+        "verify": "objdump -p bin/windows-x64/Libraries/PrivEditor.dll | grep 'DLL Name'"
+      },
+      "safety": {
+        "elevated": false,
+        "changesSystem": false,
+        "downloads": "no by default",
+        "reboot": "no",
+        "reversible": "file deployment only",
+        "notes": "Dependency provenance matters: use the runtime matching the MinGW toolchain that produced PrivEditor.dll."
+      },
+      "documentation": {
+        "path": "docs/OPERATIONS.md",
+        "anchor": "#troubleshooting",
+        "note": "Missing reference assemblies / PrivEditor load rows."
+      },
+      "notes": "Required only for PrivEditor.dll; reported as a dependency warning, not a build blocker."
+    },
+    {
+      "id": "dotnet-reference-assemblies-non-windows",
+      "name": "Microsoft.NETFramework.ReferenceAssemblies package (non-Windows net472 builds)",
+      "category": "build",
+      "required": false,
+      "recommended": true,
+      "requiredFor": "building net472 on Linux/macOS CI when the OS targeting pack is unavailable",
+      "architectures": [
+        "any"
+      ],
+      "versions": {
+        "minimum": "1.0.3",
+        "recommended": "1.0.3",
+        "note": "SDK-style projects get this automatically via the SDK on non-Windows; an explicit PackageReference is the fallback."
+      },
+      "detection": {
+        "type": "nuget-cache",
+        "paths": [
+          "%USERPROFILE%\\.nuget\\packages\\microsoft.netframework.referenceassemblies.net472\\1.0.3\\build\\.NETFramework\\v4.7.2",
+          "$env:NUGET_PACKAGES/microsoft.netframework.referenceassemblies.net472/1.0.3/build/.NETFramework/v4.7.2"
+        ],
+        "evidence": "Package folder or a successful net472 build probe.",
+        "fallback": "Restore from nuget.org (requires network)."
+      },
+      "installation": {
+        "method": "nuget-restore",
+        "offlineFile": "",
+        "downloadPage": "https://www.nuget.org/packages/Microsoft.NETFramework.ReferenceAssemblies",
+        "installArguments": "",
+        "requiresAdmin": false,
+        "reboot": "no",
+        "automated": true,
+        "notes": "The .NET SDK adds this package for net472 on non-Windows. No manual action is needed when restore succeeds; -RequireOsTargetingPack disables this fallback to test the OS-only path."
+      },
+      "prereqCommands": {
+        "check": "Test-Path \\\"$env:NUGET_PACKAGES/microsoft.netframework.referenceassemblies.net472/1.0.3\\\"",
+        "install": "dotnet restore <project>   (downloads the package on non-Windows)",
+        "verify": "dotnet build <net472-project> -c Release"
+      },
+      "safety": {
+        "elevated": false,
+        "changesSystem": false,
+        "downloads": "yes during restore when the package is not cached",
+        "reboot": "no",
+        "reversible": "package cache only",
+        "notes": "Build-time dependency, not a runtime component."
+      },
+      "documentation": {
+        "path": "docs/OPERATIONS.md",
+        "anchor": "#troubleshooting",
+        "note": "Missing reference assemblies / PrivEditor load rows."
+      },
+      "notes": "Build-only dependency for non-Windows CI."
+    },
+    {
+      "id": "windows-sdk-10",
+      "name": "Windows SDK 10 (optional build/signing tools)",
+      "category": "optional-tool",
+      "required": false,
+      "recommended": false,
+      "requiredFor": "advanced builds, signing, or API contracts not covered by the .NET SDK",
+      "architectures": [
+        "x64",
+        "arm64"
+      ],
+      "versions": {
+        "minimum": "10.0.19041",
+        "recommended": "matching the Visual Studio/OS toolset",
+        "note": "Not required to build the cookbook net472 projects with the .NET SDK."
+      },
+      "detection": {
+        "type": "registry",
+        "key": "HKLM\\SOFTWARE\\Microsoft\\Windows Kits\\Installed Roots",
+        "value": "KitsRoot10",
+        "evidence": "KitsRoot10 exists."
+      },
+      "installation": {
+        "method": "vs-installer-workload",
+        "offlineFile": "",
+        "downloadPage": "https://visualstudio.microsoft.com/downloads/",
+        "installArguments": "",
+        "requiresAdmin": true,
+        "reboot": "possible",
+        "automated": false,
+        "notes": "Install via Visual Studio Installer ('Windows SDK' component) or the official standalone installer. This tool does not download or launch large SDK installers."
+      },
+      "prereqCommands": {
+        "check": "Get-ItemProperty -LiteralPath 'HKLM:\\SOFTWARE\\Microsoft\\Windows Kits\\Installed Roots' -Name KitsRoot10 -ErrorAction SilentlyContinue",
+        "install": "Visual Studio Installer > Individual components > Windows SDK",
+        "verify": "echo %WindowsSdkDir%"
+      },
+      "safety": {
+        "elevated": true,
+        "changesSystem": true,
+        "downloads": "manual",
+        "reboot": "possible",
+        "reversible": "can be removed from the VS Installer",
+        "notes": "Optional; manual only."
+      },
+      "documentation": {
+        "path": "docs/OPERATIONS.md",
+        "anchor": "#troubleshooting",
+        "note": "Missing reference assemblies / PrivEditor load rows."
+      },
+      "notes": "Optional; manual only."
+    },
+    {
+      "id": "windows-driver-kit",
+      "name": "Windows Driver Kit (optional driver work)",
+      "category": "optional-tool",
+      "required": false,
+      "recommended": false,
+      "requiredFor": "building/signable kernel drivers (PrivManDrv is not built in this repository)",
+      "architectures": [
+        "x64"
+      ],
+      "versions": {
+        "minimum": "WDK matching the Windows target",
+        "recommended": "latest WDK for the target OS",
+        "note": "PrivManDrv.sys is explicitly not built; it requires MSVC/WDK and Windows."
+      },
+      "detection": {
+        "type": "registry",
+        "key": "HKLM\\SOFTWARE\\Microsoft\\Windows Kits\\Include",
+        "evidence": "WDK include trees exist.",
+        "fallback": "Get-Command signtool / Build drivers path."
+      },
+      "installation": {
+        "method": "vs-installer-workload",
+        "offlineFile": "",
+        "downloadPage": "https://visualstudio.microsoft.com/downloads/",
+        "installArguments": "",
+        "requiresAdmin": true,
+        "reboot": "possible",
+        "automated": false,
+        "notes": "Manual via Visual Studio Installer or the WDK download. Driver signing/loading is out of scope for this prerequisite tool."
+      },
+      "prereqCommands": {
+        "check": "Get-ChildItem 'C:\\Program Files (x86)\\Windows Kits\\10\\Include' -ErrorAction SilentlyContinue",
+        "install": "Visual Studio Installer > Individual components > Windows Driver Kit",
+        "verify": "signtool /?"
+      },
+      "safety": {
+        "elevated": true,
+        "changesSystem": true,
+        "downloads": "manual",
+        "reboot": "possible",
+        "reversible": "remove from VS Installer",
+        "notes": "Optional; manual only. Driver loading requires test-signing/secure-boot caveats and is not performed here."
+      },
+      "documentation": {
+        "path": "docs/ARCHITECTURE.md",
+        "anchor": "#layers",
+        "note": "Build/runtime layout."
+      },
+      "notes": "Optional; manual only. PrivManDrv is not built."
+    },
+    {
+      "id": "windbg-dbgeng",
+      "name": "WinDbg / DbgEng (optional PrivEditor testing)",
+      "category": "optional-tool",
+      "required": false,
+      "recommended": false,
+      "requiredFor": "loading bin/windows-x64/Libraries/PrivEditor.dll under WinDbg",
+      "architectures": [
+        "x64"
+      ],
+      "versions": {
+        "minimum": "WinDbg with DbgEng matching the extension",
+        "recommended": "WinDbg from the Store or Windows SDK debugging tools",
+        "note": "PrivEditor.dll is a dbgeng extension; it is not a console executable."
+      },
+      "detection": {
+        "type": "command",
+        "command": "Get-Command windbgx -ErrorAction SilentlyContinue",
+        "evidence": "WinDbg/DbgEng is installed.",
+        "fallback": "Check C:\\Program Files (x86)\\Windows Kits\\10\\Debuggers\\x64\\dbgeng.dll."
+      },
+      "installation": {
+        "method": "store-or-vs-installer",
+        "offlineFile": "",
+        "downloadPage": "https://learn.microsoft.com/windows/win32/debugguide/windbg",
+        "installArguments": "",
+        "requiresAdmin": false,
+        "reboot": "no",
+        "automated": false,
+        "notes": "Manual installation (Store or Windows SDK debugging tools). Do not load a dbgeng extension from a prerequisite script."
+      },
+      "prereqCommands": {
+        "check": "Get-Command windbgx -ErrorAction SilentlyContinue",
+        "install": "Install WinDbg (Store) or Windows SDK debugging tools",
+        "verify": "windbgx -?"
+      },
+      "safety": {
+        "elevated": false,
+        "changesSystem": false,
+        "downloads": "manual",
+        "reboot": "no",
+        "reversible": "app uninstall",
+        "notes": "Optional; manual only."
+      },
+      "documentation": {
+        "path": "docs/OPERATIONS.md",
+        "anchor": "#troubleshooting",
+        "note": "Missing reference assemblies / PrivEditor load rows."
+      },
+      "notes": "Optional; manual only."
+    },
+    {
+      "id": "powershell-7",
+      "name": "PowerShell 7 (pwsh, optional cross-platform)",
+      "category": "optional-tool",
+      "required": false,
+      "recommended": false,
+      "requiredFor": "optional cross-platform checks and Linux CI",
+      "architectures": [
+        "x64",
+        "arm64"
+      ],
+      "versions": {
+        "minimum": "7.4",
+        "recommended": "7.4.x LTS or newer 7.x",
+        "note": "Windows PowerShell 5.1 is required; PowerShell 7 is optional and side-by-side."
+      },
+      "detection": {
+        "type": "command",
+        "command": "Get-Command pwsh",
+        "evidence": "pwsh is available."
+      },
+      "installation": {
+        "method": "winget-or-msi",
+        "offlineFile": "Microsoft.PowerShell_7.x.x-win-x64.msi",
+        "downloadPage": "https://aka.ms/powershell/release",
+        "installArguments": "/quiet /norestart",
+        "requiresAdmin": false,
+        "reboot": "no",
+        "automated": true,
+        "notes": "winget install --id Microsoft.PowerShell --source winget, or the official MSI. Side-by-side with 5.1."
+      },
+      "prereqCommands": {
+        "check": "Get-Command pwsh -ErrorAction SilentlyContinue",
+        "install": "winget install --id Microsoft.PowerShell --source winget",
+        "verify": "pwsh -NoProfile -Command '$PSVersionTable.PSVersion'"
+      },
+      "safety": {
+        "elevated": false,
+        "changesSystem": true,
+        "downloads": "no by default",
+        "reboot": "no",
+        "reversible": "uninstall PowerShell 7; 5.1 remains",
+        "notes": "Optional; not required for Windows lab execution."
+      },
+      "documentation": {
+        "path": "docs/OPERATIONS.md",
+        "anchor": "#requirements",
+        "note": "Runtime requirements list; this lab pins net472/.NET Framework 4.7.2."
+      },
+      "notes": "Optional; Windows PowerShell 5.1 remains the baseline."
+    },
+    {
+      "id": "git",
+      "name": "Git (optional source updates)",
+      "category": "optional-tool",
+      "required": false,
+      "recommended": false,
+      "requiredFor": "updating source or cloning repositories in a lab",
+      "architectures": [
+        "x64",
+        "x86",
+        "arm64"
+      ],
+      "versions": {
+        "minimum": "2.30",
+        "recommended": "latest stable",
+        "note": "Not required to run bundled PoCs."
+      },
+      "detection": {
+        "type": "command",
+        "command": "git --version",
+        "evidence": "git is on PATH."
+      },
+      "installation": {
+        "method": "winget-or-installer",
+        "offlineFile": "Git-2.x.x-64-bit.exe",
+        "downloadPage": "https://git-scm.com/download/win",
+        "installArguments": "/VERYSILENT /NORESTART",
+        "requiresAdmin": false,
+        "reboot": "no",
+        "automated": true,
+        "notes": "winget install --id Git.Git --source winget, or the official Git for Windows installer."
+      },
+      "prereqCommands": {
+        "check": "git --version",
+        "install": "winget install --id Git.Git --source winget",
+        "verify": "git --version"
+      },
+      "safety": {
+        "elevated": false,
+        "changesSystem": true,
+        "downloads": "no by default",
+        "reboot": "no",
+        "reversible": "uninstall Git",
+        "notes": "Optional; not required for bundled artifacts."
+      },
+      "documentation": {
+        "path": "docs/OPERATIONS.md",
+        "anchor": "#requirements",
+        "note": "Runtime requirements list; this lab pins net472/.NET Framework 4.7.2."
+      },
+      "notes": "Optional; not required for bundled artifacts."
+    },
+    {
+      "id": "visual-cpp-2015-2022-runtime-x86",
+      "name": "Visual C++ 2015-2022 Redistributable (x86)",
+      "category": "native-runtime",
+      "required": false,
+      "recommended": false,
+      "requiredFor": "native x86 MSVC components/rebuilds; current x86 PoCs are managed",
+      "architectures": [
+        "x86"
+      ],
+      "versions": {
+        "minimum": "14.0",
+        "recommended": "latest 14.x",
+        "note": "x86 and x64 are separate installs. The current CompileOnly stubs are managed (mscoree.dll), so this is not required for them."
+      },
+      "detection": {
+        "type": "registry",
+        "key": "HKLM\\SOFTWARE\\Wow6432Node\\Microsoft\\VisualStudio\\14.0\\VC\\Runtimes\\x86",
+        "values": [
+          "Installed",
+          "Version"
+        ],
+        "evidence": "Installed = 1 and Version 14.x; also C:\\Windows\\SysWOW64\\vcruntime140_1.dll."
+      },
+      "installation": {
+        "method": "official-redistributable",
+        "offlineFile": "VC_redist.x86.exe",
+        "downloadPage": "https://aka.ms/vs/17/release/vc_redist.x86.exe",
+        "installArguments": "/install /quiet /norestart",
+        "requiresAdmin": true,
+        "reboot": "possible",
+        "automated": true,
+        "notes": "Install only when building/running native x86 components."
+      },
+      "prereqCommands": {
+        "check": "Get-ItemProperty -LiteralPath 'HKLM:\\SOFTWARE\\Wow6432Node\\Microsoft\\VisualStudio\\14.0\\VC\\Runtimes\\x86' -Name Version -ErrorAction SilentlyContinue",
+        "install": "VC_redist.x86.exe /install /quiet /norestart   (elevated)",
+        "verify": "Get-ItemProperty -LiteralPath 'HKLM:\\SOFTWARE\\Microsoft\\VisualStudio\\14.0\\VC\\\\Runtimes\\\\x86' -Name Version"
+      },
+      "safety": {
+        "elevated": true,
+        "changesSystem": true,
+        "downloads": "no by default",
+        "reboot": "possible",
+        "reversible": "Apps & Features removal",
+        "notes": "Optional for current managed artifacts."
+      },
+      "documentation": {
+        "path": "docs/OPERATIONS.md",
+        "anchor": "#requirements",
+        "note": "Runtime requirements list; this lab pins net472/.NET Framework 4.7.2."
+      },
+      "notes": "Optional for current managed artifacts."
+    }
+  ],
+  "runtimeCapacities": {
+    "description": "Token privileges and services these PoCs rely on. They are Windows security capabilities, not installed components; the checker reports them without enabling or changing them.",
+    "tokenPrivileges": [
+      "SeImpersonatePrivilege",
+      "SeDebugPrivilege",
+      "SeTcbPrivilege",
+      "SeAssignPrimaryTokenPrivilege",
+      "SeRestorePrivilege",
+      "SeTakeOwnershipPrivilege",
+      "SeCreateTokenPrivilege",
+      "SeSecurityPrivilege",
+      "SeShutdownPrivilege",
+      "SeSystemEnvironmentPrivilege",
+      "SeCreatePagefilePrivilege",
+      "SeLockMemoryPrivilege",
+      "SeAuditPrivilege",
+      "SeTrustedCredManAccessPrivilege"
+    ],
+    "privilegeNotes": "Administrators/SYSTEM typically hold these in the token but disabled; PoCs enable them at runtime. A disabled privilege is not a missing prerequisite.",
+    "services": [
+      {
+        "name": "Print Spooler",
+        "usedBy": "PrintSpoofer (spooler impersonation)",
+        "expected": "present; startable/stopped per lab design \u2014 the checker does not start it"
+      },
+      {
+        "name": "Secondary Logon",
+        "usedBy": "SecondaryLogonVariant (Secondary Logon service)",
+        "expected": "present; may be disabled by policy \u2014 report, do not change"
+      }
+    ],
+    "capabilityNotes": "Scheduled-task and service creation require administrator rights and a working SCM. Some techniques also require the target service to be present or the relevant privilege to be assignable."
+  },
+  "serviceRequirements": {
+    "administrator": true,
+    "serviceControlManager": "must be running/reachable",
+    "readOnlyChecksWorkUnelevated": true,
+    "mutationsRequireElevation": true,
+    "servicesReportedNotChanged": [
+      "Print Spooler",
+      "Secondary Logon"
+    ],
+    "notes": "The prerequisite tool does not start, stop, or reconfigure services. It reports state so the lab operator can decide."
+  },
+  "security": {
+    "downloadsRequireOptIn": true,
+    "defaultMode": "report-only/dry-run; no downloads, no system changes",
+    "installRequiresExplicitSwitch": "-Install",
+    "elevationRequiredForInstall": true,
+    "neverRuns": [
+      "Uninstall operations",
+      "Service start/stop/configure",
+      "Registry or ACL modifications",
+      "Firewall/AV policy changes",
+      "Silent driver installation or loading"
+    ],
+    "trustedSources": "Official Microsoft installers only; -OfflinePath is preferred for air-gapped labs.",
+    "logging": "Plans, actions, verification results, and exit codes are logged; no credentials or environment dumps are written."
+  },
+  "verification": {
+    "binaryInventory": "automation/prereqs/bin-inventory.json",
+    "binaryVerifier": "bin/tools/build/Test-LabBinaries.ps1",
+    "checker": "bin/tools/build/Test-LabPrerequisites.ps1",
+    "installer": "bin/tools/build/Install-LabPrerequisites.ps1",
+    "buildScript": "bin/tools/build/Build-Cookbook.ps1",
+    "notes": "The inventory records size, PE machine/arch, subsystem, managed/native, timestamp, SHA256, and import dependencies for every .exe/.dll under bin/. Zero-length or invalid PE files fail the verifier."
+  },
+  "scripts": {
+    "installer": "bin/tools/build/Install-LabPrerequisites.ps1",
+    "checker": "bin/tools/build/Test-LabPrerequisites.ps1",
+    "helperLibrary": "bin/tools/prereqs/LabPrerequisite.ps1",
+    "build": "bin/tools/build/Build-Cookbook.ps1"
+  }
+}

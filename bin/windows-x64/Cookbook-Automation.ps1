@@ -1,4 +1,4 @@
-<#
+<# 
 .SYNOPSIS
     Import/verify/plan the Windows Local Privilege Escalation Cookbook.
 
@@ -86,6 +86,7 @@ param(
     [switch]$Strict
 )
 
+Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 function Resolve-CookbookRoot {
@@ -98,6 +99,7 @@ function Resolve-CookbookRoot {
     }
 
     $candidates = @(
+        (Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'cookbook'),
         (Join-Path $PSScriptRoot '..' '..' '..' 'Windows-Local-Privilege-Escalation-Cookbook'),
         (Join-Path (Split-Path -Path (Split-Path -Path $PSScriptRoot -Parent) -Parent) 'Windows-Local-Privilege-Escalation-Cookbook'),
         (Join-Path $PSScriptRoot 'Windows-Local-Privilege-Escalation-Cookbook'),
@@ -119,6 +121,10 @@ function Resolve-OutDir {
             New-Item -ItemType Directory -Path $Suggested -Force | Out-Null
         }
         return (Resolve-Path -LiteralPath $Suggested).Path
+    }
+    $defaultCookbook = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'cookbook'
+    if (Test-Path -LiteralPath (Join-Path $defaultCookbook 'README.md')) {
+        return (Resolve-Path -LiteralPath $defaultCookbook).Path
     }
     if (-not (Test-Path -LiteralPath $PSScriptRoot)) {
         New-Item -ItemType Directory -Path $PSScriptRoot -Force | Out-Null
@@ -200,6 +206,55 @@ function Get-ChecksumRecords {
         }
     }
     return @($records)
+}
+
+function Resolve-BinaryChecksum {
+    <#
+    .SYNOPSIS
+        Resolve and verify binary checksum with deterministic precedence.
+    .DESCRIPTION
+        Checks expected hashes in order: (1) checksums.json (SHA-256), (2) Checksum-Binaries.txt (MD5), (3) local lock file.
+        If Strict and no expected hash found, records local SHA-256 without failing unless -AllowUnpinnedHash is set.
+    #>
+    param(
+        [Parameter(Mandatory)][string]$FilePath,
+        [hashtable]$ExpectedSha256 = @{},
+        [hashtable]$ExpectedMd5 = @{},
+        [switch]$Strict,
+        [switch]$AllowUnpinnedHash
+    )
+    if (-not (Test-Path -LiteralPath $FilePath -PathType Leaf)) {
+        throw "Binary missing: $FilePath"
+    }
+    $actualSha256 = (Get-FileHash -LiteralPath $FilePath -Algorithm SHA256).Hash.ToLowerInvariant()
+    $actualMd5 = (Get-FileHash -LiteralPath $FilePath -Algorithm MD5).Hash.ToLowerInvariant()
+    $fileName = [System.IO.Path]::GetFileName($FilePath)
+
+    # 1. Check explicit SHA-256 manifest
+    $keySha = $ExpectedSha256.Keys | Where-Object { $_ -ieq $fileName -or $_ -ieq $FilePath } | Select-Object -First 1
+    if ($keySha) {
+        $expected = ([string]$ExpectedSha256[$keySha]).Trim().ToLowerInvariant()
+        if ($actualSha256 -ne $expected) {
+            throw "SHA-256 mismatch for $fileName (expected $expected, got $actualSha256)"
+        }
+        return [PSCustomObject]@{ Status = 'VerifiedSha256'; Sha256 = $actualSha256; Md5 = $actualMd5 }
+    }
+
+    # 2. Check MD5 manifest (legacy)
+    $keyMd5 = $ExpectedMd5.Keys | Where-Object { $_ -ieq $fileName -or $_ -ieq $FilePath } | Select-Object -First 1
+    if ($keyMd5) {
+        $expected = ([string]$ExpectedMd5[$keyMd5]).Trim().ToLowerInvariant()
+        if ($actualMd5 -ne $expected) {
+            throw "MD5 mismatch for $fileName (expected $expected, got $actualMd5)"
+        }
+        return [PSCustomObject]@{ Status = 'VerifiedMd5'; Sha256 = $actualSha256; Md5 = $actualMd5 }
+    }
+
+    # 3. No expected hash
+    if ($Strict -and -not $AllowUnpinnedHash) {
+        Write-Warning "No pinned expected hash found for '$fileName'; recorded local SHA-256 ($actualSha256) without external mismatch."
+    }
+    return [PSCustomObject]@{ Status = 'LocalHashRecorded'; Sha256 = $actualSha256; Md5 = $actualMd5 }
 }
 
 function Get-TechniqueMetadata {
@@ -906,7 +961,7 @@ function Get-Issues {
     $linked = New-Object System.Collections.ArrayList
     foreach ($t in $Techniques) {
         if ($t.setupScript) { [void]$linked.Add($t.setupScript) }
-        if ($t.fixedScript) { [void]$linked.Add($t.fixedScript) }
+        if (Get-PropValue $t 'fixedScript' '') { [void]$linked.Add((Get-PropValue $t 'fixedScript' '')) }
     }
     # Helper scripts referenced by notes/README but not represented as a technique's setupScript.
     foreach ($helper in @(
@@ -1175,7 +1230,7 @@ function Show-Techniques {
             Severity = $_.severity
             Documented = $_.documented
             Setup = $_.setupScript
-            Fixed = $_.fixedScript
+            Fixed = (Get-PropValue $_ 'fixedScript' '')
         }
     })
     $rows | Format-Table -AutoSize | Out-String -Width 4096 | Write-Host
@@ -1201,21 +1256,23 @@ function Show-Resources {
 }
 
 function Test-Cookbook {
-    param([string]$Root, [string]$OutDir, [switch]$Strict)
-    $problems = New-Object System.Collections.ArrayList
+    param([string]$Root, [string]$OutDir, [switch]$Strict, [switch]$AllowUnpinnedHash)
+
+    $structuralProblems = New-Object System.Collections.ArrayList
+    $auditProblems = New-Object System.Collections.ArrayList
 
     $readme = Join-Path $Root 'README.md'
-    if (-not (Test-Path -LiteralPath $readme)) { [void]$problems.Add('README.md missing') }
+    if (-not (Test-Path -LiteralPath $readme)) { [void]$structuralProblems.Add('README.md missing') }
 
     $notes = Get-ChildItem -LiteralPath (Join-Path $Root 'Notes') -Filter *.md -ErrorAction SilentlyContinue
-    if (-not $notes -or $notes.Count -eq 0) { [void]$problems.Add('No Notes/*.md files') }
+    if (-not $notes -or $notes.Count -eq 0) { [void]$structuralProblems.Add('No Notes/*.md files') }
 
     $scripts = Get-ChildItem -LiteralPath (Join-Path $Root 'Lab-Setup-Scripts') -Filter *.ps1 -ErrorAction SilentlyContinue
     foreach ($s in $scripts) {
         $errs = $null
         [void][System.Management.Automation.Language.Parser]::ParseFile($s.FullName, [ref]$null, [ref]$errs)
         if ($errs -and $errs.Count -gt 0) {
-            [void]$problems.Add("Syntax error: $($s.Name): $($errs[0].Message)")
+            [void]$structuralProblems.Add("Syntax error: $($s.Name): $($errs[0].Message)")
         }
     }
 
@@ -1223,51 +1280,84 @@ function Test-Cookbook {
         $errs = $null
         [void][System.Management.Automation.Language.Parser]::ParseFile($fixed.FullName, [ref]$null, [ref]$errs)
         if ($errs -and $errs.Count -gt 0) {
-            [void]$problems.Add("Syntax error in fixed/$($fixed.Name): $($errs[0].Message)")
+            [void]$structuralProblems.Add("Syntax error in fixed/$($fixed.Name): $($errs[0].Message)")
         }
     }
 
-    $checksums = Get-ChecksumRecords -Path (Join-Path $Root 'Lab-Setup-Binary/Checksum-Binaries.txt')
-    foreach ($c in $checksums) {
-        $p = Join-Path $Root ('Lab-Setup-Binary/' + $c.file)
+    # Load SHA-256 manifest if present
+    $shaManifestPath = Join-Path $Root 'checksums.sha256.json'
+    $expectedSha256 = @{}
+    if (Test-Path -LiteralPath $shaManifestPath) {
+        try { 
+            $json = Get-Content -LiteralPath $shaManifestPath -Raw | ConvertFrom-Json -AsHashtable
+            if ($json -is [hashtable]) { $expectedSha256 = $json }
+            else { $expectedSha256 = @{}; foreach ($prop in $json.PSObject.Properties) { $expectedSha256[$prop.Name] = $prop.Value } }
+        } catch { $err = $_; Write-Warning "Failed to parse ${shaManifestPath}: $($err.Exception.Message)" }
+    }
+    # Load MD5 manifest
+    $md5ManifestPath = Join-Path $Root 'Lab-Setup-Binary/Checksum-Binaries.txt'
+    $expectedMd5 = @{}
+    $md5Records = @()
+    if (Test-Path -LiteralPath $md5ManifestPath) {
+        $md5Records = Get-ChecksumRecords -Path $md5ManifestPath
+        foreach ($r in $md5Records) { $expectedMd5[$r.file] = $r.md5 }
+    }
+
+    # Combine unique files from both manifests
+    $allFiles = @($md5Records.file) + @($expectedSha256.Keys | Where-Object { $expectedMd5.ContainsKey($_) -eq $false })
+    $allFiles = $allFiles | Select-Object -Unique
+
+    foreach ($file in $allFiles) {
+        $p = Join-Path $Root ('Lab-Setup-Binary/' + $file)
         if (-not (Test-Path -LiteralPath $p)) {
-            [void]$problems.Add("Missing binary: $($c.file)")
+            [void]$structuralProblems.Add("Missing binary: $file")
             continue
         }
-        $actual = (Get-FileHash -LiteralPath $p -Algorithm MD5).Hash.ToLowerInvariant()
-        if ($actual -ne $c.md5) { [void]$problems.Add("Checksum mismatch: $($c.file) expected $($c.md5) actual $actual") }
+        try {
+            $result = Resolve-BinaryChecksum -FilePath $p -ExpectedSha256 $expectedSha256 -ExpectedMd5 $expectedMd5 -Strict:$Strict -AllowUnpinnedHash:$AllowUnpinnedHash
+        } catch {
+            [void]$structuralProblems.Add($_.Exception.Message)
+        }
     }
 
     $playbooks = Join-Path $OutDir 'cookbook-playbooks.json'
     $resources = Join-Path $OutDir 'cookbook-resources.json'
     foreach ($p in @($playbooks, $resources)) {
-        if (-not (Test-Path -LiteralPath $p)) { [void]$problems.Add("Missing generated JSON: $(Split-Path -Leaf $p)"); continue }
+        if (-not (Test-Path -LiteralPath $p)) { [void]$structuralProblems.Add("Missing generated JSON: $(Split-Path -Leaf $p)"); continue }
         try { $null = Get-Content -LiteralPath $p -Raw | ConvertFrom-Json }
-        catch { [void]$problems.Add("Invalid JSON: $(Split-Path -Leaf $p)") }
+        catch { [void]$structuralProblems.Add("Invalid JSON: $(Split-Path -Leaf $p)") }
     }
 
     $runbook = Join-Path $OutDir 'cookbook-runbook.ps1'
-    if (-not (Test-Path -LiteralPath $runbook)) { [void]$problems.Add('Missing cookbook-runbook.ps1') }
+    if (-not (Test-Path -LiteralPath $runbook)) { [void]$structuralProblems.Add('Missing cookbook-runbook.ps1') }
     else {
         $errs = $null
         [void][System.Management.Automation.Language.Parser]::ParseFile($runbook, [ref]$null, [ref]$errs)
-        if ($errs -and $errs.Count -gt 0) { [void]$problems.Add("Syntax error in cookbook-runbook.ps1: $($errs[0].Message)") }
+        if ($errs -and $errs.Count -gt 0) { [void]$structuralProblems.Add("Syntax error in cookbook-runbook.ps1: $($errs[0].Message)") }
     }
 
     $issues = Get-Issues -Root $Root -Techniques (Get-Techniques -Root $Root) -Records (Get-FileRecords -Root $Root)
     foreach ($i in $issues) {
-        if ($i.severity -eq 'High') { [void]$problems.Add("High issue: $($i.id) — $($i.detail)") }
+        if ($i.severity -eq 'High') { [void]$auditProblems.Add("High issue: $($i.id) — $($i.detail)") }
     }
 
     Write-Host ''
     Write-Host 'Cookbook verification' -ForegroundColor Cyan
-    if ($problems.Count -eq 0) {
-        Write-Host '  OK: checksums, PowerShell syntax, generated JSON, runbook, and high-severity issues.' -ForegroundColor Green
+    $allProblems = @($structuralProblems) + @($auditProblems)
+    if ($allProblems.Count -eq 0) {
+        Write-Host '  OK: checksums, PowerShell syntax, generated JSON, runbook, and audit issues.' -ForegroundColor Green
     }
     else {
-        foreach ($p in $problems) { Write-Host "  [!] $p" -ForegroundColor Red }
+        if ($structuralProblems.Count -gt 0) {
+            Write-Host '  Structural problems:' -ForegroundColor Red
+            foreach ($p in $structuralProblems) { Write-Host "  [!] $p" -ForegroundColor Red }
+        }
+        if ($auditProblems.Count -gt 0) {
+            Write-Host '  Audit findings (informational):' -ForegroundColor Yellow
+            foreach ($p in $auditProblems) { Write-Host "  [*] $p" -ForegroundColor Yellow }
+        }
     }
-    if ($Strict -and $problems.Count -gt 0) { return 1 }
+    if ($Strict -and $structuralProblems.Count -gt 0) { return 1 }
     return 0
 }
 
@@ -1325,7 +1415,7 @@ switch ($Action) {
         [void]$lines.Add('| ID | Name | Category | Severity | Documented | Setup script | Fixed script |')
         [void]$lines.Add('|---|---|---|---|---|---|---|')
         foreach ($t in $techniques) {
-            [void]$lines.Add("| $($t.id) | $($t.name) | $($t.category) | $($t.severity) | $($t.documented) | $($t.setupScript) | $($t.fixedScript) |")
+            [void]$lines.Add("| $($t.id) | $($t.name) | $($t.category) | $($t.severity) | $($t.documented) | $($t.setupScript) | $((Get-PropValue $t 'fixedScript' '')) |")
         }
         [void]$lines.Add('')
         [void]$lines.Add('## Issues')

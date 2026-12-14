@@ -35,9 +35,16 @@ param(
     [switch]$NoTools
 )
 
-$ErrorActionPreference = 'SilentlyContinue'
-$script:Findings = New-Object System.Collections.ArrayList
-$script:Tools = New-Object System.Collections.ArrayList
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+if (-not $IsWindows) {
+    Write-Host "LabKit-Scan: non-Windows host detected; Windows-specific checks skipped." -ForegroundColor Yellow
+    # Still produce a minimal report
+    $script:Findings = New-Object System.Collections.ArrayList
+    $script:Tools = New-Object System.Collections.ArrayList
+    # ... fall through to report generation
+}
 
 function Add-Finding {
     param([string]$Vector, [string]$Detail, [string]$Severity = 'High', [string]$Technique = '')
@@ -235,17 +242,46 @@ $OutDir = (Resolve-Path -LiteralPath $OutDir).Path
 
 $hostInfo = [pscustomobject]@{
     Timestamp = (Get-Date).ToString('o')
-    ComputerName = $env:COMPUTERNAME
-    User = "$env:USERDOMAIN\$env:USERNAME"
-    IsAdmin = (New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+    ComputerName = if ($env:COMPUTERNAME) { $env:COMPUTERNAME } else { (hostname) }
+    User = if ($env:USERDOMAIN -and $env:USERNAME) { "$env:USERDOMAIN\$env:USERNAME" } elseif ($env:USER) { $env:USER } else { (whoami) }
+    IsAdmin = if ($IsWindows) { (New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) } else { $false }
     PSVersion = $PSVersionTable.PSVersion.ToString()
-    OS = (Get-CimInstance Win32_OperatingSystem -ErrorAction SilentlyContinue).Caption
-    Build = (Get-CimInstance Win32_OperatingSystem -ErrorAction SilentlyContinue).BuildNumber
-    Architecture = (Get-CimInstance Win32_OperatingSystem -ErrorAction SilentlyContinue).OSArchitecture
+}
+
+if ($IsWindows) {
+    try {
+        $os = Get-CimInstance Win32_OperatingSystem -ErrorAction Stop
+        $hostInfo | Add-Member -NotePropertyName OS -NotePropertyValue $os.Caption -Force
+        $hostInfo | Add-Member -NotePropertyName Build -NotePropertyValue $os.BuildNumber -Force
+        $hostInfo | Add-Member -NotePropertyName Architecture -NotePropertyValue $os.OSArchitecture -Force
+    }
+    catch {
+        $hostInfo | Add-Member -NotePropertyName OS -NotePropertyValue "Windows (WMI failed)" -Force
+        $hostInfo | Add-Member -NotePropertyName Build -NotePropertyValue 0 -Force
+        $hostInfo | Add-Member -NotePropertyName Architecture -NotePropertyValue "unknown" -Force
+    }
+}
+else {
+    $osCaption = "Linux/Unix"
+    $arch = "unknown"
+    try {
+        $cim = Get-CimInstance CIM_OperatingSystem -ErrorAction SilentlyContinue
+        if ($cim) { $osCaption = $cim.Caption; $arch = $cim.OSArchitecture }
+    }
+    catch { }
+    if ($osCaption -eq "Linux/Unix" -and (Test-Path /etc/os-release)) {
+        $osCaption = (Get-Content /etc/os-release | Where-Object { $_ -match '^PRETTY_NAME=' } | ForEach-Object { $_ -replace '^PRETTY_NAME="?', '' -replace '"?$', '' }) | Select-Object -First 1
+    }
+    $hostInfo | Add-Member -NotePropertyName OS -NotePropertyValue $osCaption -Force
+    $hostInfo | Add-Member -NotePropertyName Build -NotePropertyValue 0 -Force
+    $hostInfo | Add-Member -NotePropertyName Architecture -NotePropertyValue $arch -Force
 }
 
 if ($ComputerName) { Get-RemoteFindings -ComputerName $ComputerName }
-else { Get-LocalFindings }
+else {
+    if ($IsWindows) { Get-LocalFindings }
+    else { Write-Host "Local Windows checks skipped on non-Windows host." -ForegroundColor DarkGray }
+}
 
 $report = [pscustomobject]@{
     Host = $hostInfo

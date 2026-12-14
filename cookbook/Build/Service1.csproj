@@ -1,12 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net472</TargetFramework>
+    <WindowsNetFrameworkOnly>true</WindowsNetFrameworkOnly>
     <UseWindowsForms>false</UseWindowsForms>
     <AssemblyName>Service1</AssemblyName>
     <RootNamespace>Service_1</RootNamespace>
     <LangVersion>7.3</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
+  <ItemGroup>
+  </ItemGroup>
   <ItemGroup>
     <Reference Include="System.ServiceProcess" />
     <Reference Include="System.Configuration.Install" />
@@ -15,7 +20,7 @@
     <Compile Include="Service_1.Designer.cs" />
     <Compile Include="Service1.Program.cs" />
     <Compile Include="Service1.ProjectInstaller.cs" />
-    <Compile Include="..\..\..\..\Windows-Local-Privilege-Escalation-Cookbook\Lab-Setup-Source-Code\Service 1.cs" Link="Service 1.cs" />
-    <Compile Include="..\..\..\..\Windows-Local-Privilege-Escalation-Cookbook\Lab-Setup-Source-Code\ProjectInstaller.Service1.Designer.cs" Link="ProjectInstaller.Service1.Designer.cs" />
+    <Compile Include="../Source/Service 1.cs" Link="Service 1.cs" />
+    <Compile Include="../Source/ProjectInstaller.Service1.Designer.cs" Link="ProjectInstaller.Service1.Designer.cs" />
   </ItemGroup>
 </Project>

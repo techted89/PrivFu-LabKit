@@ -1,0 +1,11 @@
+{
+  "Service 1.exe": "6fea1290c5a4afe038c7b2b8e574ea2b38991cff5be48cf6d1c32ef4a9533424",
+  "CustomDotNetApp.exe": "828f3ab539235e5720fbdf728b3ad863093397c113b0abb2a30f0ff63e3cb0c8",
+  "CustomJavaApp.jar": "2f11070bcde44485cadcda47d3ed05f7ae65b95575d35a773cb2b50738cf4f1a",
+  "Service2.exe": "371e8f02da94a9e1322a7790d42183492a9d3b41e1d16e9ed6706d9812f9b5b4",
+  "Service3.exe": "abc5ed1958f584d82f0ea709195a501770cf938de44bd4eb4fb4a47195d1bc18",
+  "NCV_AMD64.exe": "bb7ad1a6551fdddcccc841e525a2d8c004f35bba52961f8fab4dd97673a6256f",
+  "Checksum-Binaries.txt": "0c20158865a02d0193836949b90a9307d20d2fb5c78732cca49c83bca30b12ed",
+  "Service4.exe": "d314c8804360f0cf4d264665cf4729452349ca53aba64f67b7a8a79b7ea254e3",
+  "NCV_ADM64.exe": "bb7ad1a6551fdddcccc841e525a2d8c004f35bba52961f8fab4dd97673a6256f"
+}

@@ -1,12 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net472</TargetFramework>
+    <WindowsNetFrameworkOnly>true</WindowsNetFrameworkOnly>
     <UseWindowsForms>false</UseWindowsForms>
     <AssemblyName>CustomDotNetApp</AssemblyName>
     <RootNamespace>CustomDotNetApp</RootNamespace>
     <LangVersion>7.3</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
+  <ItemGroup>
+  </ItemGroup>
   <ItemGroup>
     <Reference Include="System.ServiceProcess" />
     <Reference Include="System.Configuration.Install" />
@@ -15,7 +20,7 @@
     <Compile Include="CustomDotNetApp.Designer.cs" />
     <Compile Include="CustomDotNetApp.Program.cs" />
     <Compile Include="CustomDotNetApp.ProjectInstaller.cs" />
-    <Compile Include="..\..\..\..\Windows-Local-Privilege-Escalation-Cookbook\Lab-Setup-Source-Code\CustomDotNetApp.cs" Link="CustomDotNetApp.cs" />
-    <Compile Include="..\..\..\..\Windows-Local-Privilege-Escalation-Cookbook\Lab-Setup-Source-Code\ProjectInstaller.CustomDotNetApp.Designer.cs" Link="ProjectInstaller.CustomDotNetApp.Designer.cs" />
+    <Compile Include="../Source/CustomDotNetApp.cs" Link="CustomDotNetApp.cs" />
+    <Compile Include="../Source/ProjectInstaller.CustomDotNetApp.Designer.cs" Link="ProjectInstaller.CustomDotNetApp.Designer.cs" />
   </ItemGroup>
 </Project>

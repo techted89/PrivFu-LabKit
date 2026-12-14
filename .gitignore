@@ -2,6 +2,9 @@
 automation/logs/*
 automation/scans/*
 automation/runbooks/*
+automation/priv2admin-*
+automation/tool-inventory.*
+cookbook/Build/out/
 !automation/logs/.gitkeep
 !automation/scans/.gitkeep
 !automation/runbooks/.gitkeep

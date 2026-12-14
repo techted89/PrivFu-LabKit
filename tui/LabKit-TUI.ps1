@@ -8,19 +8,19 @@
       2) Show latest scan / findings
       3) Select PrivFu components
       4) Select cookbook techniques
-      5) Generate plan/runbook
-      6) Execute runbook (dry-run by default; requires typing EXECUTE)
-      7) Cookbook import/verify
+      5) Generate plan / runbook (dry-run preview)
+      6) Execute runbook (requires EXECUTE; non-safe requires LAB SETUP)
+      7) Cookbook import / verify / build
       8) Build projects
-      9) Tools/extra enumeration
-     10) Show logs/status
+      9) Tools / extra enumeration
+     10) Prerequisites (check / dry-run / install)
+     11) Show logs / status
       0) Exit
 
     Safety:
-      * Scan and plan are read-only / dry-run.
+      * Scan, plan, import, verify, build, and prerequisites check are read-only / dry-run.
       * Execute requires explicit typing of EXECUTE and a confirmation.
-      * Lab setup is intentionally not executed from this menu; use the
-        documented fixed scripts manually or with your own orchestration.
+      * Lab setup / non-safe components additionally require typing LAB SETUP.
       * Windows-specific tools/actions require Windows; Linux can run the
         scanner/planner where PowerShell cmdlets permit.
 
@@ -56,7 +56,9 @@ $CookbookRoot = Join-Path $Root 'cookbook'
 $PrivFuAuto = Join-Path $Root 'bin/windows-x64/PrivFu-Automation.ps1'
 $CookbookAuto = Join-Path $Root 'bin/windows-x64/Cookbook-Automation.ps1'
 $Scanner = Join-Path $Root 'System/LabKit-Scan.ps1'
-
+$TestPrereqs = Join-Path $Root 'bin/tools/build/Test-LabPrerequisites.ps1'
+$InstallPrereqs = Join-Path $Root 'bin/tools/build/Install-LabPrerequisites.ps1'
+$BuildCookbook = Join-Path $Root 'bin/tools/build/Build-Cookbook.ps1'
 
 function Write-Log {
     param([string]$Message)
@@ -64,18 +66,108 @@ function Write-Log {
     Add-Content -LiteralPath $LogFile -Value $line -Encoding UTF8
 }
 
-function Show-Banner {
+function Get-LatestScan {
+    $dir = Join-Path $OutDir 'scans'
+    if (-not (Test-Path -LiteralPath $dir)) { return $null }
+    Get-ChildItem -LiteralPath $dir -Directory -ErrorAction SilentlyContinue |
+        Sort-Object LastWriteTime -Descending | Select-Object -First 1
+}
+
+function Get-LatestSelection {
+    $dir = Join-Path $OutDir 'selections'
+    if (-not (Test-Path -LiteralPath $dir)) { return @() }
+    Get-ChildItem -LiteralPath $dir -Filter '*.json' -ErrorAction SilentlyContinue |
+        Sort-Object LastWriteTime -Descending
+}
+
+function Get-LatestRunbook {
+    $dir = Join-Path $OutDir 'runbooks'
+    if (-not (Test-Path -LiteralPath $dir)) { return @() }
+    Get-ChildItem -LiteralPath $dir -Filter '*.ps1' -ErrorAction SilentlyContinue |
+        Sort-Object LastWriteTime -Descending | Select-Object -First 3
+}
+
+function Test-Admin {
+    if ($PSVersionTable.PSEdition -eq 'Desktop') {
+        $id = [Security.Principal.WindowsIdentity]::GetCurrent()
+        $principal = New-Object Security.Principal.WindowsPrincipal($id)
+        return $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+    }
+    # Non-Windows: not elevated in Windows sense
+    return $false
+}
+
+function Get-LabState {
+    $state = @{
+        Platform = if ($PSVersionTable.PSEdition -eq 'Desktop') { 'Windows' } else { 'Linux' }
+        User = $env:USERNAME
+        Elevated = $(Test-Admin)
+        Mode = 'DRY-RUN / SAFE DEFAULT'
+        LatestScan = $null
+        ScanFindings = 0
+        SelectedCount = 0
+        RunbookPath = $null
+        Blockers = 0
+    }
+
+    # Latest scan
+    $latestScan = Get-LatestScan
+    if ($latestScan) {
+        $state.LatestScan = $latestScan.Name
+        $scanMd = Join-Path $latestScan.FullName 'scan.md'
+        if (Test-Path -LiteralPath $scanMd) {
+            $content = Get-Content -LiteralPath $scanMd -TotalCount 200
+            if ($content -match '(\d+) finding') { $state.ScanFindings = [int]$matches[1] }
+        }
+    }
+
+    # Selected components count
+    $sels = Get-LatestSelection
+    if ($sels.Count -gt 0) {
+        $state.SelectedCount = ($sels | Select-Object -First 1 | ForEach-Object {
+            $data = Get-Content -LiteralPath $_.FullName -Raw | ConvertFrom-Json
+            if ($data.targets) { $data.targets.Count } else { 0 }
+        })
+    }
+
+    # Latest runbook
+    $rbs = Get-LatestRunbook
+    if ($rbs.Count -gt 0) {
+        $state.RunbookPath = $rbs[0].FullName
+    }
+
+    # Blockers from latest verification log
+    $verDir = Join-Path $OutDir 'logs'
+    if (Test-Path -LiteralPath $verDir) {
+        $latestVer = Get-ChildItem -LiteralPath $verDir -Filter 'verification-*.md' -ErrorAction SilentlyContinue |
+            Sort-Object LastWriteTime -Descending | Select-Object -First 1
+        if ($latestVer) {
+            $verContent = Get-Content -LiteralPath $latestVer.FullName -Raw
+            if ($verContent -match 'Issues:\s*(\d+)') { $state.Blockers = [int]$matches[1] }
+        }
+    }
+
+    return $state
+}
+
+function Show-StatusBanner {
     Clear-Host
-    Write-Host '============================================================' -ForegroundColor Cyan
-    Write-Host '              PrivFu + Cookbook  LabKit' -ForegroundColor Cyan
-    Write-Host '============================================================' -ForegroundColor Cyan
-    Write-Host " Root:       $Root"
-    Write-Host " PrivFu:     $PrivFuRoot"
-    Write-Host " Cookbook:   $CookbookRoot"
-    Write-Host " Scans:      $OutDir/scans"
-    Write-Host " Logs:       $LogsDir"
-    Write-Host ' Safety:     scan/plan are read-only; execute requires EXECUTE' -ForegroundColor Yellow
-    Write-Host '============================================================' -ForegroundColor Cyan
+    $state = Get-LabState
+    $elevatedLabel = if ($state.Elevated) { 'ELEVATED' } else { 'STANDARD' }
+    $platformLabel = $state.Platform
+
+    Write-Host '======================================================================' -ForegroundColor Cyan
+    Write-Host '                     PrivFu + Cookbook  LabKit' -ForegroundColor Cyan
+    Write-Host '======================================================================' -ForegroundColor Cyan
+    Write-Host " Host:       $($env:COMPUTERNAME) | User: $($state.User) | Platform: $platformLabel | Elevation: $elevatedLabel"
+    Write-Host " Mode:       $($state.Mode)"
+    Write-Host " Safety:     scan/plan/import/verify/build/prereqs are read-only; execute requires EXECUTE; non-safe requires LAB SETUP" -ForegroundColor Yellow
+    Write-Host '----------------------------------------------------------------------' -ForegroundColor Cyan
+    Write-Host " Latest scan: $($state.LatestScan ?? '(none — run option 1)')  (findings: $($state.ScanFindings))" -ForegroundColor Green
+    Write-Host " Selected components: $($state.SelectedCount)  (run option 3/4)" -ForegroundColor Green
+    Write-Host " Active runbook: $($state.RunbookPath ?? '(none — run option 5)')" -ForegroundColor Green
+    Write-Host " Blockers (verification issues): $($state.Blockers)" -ForegroundColor $(if ($state.Blockers -gt 0) { 'Red' } else { 'Green' })
+    Write-Host '======================================================================' -ForegroundColor Cyan
 }
 
 function Invoke-Ps {
@@ -98,11 +190,10 @@ function Confirm-Execute {
     return ($answer -ceq 'EXECUTE')
 }
 
-function Get-LatestScan {
-    $dir = Join-Path $OutDir 'scans'
-    if (-not (Test-Path -LiteralPath $dir)) { return $null }
-    Get-ChildItem -LiteralPath $dir -Directory -ErrorAction SilentlyContinue |
-        Sort-Object LastWriteTime -Descending | Select-Object -First 1
+function Confirm-LabSetup {
+    param([string]$Prompt = 'Non-safe components selected. Type LAB SETUP to proceed with lab setup/mutation actions')
+    $answer = Read-Host "$Prompt (type LAB SETUP; anything else aborts)"
+    return ($answer -ceq 'LAB SETUP')
 }
 
 function Show-LatestScan {
@@ -111,7 +202,7 @@ function Show-LatestScan {
     Write-Host "Latest scan: $($latest.FullName)" -ForegroundColor Green
     $md = Join-Path $latest.FullName 'scan.md'
     if (Test-Path -LiteralPath $md) {
-        Get-Content -LiteralPath $md -TotalCount 120 | ForEach-Object { Write-Host $_ }
+        Get-Content -LiteralPath $md -TotalCount 150 | ForEach-Object { Write-Host $_ }
     }
     else {
         Get-ChildItem -LiteralPath $latest.FullName -File | ForEach-Object { Write-Host "  $($_.Name)" }
@@ -157,13 +248,20 @@ function Select-PrivFuComponents {
             Status = $_.status
             Runnable = $_.runnable
             CompileOnly = $_.compileOnly
+            Native = $_.native
+            Driver = $_.driver
         }
     })
     $rows | Format-Table -AutoSize | Out-String -Width 4096 | Write-Host
-    $pick = Read-Host 'Enter tool names (comma-separated) or A for all runnable'
+    Write-Host 'Enter tool names (comma-separated) or A for all runnable (excludes compile-only/native/driver).'
+    $pick = Read-Host 'Selection'
     if ([string]::IsNullOrWhiteSpace($pick)) { return }
-    $tools = if ($pick -ieq 'A') { @($rows | Where-Object { $_.Runnable -and -not $_.CompileOnly } | ForEach-Object { $_.Name }) }
-             else { @($pick -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
+    $tools = if ($pick -ieq 'A') {
+        @($rows | Where-Object { $_.Runnable -and -not $_.CompileOnly -and -not $_.Native -and -not $_.Driver } | ForEach-Object { $_.Name })
+    }
+    else {
+        @($pick -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+    }
     if ($tools.Count -eq 0) { Write-Host 'No selection.' -ForegroundColor Yellow; return }
     $selDir = Join-Path $OutDir 'selections'
     if (-not (Test-Path -LiteralPath $selDir)) { New-Item -ItemType Directory -Path $selDir -Force | Out-Null }
@@ -177,10 +275,11 @@ function Select-CookbookTechniques {
     if (-not (Test-Path -LiteralPath $pb)) { Write-Host 'Missing cookbook-playbooks.json; run option 7 first.' -ForegroundColor Yellow; return }
     $data = Get-Content -LiteralPath $pb -Raw | ConvertFrom-Json
     $rows = @($data.techniques | ForEach-Object {
-        [pscustomobject]@{ Id = $_.id; Name = $_.name; Documented = $_.documented; Script = $_.setupScript }
+        [pscustomobject]@{ Id = $_.id; Name = $_.name; Documented = $_.documented; SetupScript = $_.setupScript }
     })
     $rows | Format-Table -AutoSize | Out-String -Width 4096 | Write-Host
-    $pick = Read-Host 'Enter technique ids (comma-separated) or A for all'
+    Write-Host 'Enter technique ids (comma-separated) or A for all.'
+    $pick = Read-Host 'Selection'
     if ([string]::IsNullOrWhiteSpace($pick)) { return }
     $selected = if ($pick -ieq 'A') { @($rows | ForEach-Object { $_.Id }) }
                 else { @($pick -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
@@ -197,17 +296,20 @@ function Select-CookbookTechniques {
 function Generate-Plan {
     if (-not (Test-Path -LiteralPath $PrivFuAuto)) { Write-Host "[!] Missing PrivFu automation wrapper: $PrivFuAuto" -ForegroundColor Red; return }
     if (-not (Test-Path -LiteralPath $CookbookAuto)) { Write-Host "[!] Missing Cookbook automation wrapper: $CookbookAuto" -ForegroundColor Red; return }
+
+    # PrivFu plan
     $selDir = Join-Path $OutDir 'selections'
-    $latestSel = Get-ChildItem -LiteralPath $selDir -Filter '*.json' -ErrorAction SilentlyContinue |
+    $latestSel = Get-ChildItem -LiteralPath $selDir -Filter 'privfu-selection-*.json' -ErrorAction SilentlyContinue |
         Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if ($latestSel) {
         $out = Join-Path $OutDir ('runbooks/privfu-runbook-{0}.ps1' -f (Get-Date -Format 'yyyyMMdd-HHmmss'))
-        Write-Host "Generating plan from $($latestSel.Name)..." -ForegroundColor Green
+        Write-Host "Generating PrivFu plan from $($latestSel.Name)..." -ForegroundColor Green
         $code = Invoke-Ps -Script $PrivFuAuto -Arguments @('-Root',$PrivFuRoot,'-Command','plan','-Selection',$latestSel.FullName,'-Out',$out)
-        if ($code -eq 0) { Write-Host "Runbook: $out" -ForegroundColor Green }
+        if ($code -eq 0) { Write-Host "PrivFu runbook: $out" -ForegroundColor Green }
     }
     else { Write-Host 'No PrivFu selection found; run option 3 first.' -ForegroundColor Yellow }
 
+    # Cookbook runbook
     $rbDir = Join-Path $OutDir 'runbooks'
     if (-not (Test-Path -LiteralPath $rbDir)) { New-Item -ItemType Directory -Path $rbDir -Force | Out-Null }
     Write-Host 'Generating cookbook artifacts/runbook...' -ForegroundColor Green
@@ -223,9 +325,29 @@ function Execute-Runbook {
     $latestSel = Get-ChildItem -LiteralPath $selDir -Filter 'privfu-selection-*.json' -ErrorAction SilentlyContinue |
         Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if (-not $latestSel) { Write-Host 'No PrivFu selection found. Nothing to execute.' -ForegroundColor Yellow; return }
+
     Write-Host 'This will execute selected PrivFu targets. Review the selection first.' -ForegroundColor Yellow
     $latestSel | Select-Object -ExpandProperty FullName | Write-Host
+
+    # Check if any selected components are non-safe
+    $selData = Get-Content -LiteralPath $latestSel.FullName -Raw | ConvertFrom-Json
+    $hasNonSafe = $false
+    if ($selData.targets) {
+        foreach ($t in $selData.targets) {
+            # Query inventory for safeReadOnly
+            $inv = & pwsh -NoProfile -File $PrivFuAuto -Root $PrivFuRoot -Command targets -Json 2>$null | ConvertFrom-Json
+            $tool = $inv | Where-Object { $_.name -eq $t.tool } | Select-Object -First 1
+            if ($tool -and $tool.safeReadOnly -ne $true) { $hasNonSafe = $true; break }
+        }
+    }
+
+    if ($hasNonSafe) {
+        Write-Host 'WARNING: Selection contains non-safe (lab setup/mutation) components.' -ForegroundColor Yellow
+        if (-not (Confirm-LabSetup)) { Write-Host 'Aborted.' -ForegroundColor Yellow; return }
+    }
+
     if (-not (Confirm-Execute 'Type EXECUTE to execute live PrivFu targets')) { Write-Host 'Aborted.' -ForegroundColor Yellow; return }
+
     $code = Invoke-Ps -Script $PrivFuAuto -Arguments @('-Root',$PrivFuRoot,'-Command','run','-Selection',$latestSel.FullName,'-Execute','-Yes','-ContinueOnError')
     if ($code -eq 0) { Write-Host 'Execution finished.' -ForegroundColor Green }
     else { Write-Host "[!] Execution exited $code" -ForegroundColor Red }
@@ -248,10 +370,9 @@ function Invoke-Cookbook {
             else { Write-Host "[!] Verification reported issues (exit $code)." -ForegroundColor Yellow }
         }
         'b' {
-            $build = Join-Path $Root 'bin/tools/build/Build-Cookbook.ps1'
-            if (-not (Test-Path -LiteralPath $build)) { $build = Join-Path $CookbookRoot 'Build/Build-Cookbook.ps1' }
-            $code = Invoke-Ps -Script $build -Arguments @('-Configuration','Release')
+            $code = Invoke-Ps -Script $BuildCookbook -Arguments @('-Configuration','Release')
             if ($code -eq 0) { Write-Host 'Build complete.' -ForegroundColor Green }
+            else { Write-Host "[!] Build failed (exit $code)." -ForegroundColor Red }
         }
         default { Write-Host 'Unknown action.' -ForegroundColor Yellow }
     }
@@ -271,6 +392,34 @@ function Show-Tools {
         ForEach-Object { Write-Host "  $($_.Name)" }
 }
 
+function Invoke-Prerequisites {
+    if (-not (Test-Path -LiteralPath $TestPrereqs)) { Write-Host "[!] Missing Test-LabPrerequisites.ps1" -ForegroundColor Red; return }
+    if (-not (Test-Path -LiteralPath $InstallPrereqs)) { Write-Host "[!] Missing Install-LabPrerequisites.ps1" -ForegroundColor Red; return }
+
+    Write-Host 'Prerequisites actions: c=check (read-only), d=dry-run, i=install' -ForegroundColor Cyan
+    Write-Host '  check:    full read-only verification (exit 1 if required missing)'
+    Write-Host '  dry-run:  same as check but with installation plan preview'
+    Write-Host '  install:  actual installation (requires elevation, Windows, -OfflinePath or -AllowDownload)' -ForegroundColor Yellow
+    $action = Read-Host 'Choose'
+    switch ($action) {
+        'c' {
+            Write-Host 'Running prerequisite check...' -ForegroundColor Green
+            $code = Invoke-Ps -Script $TestPrereqs -Arguments @()
+        }
+        'd' {
+            Write-Host 'Running prerequisite dry-run (install plan)...' -ForegroundColor Green
+            $code = Invoke-Ps -Script $InstallPrereqs -Arguments @('-DryRun')
+        }
+        'i' {
+            Write-Host 'LIVE INSTALLATION MODE. Requires elevated PowerShell on Windows.' -ForegroundColor Yellow
+            Write-Host 'Use -OfflinePath for air-gapped or -AllowDownload for Microsoft URLs.' -ForegroundColor Yellow
+            if (-not (Confirm-Execute 'Type EXECUTE to run live prerequisite installation')) { Write-Host 'Aborted.' -ForegroundColor Yellow; return }
+            $code = Invoke-Ps -Script $InstallPrereqs -Arguments @('-Install')
+        }
+        default { Write-Host 'Unknown action.' -ForegroundColor Yellow }
+    }
+}
+
 function Show-Logs {
     Write-Host 'Recent scans:' -ForegroundColor Green
     Get-ChildItem -LiteralPath (Join-Path $OutDir 'scans') -Directory -ErrorAction SilentlyContinue |
@@ -283,7 +432,7 @@ function Show-Logs {
     $latestLog = Get-ChildItem -LiteralPath $LogsDir -File -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if ($latestLog) {
         Write-Host "Tail: $($latestLog.FullName)" -ForegroundColor DarkGray
-        Get-Content -LiteralPath $latestLog.FullName -Tail 40
+        Get-Content -LiteralPath $latestLog.FullName -Tail 50
     }
 }
 
@@ -293,24 +442,25 @@ function Show-Menu {
     Write-Host '2) Show latest scan / findings' -ForegroundColor White
     Write-Host '3) Select PrivFu components' -ForegroundColor White
     Write-Host '4) Select cookbook techniques' -ForegroundColor White
-    Write-Host '5) Generate plan / runbook' -ForegroundColor White
-    Write-Host '6) Execute runbook (requires EXECUTE)' -ForegroundColor Yellow
+    Write-Host '5) Generate plan / runbook (dry-run preview)' -ForegroundColor White
+    Write-Host '6) Execute runbook (requires EXECUTE; non-safe requires LAB SETUP)' -ForegroundColor Yellow
     Write-Host '7) Cookbook import / verify / build' -ForegroundColor White
     Write-Host '8) Build projects' -ForegroundColor White
     Write-Host '9) Tools / extra enumeration' -ForegroundColor White
-    Write-Host '10) Show logs / status' -ForegroundColor White
+    Write-Host '10) Prerequisites (check / dry-run / install)' -ForegroundColor White
+    Write-Host '11) Show logs / status' -ForegroundColor White
     Write-Host '0) Exit' -ForegroundColor White
     Write-Host ''
 }
 
 if ($AutoScan) {
-    Show-Banner
+    Show-StatusBanner
     Invoke-Scan | Out-Null
     exit 0
 }
 
 while ($true) {
-    Show-Banner
+    Show-StatusBanner
     Show-Menu
     $choice = Read-Host 'Choice'
     switch ($choice) {
@@ -321,14 +471,10 @@ while ($true) {
         '5' { Generate-Plan; Read-Host 'Press Enter to continue' | Out-Null }
         '6' { Execute-Runbook; Read-Host 'Press Enter to continue' | Out-Null }
         '7' { Invoke-Cookbook; Read-Host 'Press Enter to continue' | Out-Null }
-        '8' {
-            $build = Join-Path $Root 'bin/tools/build/Build-Cookbook.ps1'
-            if (-not (Test-Path -LiteralPath $build)) { $build = Join-Path $CookbookRoot 'Build/Build-Cookbook.ps1' }
-            Invoke-Ps -Script $build -Arguments @('-Configuration','Release') | Out-Null
-            Read-Host 'Press Enter to continue' | Out-Null
-        }
+        '8' { Invoke-Ps -Script $BuildCookbook -Arguments @('-Configuration','Release') | Out-Null; Read-Host 'Press Enter to continue' | Out-Null }
         '9' { Show-Tools; Read-Host 'Press Enter to continue' | Out-Null }
-        '10' { Show-Logs; Read-Host 'Press Enter to continue' | Out-Null }
+        '10' { Invoke-Prerequisites; Read-Host 'Press Enter to continue' | Out-Null }
+        '11' { Show-Logs; Read-Host 'Press Enter to continue' | Out-Null }
         '0' { Write-Host 'Goodbye.' -ForegroundColor Cyan; exit 0 }
         default { Write-Host 'Invalid choice.' -ForegroundColor Yellow }
     }

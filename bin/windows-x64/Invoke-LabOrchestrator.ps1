@@ -128,7 +128,7 @@ function Get-CoveredPaths {
 }
 
 function Test-ComponentRegistry {
-    param($Manifest, [string]$Root, [string]$CookbookRoot)
+    param($Manifest, [string]$Root, [string]$CookbookRoot, [psobject]$Context)
 
     $errors = New-Object System.Collections.Generic.List[object]
     $warnings = New-Object System.Collections.Generic.List[object]
@@ -155,7 +155,7 @@ function Test-ComponentRegistry {
         if ($allowedStates -notcontains $c.state) { $issues.Add("Unknown state '$($c.state)'") }
         if ($c.preconditions -notcontains $null) {
             foreach ($p in $c.preconditions) {
-                try { [void](Test-Precondition -Name $p -Context (Get-SharedHostContext)) }
+                try { [void](Test-Precondition -Name $p -Context $Context) }
                 catch { $issues.Add("Unknown precondition '$p'") }
             }
         }
@@ -210,10 +210,14 @@ function Test-ComponentRegistry {
     # Coverage: every real cookbook file must be referenced by a component or asset.
     $covered = Get-CoveredPaths -Manifest $Manifest -Root $Root
     $cookbookFiles = Get-ChildItem -LiteralPath $CookbookRoot -Recurse -File -Force -ErrorAction SilentlyContinue |
-        Where-Object { $_.FullName -notmatch '\\Lab-Setup-(Scripts|Source-Code|Binary)(\\|$)' }
+        Where-Object {
+            $_.FullName -notmatch '[\\/](obj|bin|out)[\\/]' -and
+            $_.FullName -notmatch '[\\/]\.git[\\/]'
+        }
     foreach ($f in $cookbookFiles) {
         if (-not $covered.Contains($f.FullName)) {
-            $warnings.Add([pscustomobject]@{ Id='coverage'; Issue="Uncovered Cookbook file: $($f.FullName.Substring($CookbookRoot.Length).TrimStart('\'))" })
+            $relative = $f.FullName.Substring($CookbookRoot.Length) -replace '^[\\/]+', ''
+            $warnings.Add([pscustomobject]@{ Id='coverage'; Issue="Uncovered Cookbook file: $relative" })
         }
     }
 
@@ -416,8 +420,9 @@ function Invoke-LabComponent {
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
+$sharedContext = Get-SharedHostContext
 try {
-    $registry = Test-ComponentRegistry -Manifest $manifest -Root $LabRoot -CookbookRoot $CookbookRoot
+    $registry = Test-ComponentRegistry -Manifest $manifest -Root $LabRoot -CookbookRoot $CookbookRoot -Context $sharedContext
 }
 catch {
     Write-Host "Registry validation crashed: $($_.Exception.Message)" -ForegroundColor Red
@@ -449,7 +454,7 @@ if (-not $registry.Ok) {
     exit 1
 }
 
-$context = Get-SharedHostContext
+$context = $sharedContext
 $selected = @($manifest.components)
 if ($ComponentIds -and $ComponentIds.Count -gt 0) {
     $selected = @($selected | Where-Object { $ComponentIds -contains $_.id })

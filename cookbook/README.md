@@ -9,7 +9,7 @@ PrivFu-LabKit. The original repo remains at
 - `Notes/` — 15 upstream technique notes.
 - `Scripts/` — 17 lab setup scripts.
 - `Source/` — 17 source files.
-- `Binaries/` — 7 lab binaries plus checksums, including `NCV_ADM64.exe` and a
+- `Binaries/` — 9 lab binaries plus checksums, including `NCV_ADM64.exe` and a
   byte-identical compatibility copy `NCV_AMD64.exe`.
 - `Pictures/` — 164 images.
 - `Added-Notes/` — DllHijacking and StoredCredentialsWinlogon notes.
@@ -51,3 +51,31 @@ Cookbook setup scripts can install services, modify the registry, create
 accounts, or restart the host. Run only in an authorized lab. Review before
 execution; prefer fixed scripts and avoid restart-sensitive scripts unless
 intentionally preparing a VM.
+
+## Automation
+
+```powershell
+# Import/regenerate inventories, runbook, report, fixed scripts
+pwsh -NoProfile -File ../bin/windows-x64/Cookbook-Automation.ps1 -Action import -Root . -Out .
+
+# List techniques
+pwsh -NoProfile -File ../bin/windows-x64/Cookbook-Automation.ps1 -Action list -Root . -Out .
+
+# Show resource inventory
+pwsh -NoProfile -File ../bin/windows-x64/Cookbook-Automation.ps1 -Action resources -Root . -Out .
+
+# Verify (checksums, syntax, JSON, runbook, high issues)
+pwsh -NoProfile -File ../bin/windows-x64/Cookbook-Automation.ps1 -Action verify -Root . -Out .
+
+# Generate runbook (dry-run by default)
+pwsh -NoProfile -File ../bin/windows-x64/Cookbook-Automation.ps1 -Action plan -Root . -Out .
+
+# Execute runbook (requires -Execute -Yes; -AllowRestart for restarting scripts; -Exploit for exploitation)
+pwsh -NoProfile -File ../bin/windows-x64/Cookbook-Automation.ps1 -Action run -Root . -Out . -Execute -Yes -AllowRestart
+```
+
+Generated runbook parameters:
+- `-Execute` — actually execute commands
+- `-Yes` — skip confirmations
+- `-AllowRestart` — allow scripts that call `Restart-Computer`
+- `-Exploit` — include exploitation commands (requires `-Execute -Yes`)

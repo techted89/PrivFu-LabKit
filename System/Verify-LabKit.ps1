@@ -1,4 +1,4 @@
-<#
+<# 
 .SYNOPSIS
     Verify PrivFu-LabKit tree, binaries, scripts, and cookbook resources.
 
@@ -18,6 +18,7 @@ param(
     [string]$OutDir = ''
 )
 
+Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $PSScriptRoot
 if (-not $OutDir) { $OutDir = Join-Path $Root 'automation/logs' }
@@ -79,6 +80,8 @@ foreach ($f in @('DesktopShellLib.dll','HijackShellLib.dll','PrivEditor.dll')) {
 foreach ($p in @(
     (Join-Path $Root 'bin/windows-x64/PrivFu-Automation.ps1'),
     (Join-Path $Root 'bin/windows-x64/Cookbook-Automation.ps1'),
+    (Join-Path $Root 'bin/windows-x64/Invoke-LabOrchestrator.ps1'),
+    (Join-Path $Root 'bin/tools/core/LabKit.Common.ps1'),
     (Join-Path $Root 'tui/LabKit-TUI.ps1'),
     (Join-Path $Root 'System/LabKit-Scan.ps1'),
     (Join-Path $Root 'bin/tools/fixed/TurnOffAV.ps1'),

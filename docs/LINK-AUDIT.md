@@ -16,10 +16,11 @@ The original trees remain intact; the LabKit copies/wrappers are generated.
 | Cookbook notes | 15 | upstream |
 | Cookbook scripts | 17 | upstream + generated |
 | Cookbook source | 17 | upstream + generated |
-| Cookbook binaries | 7 | 6 executables/jar + checksum |
+| Cookbook binaries | 9 | 8 executables/jar + checksum + compat copy |
 | Cookbook images | 164 | copied to `cookbook/Pictures` |
 | Links / references | 94 | markdown and script links audited |
-| Build helpers | 1 | `Build-Cookbook.ps1` |
+| Build helpers | 1 | `Build-Cookbook.ps1` + prerequisites tooling |
+| Prerequisite manifests | 1 | `automation/dependency-manifest.json` (15 components) |
 
 ## Mapped Binaries
 
@@ -32,7 +33,12 @@ The original trees remain intact; the LabKit copies/wrappers are generated.
 | PowerOfTcb | 5 | TCB/Tcb privileges |
 | PrivilegedOperations | 13 | SeBackup/SeImpersonate/SeDebug/etc. |
 | TokenDump | 2 | dump/extract token data |
-| PrivilegedOperations+TokenDump+PowerOfTcb+TrustExec+UserRightsUtil+SwitchPriv+S4uDelegator | 9 | remaining single/multiple PoCs |
+| PrivMan | 1 | token manipulation |
+| S4uDelegator | 1 | S4U delegation |
+| SwitchPriv | 1 | token switching |
+| TokenAssignor | 1 | token assignment |
+| TrustExec | 1 | trusted execution |
+| UserRightsUtil | 1 | user rights utilities |
 | **Total runnable .NET** | **42** | |
 
 `bin/windows-x64/CompileOnly/`:
@@ -58,10 +64,9 @@ Front ends: `privfuctl.exe` (x64), `privfuctl-arm64.exe`, `privfuctl-linux`.
 - `Notes/` → 15 notes, 15 techniques (one note has 16 sections/sections).
 - `Scripts/` → 17 setup scripts (15 upstream + 2 fixed/integration).
 - `Source/` → 17 source files (15 upstream + 2 generated/integration).
-- `Binaries/` → 7 files: `Checksum-Binaries.txt`, `CustomDotNetApp.exe`,
+- `Binaries/` → 9 files: `Checksum-Binaries.txt`, `CustomDotNetApp.exe`,
   `CustomJavaApp.jar`, `NCV_ADM64.exe`, `NCV_AMD64.exe` (compatibility copy),
   `Service 1.exe`, `Service2.exe`, `Service3.exe`, `Service4.exe`.
-  *Correction: the binary folder has 8 files including checksum and compatibility copy.*
 - `Pictures/` → 164 images.
 - `Added-Notes/DllHijacking.md` → DllHijacking technique, image-only proof.
 - `Added-Notes/StoredCredentialsWinlogon.md` → Winlogon credential technique.
@@ -75,7 +80,10 @@ Front ends: `privfuctl.exe` (x64), `privfuctl-arm64.exe`, `privfuctl-linux`.
   `UnquotedServicePath.ps1`.
 - `bin/tools/extra/PrivescEnum.ps1` — read-only enumeration/help.
 - `bin/tools/build/Build-Cookbook.ps1` — generated .csproj/sln build helper.
-- `bin/tools/help/` — PrivFu help text.
+- `bin/tools/build/Test-LabPrerequisites.ps1` — read-only prerequisite checker.
+- `bin/tools/build/Install-LabPrerequisites.ps1` — dry-run / live installer.
+- `bin/tools/prereqs/LabPrerequisite.ps1` — shared detection/install library.
+- `automation/dependency-manifest.json` — 15 components with metadata.
 - `automation/tools.json`, `jobs.example.json`, `priv2admin-playbooks.*` —
   inventory and third-party integration.
 - `System/LabKit-Scan.ps1`, `System/Verify-LabKit.ps1`,
@@ -113,7 +121,7 @@ Run:
 .\System\Verify-LabKit.ps1
 ```
 
-Expected: 48 OK items, 0 issues (after docs/checksum compatibility are present),
+Expected: 52 OK items, 0 issues (after docs/checksum compatibility are present),
 with a report under `automation/logs/`. Known optional exceptions (`PrivManDrv.sys`,
 COM stubs) are noted in the report as documented gaps rather than failures.
 

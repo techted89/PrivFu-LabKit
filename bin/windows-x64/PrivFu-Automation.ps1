@@ -179,8 +179,13 @@ function Get-PropValue {
 }
 
 function Get-ToolsJson {
-    $p = Join-Path $Root 'artifacts/AllInOne/tools.json'
-    if (-not (Test-Path -LiteralPath $p)) { throw "Missing inventory source: $p" }
+    $candidates = @(
+        (Join-Path $Root 'artifacts/AllInOne/tools.json'),
+        (Join-Path $Root 'automation/tools.json'),
+        (Join-Path $Root 'bin/tools/tools.json')
+    )
+    $p = $candidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+    if (-not $p) { throw "Missing inventory source (looked in: $($candidates -join ', '))" }
     return (Get-Content -LiteralPath $p -Raw | ConvertFrom-Json)
 }
 
@@ -204,7 +209,7 @@ function Get-ProjectForTool {
             foreach ($c in $CsprojMap[$k]) { $cands += $c }
         }
     }
-    $cands = $cands | Sort-Object -Property { $_.FullName.Length } -Descending
+    $cands = @($cands | Sort-Object -Property { $_.FullName.Length } -Descending)
     foreach ($c in $cands) {
         $cs = Get-ChildItem -LiteralPath $c.DirectoryName -Recurse -Filter *.cs -ErrorAction SilentlyContinue
         if ($cs) { return $c }
@@ -542,17 +547,17 @@ function Scan-Inventory {
 function Show-TargetTable {
     param($Inventory, [string[]]$Tool, [string[]]$Section, [string[]]$Risk, [string]$RequirePrivilege, [string]$Filter, [switch]$IncludeCompileOnly, [switch]$IncludeNative, [switch]$JsonOut)
     $items = $Inventory.tools
-    if ($Tool.Count -gt 0) {
+    if (@($Tool).Count -gt 0) {
         $names = @()
         foreach ($x in $Tool) { $names += ($x -split ',') }
         $items = $items | Where-Object { $names -contains $_.name }
     }
-    if ($Section.Count -gt 0) {
+    if (@($Section).Count -gt 0) {
         $secs = @()
         foreach ($x in $Section) { $secs += ($x -split ',') }
         $items = $items | Where-Object { $secs -contains $_.section }
     }
-    if ($Risk.Count -gt 0) {
+    if (@($Risk).Count -gt 0) {
         $risks = @()
         foreach ($x in $Risk) { $risks += ($x -split ',') }
         $items = $items | Where-Object { $risks -contains $_.risk }
@@ -605,20 +610,20 @@ function Select-Targets {
     $inv = Get-Inventory
     $items = $inv.tools
     if (-not $All) {
-        if ($Tool.Count -eq 0 -and $Section.Count -eq 0 -and $Risk.Count -eq 0 -and -not $RequirePrivilege -and -not $Filter) {
+        if (@($Tool).Count -eq 0 -and @($Section).Count -eq 0 -and @($Risk).Count -eq 0 -and -not $RequirePrivilege -and -not $Filter) {
             throw "Select criteria are required (use -Tool/-Section/-Risk/-Filter/-RequirePrivilege) or -All."
         }
-        if ($Tool.Count -gt 0) {
+        if (@($Tool).Count -gt 0) {
             $names = @()
             foreach ($x in $Tool) { $names += ($x -split ',') }
             $items = $items | Where-Object { $names -contains $_.name }
         }
-        if ($Section.Count -gt 0) {
+        if (@($Section).Count -gt 0) {
             $secs = @()
             foreach ($x in $Section) { $secs += ($x -split ',') }
             $items = $items | Where-Object { $secs -contains $_.section }
         }
-        if ($Risk.Count -gt 0) {
+        if (@($Risk).Count -gt 0) {
             $risks = @()
             foreach ($x in $Risk) { $risks += ($x -split ',') }
             $items = $items | Where-Object { $risks -contains $_.risk }
@@ -709,6 +714,22 @@ function Test-RequiredOptions {
     return $missing
 }
 
+function ConvertTo-ProcessArgument {
+    param([string]$Value)
+    if ($null -eq $Value) { return '""' }
+    if ($Value -notmatch '[\s"]') { return $Value }
+    $escaped = $Value -replace '"', '\"'
+    $trailing = 0
+    for ($i = $Value.Length - 1; $i -ge 0 -and $Value[$i] -eq '\'; $i--) { $trailing++ }
+    if ($trailing -gt 0) { $escaped = $escaped + ('\' * $trailing) }
+    return '"' + $escaped + '"'
+}
+
+function ConvertTo-ProcessArgumentList {
+    param([string[]]$Values)
+    return @($Values | ForEach-Object { ConvertTo-ProcessArgument -Value $_ })
+}
+
 function Invoke-Target {
     param(
         $Tool,
@@ -734,12 +755,6 @@ function Invoke-Target {
         skipped = $false
     }
 
-    if (-not $Execute) {
-        $result.status = 'dry-run'
-        $result.command = (@($Tool.artifact) + $Arguments) -join ' '
-        return $result
-    }
-
     if ($Tool.driver) {
         $result.status = 'skipped'
         $result.skipped = $true
@@ -761,7 +776,7 @@ function Invoke-Target {
     $artifact = $Tool.artifact
     if ($artifact -and -not [System.IO.Path]::IsPathRooted($artifact)) { $artifact = Join-Path $Root $artifact }
     if (-not $artifact -or -not (Test-Path -LiteralPath $artifact)) {
-        $result.status = 'failed'
+        $result.status = if ($Execute) { 'failed' } else { 'blocked' }
         $result.error = "Artifact not found: $artifact"
         return $result
     }
@@ -770,11 +785,17 @@ function Invoke-Target {
         if (-not $helpRequested) {
             $missing = Test-RequiredOptions -Tool $Tool -Arguments $Arguments
             if ($missing.Count -gt 0) {
-                $result.status = 'failed'
+                $result.status = if ($Execute) { 'failed' } else { 'blocked' }
                 $result.error = "Missing required option(s): $($missing -join ', ')"
                 return $result
             }
         }
+    }
+
+    if (-not $Execute) {
+        $result.status = 'dry-run'
+        $result.command = (ConvertTo-ProcessArgumentList (@($Tool.artifact) + $Arguments)) -join ' '
+        return $result
     }
 
     $isExe = ($Tool.kind -eq 'exe')
@@ -807,7 +828,7 @@ function Invoke-Target {
         $argList = @($artifact) + $Arguments
     }
 
-    $cmdText = (@($exe) + $argList) -join ' '
+    $cmdText = (ConvertTo-ProcessArgumentList (@($exe) + $argList)) -join ' '
     $result.command = $cmdText
 
     $safe = ($Tool.name -replace '[^\w\.-]', '_')
@@ -819,11 +840,7 @@ function Invoke-Target {
     $outFile = [System.IO.Path]::GetTempFileName()
     $errFile = [System.IO.Path]::GetTempFileName()
     try {
-        $quoted = @()
-        foreach ($a in $argList) {
-            if ($a -match '\s') { $quoted += '"' + ($a -replace '"', '""') + '"' } else { $quoted += $a }
-        }
-        $argString = $quoted -join ' '
+        $argString = (ConvertTo-ProcessArgumentList $argList) -join ' '
         $p = Start-Process -FilePath $exe -ArgumentList $argString -NoNewWindow -PassThru `
             -RedirectStandardOutput $outFile -RedirectStandardError $errFile
         if (-not $p.WaitForExit($TimeoutSec * 1000)) {
@@ -880,25 +897,26 @@ function Run-Selection {
     $stop = $true
 
     foreach ($t in $Selection.targets) {
-        $tool = Resolve-TargetTool -Inventory $inv -Name $t.tool
+        $toolName = Get-PropValue $t 'tool' ''
+        $tool = Resolve-TargetTool -Inventory $inv -Name $toolName
         if (-not $tool) {
             [void]$results.Add([pscustomobject]@{
-                tool = $t.tool; status = 'failed'; exitCode = $null; durationMs = 0
-                command = ''; log = ''; error = "Unknown tool: $($t.tool)"; skipped = $false
+                tool = $toolName; status = 'failed'; exitCode = $null; durationMs = 0
+                command = ''; log = ''; error = "Unknown tool: $toolName"; skipped = $false
             })
             if (-not $ContinueOnError) { $stop = $false; break }
             continue
         }
 
-        $args = @($t.args)
+        $args = @(Get-PropValue $t 'args' @())
         if ($t.PSObject.Properties.Name -contains 'variables' -and $t.variables) {
             foreach ($kv in $t.variables.PSObject.Properties) {
                 $Variables[$kv.Name] = [string]$kv.Value
             }
         }
         $args = Expand-Arguments -Arguments $args -Variables $Variables
-        $incCompile = ($t.includeCompileOnly -or $IncludeCompileOnly)
-        $incNative = ($t.includeNative -or $IncludeNative)
+        $incCompile = [bool](Get-PropValue $t 'includeCompileOnly' $false) -or $IncludeCompileOnly
+        $incNative = [bool](Get-PropValue $t 'includeNative' $false) -or $IncludeNative
 
         $r = Invoke-Target -Tool $tool -Arguments $args -IncludeCompileOnly $incCompile -IncludeNative $incNative `
             -Execute $Execute -Yes $Yes -LinuxMono $LinuxMono -AllowMissingRequired $AllowMissingRequired `
@@ -915,7 +933,12 @@ function Run-Selection {
                 }
             }
         } else {
-            Write-Host ("[dry-run] {0}: {1}" -f $r.tool, $r.command)
+            switch ($r.status) {
+                'dry-run' { Write-Host ("[dry-run] {0}: {1}" -f $r.tool, $r.command) }
+                'blocked' { Write-Host ("[BLOCKED] {0}: {1}" -f $r.tool, $r.error) }
+                'skipped' { Write-Host ("[SKIPPED] {0}: {1}" -f $r.tool, $r.error) }
+                default { Write-Host ("[{0}] {1}: {2}" -f $r.status.ToUpper(), $r.tool, $r.error) }
+            }
         }
 
         if (-not $ContinueOnError -and -not $stop -and $r.status -in @('failed', 'skipped')) { break }
@@ -927,6 +950,7 @@ function Run-Selection {
         total = $results.Count
         ok = @($results | Where-Object { $_.status -eq 'ok' }).Count
         dryRun = @($results | Where-Object { $_.status -eq 'dry-run' }).Count
+        blocked = @($results | Where-Object { $_.status -eq 'blocked' }).Count
         failed = @($results | Where-Object { $_.status -eq 'failed' }).Count
         skipped = @($results | Where-Object { $_.status -eq 'skipped' }).Count
         results = @($results)
@@ -935,10 +959,10 @@ function Run-Selection {
     if ($OutPath) { Set-Content -LiteralPath $OutPath -Value $json -Encoding UTF8; Write-Host "Results -> $OutPath" }
     if ($JsonOut) { Write-Output $json }
     else {
-        Write-Host ("`n{0} target(s): {1} ok, {2} dry-run, {3} failed, {4} skipped" -f `
-            $summary.total, $summary.ok, $summary.dryRun, $summary.failed, $summary.skipped)
+        Write-Host ("`n{0} target(s): {1} ok, {2} dry-run, {3} blocked, {4} failed, {5} skipped" -f `
+            $summary.total, $summary.ok, $summary.dryRun, $summary.blocked, $summary.failed, $summary.skipped)
     }
-    if ($summary.failed -gt 0) { return 1 }
+    if ($summary.failed -gt 0 -or $summary.blocked -gt 0) { return 1 }
     return 0
 }
 
@@ -949,6 +973,18 @@ function New-PlanScript {
     [void]$lines.Add("# Generated: $(Get-Date -Format 'o')")
     [void]$lines.Add("# Root: $($Inventory.root)")
     [void]$lines.Add('# REVIEW BEFORE EXECUTION. These commands can change system state.')
+    [void]$lines.Add('# Dry-run by default: every target is printed and skipped. Re-run with -Execute -Yes to execute.')
+    [void]$lines.Add('[CmdletBinding()]')
+    [void]$lines.Add('param(')
+    [void]$lines.Add('    [switch]$Execute,')
+    [void]$lines.Add('    [switch]$Yes')
+    [void]$lines.Add(')')
+    [void]$lines.Add('')
+    [void]$lines.Add('$doExecute = [bool]($Execute -and $Yes)')
+    [void]$lines.Add('if (-not $doExecute) {')
+    [void]$lines.Add("    Write-Host 'DRY RUN: no commands will execute. Re-run with -Execute -Yes to execute.' -ForegroundColor Yellow")
+    [void]$lines.Add('}')
+    [void]$lines.Add('')
     [void]$lines.Add('$ErrorActionPreference = ''Continue''')
     [void]$lines.Add(('$Root = ' + (ConvertTo-PSString $Inventory.root)))
     [void]$lines.Add('')
@@ -969,25 +1005,30 @@ function New-PlanScript {
     [void]$lines.Add('')
     [void]$lines.Add('$targets = @(')
     foreach ($t in $Selection.targets) {
-        $tool = Resolve-TargetTool -Inventory $Inventory -Name $t.tool
+        $toolName = Get-PropValue $t 'tool' ''
+        $tool = Resolve-TargetTool -Inventory $Inventory -Name $toolName
         if (-not $tool) {
-            [void]$lines.Add("    @{ Name='$($t.tool)'; Missing='$($t.tool)' }")
+            [void]$lines.Add("    @{ Name='$toolName'; Missing='$toolName' }")
             continue
         }
         $exe = $tool.artifact
         if (-not [System.IO.Path]::IsPathRooted($exe)) { $exe = Join-Path $Inventory.root $exe }
-        $argsPs = (@($t.args) | ForEach-Object { ConvertTo-PSString (Expand-Arg -String $_ -Variables $Variables) }) -join ', '
-        $compile = ($tool.compileOnly -and -not ($t.includeCompileOnly -or $IncludeCompileOnly))
-        $native = ($tool.native -and -not ($t.includeNative -or $IncludeNative))
+        $argsPs = (@(Get-PropValue $t 'args' @()) | ForEach-Object { ConvertTo-PSString (Expand-Arg -String $_ -Variables $Variables) }) -join ', '
+        $compile = ($tool.compileOnly -and -not ([bool](Get-PropValue $t 'includeCompileOnly' $false) -or $IncludeCompileOnly))
+        $native = ($tool.native -and -not ([bool](Get-PropValue $t 'includeNative' $false) -or $IncludeNative))
         $driver = [bool]$tool.driver
         $note = ''
         if ($compile) { $note = 'compile-only COM stub; skip' }
         elseif ($driver) { $note = 'kernel driver; do not execute from this runbook' }
         elseif ($native) { $note = 'native/dbgeng target; load under WinDbg/OS separately' }
-        [void]$lines.Add("    @{ Name=$($tool.name | ConvertTo-PSString); Exe=$($exe | ConvertTo-PSString); Args=@($argsPs); CompileOnly=$compile; Native=$native; Driver=$driver; Note=$($note | ConvertTo-PSString) }")
+        $cb = if ($compile) { '$true' } else { '$false' }
+        $nb = if ($native) { '$true' } else { '$false' }
+        $db = if ($driver) { '$true' } else { '$false' }
+        [void]$lines.Add("    @{ Name=$($tool.name | ConvertTo-PSString); Exe=$($exe | ConvertTo-PSString); Args=@($argsPs); CompileOnly=$cb; Native=$nb; Driver=$db; Note=$($note | ConvertTo-PSString) }")
     }
     [void]$lines.Add(')')
     [void]$lines.Add('')
+    [void]$lines.Add('$script:rbFailed = $false')
     [void]$lines.Add('foreach ($t in $targets) {')
     [void]$lines.Add('    Write-Host "`n=== $($t.Name) ===" -ForegroundColor Cyan')
     [void]$lines.Add('    if ($t.Missing) { Write-Warning "Unknown tool: $($t.Missing)"; continue }')
@@ -997,12 +1038,25 @@ function New-PlanScript {
     [void]$lines.Add('    if ($t.CompileOnly) { Write-Warning $t.Note; continue }')
     [void]$lines.Add('    $argList = @()')
     [void]$lines.Add('    foreach ($a in $t.Args) { $argList += (Expand-Arg $a) }')
-    [void]$lines.Add('    $log = Join-Path (Join-Path $Root ''automation/logs'') ((Get-Date -Format ''yyyyMMdd-HHmmss'') + _$($t.Name -replace ''[^\w\.-]'', ''_'') + ''.log'')')
+    [void]$lines.Add('    if (-not $doExecute) {')
+    [void]$lines.Add("        Write-Host ('DRY RUN: ' + (`$t.Exe) + ' ' + (`$argList -join ' ')) -ForegroundColor DarkGray")
+    [void]$lines.Add('        continue')
+    [void]$lines.Add('    }')
+    [void]$lines.Add('    $log = Join-Path (Join-Path $Root ''automation/logs'') ((Get-Date -Format ''yyyyMMdd-HHmmss'') + ''_'' + ($t.Name -replace ''[^\w\.-]'', ''_'') + ''.log'')')
     [void]$lines.Add('    New-Item -ItemType Directory -Path (Split-Path -Parent $log) -Force | Out-Null')
     [void]$lines.Add('    Write-Host ("+ " + (($t.Exe) + '' '' + ($argList -join '' '')))')
-    [void]$lines.Add('    & $t.Exe @argList 2>&1 | Tee-Object -FilePath $log')
-    [void]$lines.Add('    Write-Host ("exit={0}" -f $LASTEXITCODE)')
+    [void]$lines.Add('    try {')
+    [void]$lines.Add('        & $t.Exe @argList 2>&1 | Tee-Object -FilePath $log')
+    [void]$lines.Add('        $code = $LASTEXITCODE')
+    [void]$lines.Add('        Write-Host ("exit={0}" -f $code)')
+    [void]$lines.Add('        if ($code -ne 0) { $script:rbFailed = $true }')
+    [void]$lines.Add('    }')
+    [void]$lines.Add('    catch {')
+    [void]$lines.Add('        $script:rbFailed = $true')
+    [void]$lines.Add('        Write-Host ("[!] failed: $($_.Exception.Message)") -ForegroundColor Red')
+    [void]$lines.Add('    }')
     [void]$lines.Add('}')
+    [void]$lines.Add('if ($script:rbFailed) { exit 1 }')
     return ($lines -join "`n")
 }
 
@@ -1109,7 +1163,10 @@ function Show-BuiltinWorkflow {
             if (-not $SelectionPath) { throw "help workflow requires -Selection." }
             $sel = Get-Selection -Path $SelectionPath
             foreach ($t in $sel.targets) {
-                if ($t.args -notcontains '-h' -and $t.args -notcontains '--help') { $t.args = @($t.args) + @('-h') }
+                $tArgs = @(Get-PropValue $t 'args' @())
+                if ($tArgs -notcontains '-h' -and $tArgs -notcontains '--help') { $tArgs = @($tArgs) + @('-h') }
+                if ($t.PSObject.Properties.Name -contains 'args') { $t.args = $tArgs }
+                else { $t | Add-Member -NotePropertyName args -NotePropertyValue $tArgs }
             }
             $sel.variables = $Variables
             return (Run-Selection -Selection $sel -Execute $Execute -Yes $Yes -ContinueOnError $ContinueOnError `
@@ -1641,15 +1698,15 @@ switch ($Command) {
         if (-not (Test-Path -LiteralPath $InventoryPath)) { Scan-Inventory | Out-Null }
         $inv = Get-Inventory
         $items = $inv.tools
-        if ($Tool.Count -gt 0) {
+        if (@($Tool).Count -gt 0) {
             $names = @(); foreach ($x in $Tool) { $names += ($x -split ',') }
             $items = $items | Where-Object { $names -contains $_.name }
         }
-        if ($Section.Count -gt 0) {
+        if (@($Section).Count -gt 0) {
             $secs = @(); foreach ($x in $Section) { $secs += ($x -split ',') }
             $items = $items | Where-Object { $secs -contains $_.section }
         }
-        if ($Risk.Count -gt 0) {
+        if (@($Risk).Count -gt 0) {
             $risks = @(); foreach ($x in $Risk) { $risks += ($x -split ',') }
             $items = $items | Where-Object { $risks -contains $_.risk }
         }

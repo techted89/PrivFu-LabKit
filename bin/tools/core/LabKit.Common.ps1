@@ -1,4 +1,4 @@
-<#
+<# 
 .SYNOPSIS
     Shared LabKit context, precondition, ACL, and service/registry helpers.
 
@@ -11,6 +11,9 @@
 .NOTES
     Read-only by design. Test-* functions do not change system state.
 #>
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
 
 function Get-SharedHostContext {
     [CmdletBinding()]
@@ -139,7 +142,10 @@ function Test-PathWritable {
             if ($sidValue -in @('S-1-5-32-545', 'S-1-5-11', 'S-1-1-0')) { return $true } # Users, Authenticated Users, Everyone
         }
     }
-    catch { }
+    catch {
+        # Access denied or other error — treat as not writable
+        return $false
+    }
     return $false
 }
 
