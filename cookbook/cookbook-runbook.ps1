@@ -107,7 +107,7 @@ foreach ($t in @($data.techniques)) {
     }
 
     if ($t.setupScript) {
-        Invoke-SetupScript -ScriptPath $t.setupScript -FixedPath $t.fixedScript
+        Invoke-SetupScript -ScriptPath $t.setupScript -FixedPath (Get-PropValue $t 'fixedScript' '')
     }
     Invoke-Commands -Commands $t.setup -Label 'Setup steps'
     Invoke-Commands -Commands $t.enumeration -Label 'Enumeration'
