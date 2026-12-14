@@ -163,6 +163,34 @@ function Show-StatusBanner {
     Write-Host " Mode:       $($state.Mode)"
     Write-Host " Safety:     scan/plan/import/verify/build/prereqs are read-only; execute requires EXECUTE; non-safe requires LAB SETUP" -ForegroundColor Yellow
     Write-Host '----------------------------------------------------------------------' -ForegroundColor Cyan
+    Write-Host '                     ASCII SKULL' -ForegroundColor Magenta
+    $skullArt = @'
+.o oOOOOOOOo                                            OOOo
+   Ob.OOOOOOOo  OOOo.      oOOo.                      .adOOOOOOO
+   OboO"""""""""""".OOo. .oOOOOOo.    OOOo.oOOOOOo.."""""""""'OO
+   OOP.oOOOOOOOOOOO "POOOOOOOOOOOo.   `"OOOOOOOOOP,OOOOOOOOOOOB'
+   `O'OOOO'     `OOOOo"OOOOOOOOOOO` .adOOOOOOOOO"oOOO'    `OOOOo
+   .OOOO'            `OOOOOOOOOOOOOOOOOOOOOOOOOO'            `OO
+   OOOOO                 '"OOOOOOOOOOOOOOOO"`                oOO
+  oOOOOOba.                .adOOOOOOOOOOba               .adOOOOo.
+ oOOOOOOOOOOOOOba.    .adOOOOOOOOOO@^OOOOOOOba.     .adOOOOOOOOOOOO
+OOOOOOOOOOOOOOOOO.OOOOOOOOOOOOOO"`  '"OOOOOOOOOOOOO.OOOOOOOOOOOOOO
+"OOOO"       "YOoOOOOMOIONODOO"`  .   '"OOROAOPOEOOOoOY"     "OOO"
+   Y           'OOOOOOOOOOOOOO: .oOOo. :OOOOOOOOOOO?'         :`
+   :            .oO%OOOOOOOOOOo.OOOOOO.oOOOOOOOOOOOO?         .
+   .            oOOP"%OOOOOOOOoOOOOOOO?oOOOOO?OOOO"OOo
+                '%o  OOOO"%OOOO%"%OOOOO"OOOOOO"OOO':
+                     `$"  `OOOO' `O"Y ' `OOOO'  o             .
+   .                  .     OP"          : o     .
+                             :
+                             .
+------------------------------------------------
+Thank you for visiting https://asciiart.website/
+This ASCII pic can be found at
+https://asciiart.website/art/4839
+'@
+    Write-Host $skullArt -ForegroundColor DarkGray
+    Write-Host '----------------------------------------------------------------------' -ForegroundColor Cyan
     Write-Host " Latest scan: $($state.LatestScan ?? '(none — run option 1)')  (findings: $($state.ScanFindings))" -ForegroundColor Green
     Write-Host " Selected components: $($state.SelectedCount)  (run option 3/4)" -ForegroundColor Green
     Write-Host " Active runbook: $($state.RunbookPath ?? '(none — run option 5)')" -ForegroundColor Green
