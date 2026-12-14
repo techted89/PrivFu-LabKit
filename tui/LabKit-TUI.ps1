@@ -191,6 +191,21 @@ https://asciiart.website/art/4839
 '@
     Write-Host $skullArt -ForegroundColor DarkGray
     Write-Host '----------------------------------------------------------------------' -ForegroundColor Cyan
+    Write-Host '                     ASCIIART.WEBSITE' -ForegroundColor Magenta
+    $figletArt = @'
+ __        ___       ____       _       _____ _   _ 
+ \ \      / (_)_ __ |  _ \ _ __(_)_   _|  ___| | | |
+  \ \ /\ / /| | '_ \| |_) | '__| \ \ / / |_  | | | |
+   \ V  V / | | | | |  __/| |  | |\ V /|  _| | |_| |
+    \_/\_/  |_|_| |_|_|   |_|  |_| \_/ |_|    \___/ 
+                                                    
+------------------------------------------------
+Thank you for visiting https://asciiart.website/
+This ASCII pic can be found at
+https://asciiart.website/figlet.php
+'@
+    Write-Host $figletArt -ForegroundColor DarkGray
+    Write-Host '----------------------------------------------------------------------' -ForegroundColor Cyan
     Write-Host " Latest scan: $($state.LatestScan ?? '(none — run option 1)')  (findings: $($state.ScanFindings))" -ForegroundColor Green
     Write-Host " Selected components: $($state.SelectedCount)  (run option 3/4)" -ForegroundColor Green
     Write-Host " Active runbook: $($state.RunbookPath ?? '(none — run option 5)')" -ForegroundColor Green
